@@ -14,8 +14,8 @@ Validation passed
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
  - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
  - /github/workspace/_sources/bblock-model/ontology.ttl
- - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
  - /github/workspace/_sources/bblock-model/closure.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
 Validation result for _sources/bblock-model/shapes.shacl: no results
 Focus nodes for _sources/bblock-model/shapes.shacl:
  - Shape bblocks:BBlockShape: <bblocks://ogc.geo.features.feature>

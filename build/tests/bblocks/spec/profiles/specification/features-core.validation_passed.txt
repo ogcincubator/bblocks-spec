@@ -12,12 +12,12 @@ Validation passed
 
 === SHACL ===
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
- - /github/workspace/_sources/profiles/specification/closure.ttl
- - /github/workspace/_sources/bblock-model/closure.ttl
- - /github/workspace/_sources/profiles/specification/ontology.ttl
- - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
- - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
  - /github/workspace/_sources/bblock-model/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/profiles/specification/closure.ttl
+ - /github/workspace/_sources/profiles/specification/ontology.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
 Validation result for _sources/profiles/specification/shapes.shacl: no results
 Focus nodes for _sources/profiles/specification/shapes.shacl:
  - Shape bbspec:SpecificationBBlockShape: <bblocks://ogc.api.features.part1-core>

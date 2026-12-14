@@ -12,12 +12,12 @@ Validation passed
 
 === SHACL ===
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
- - /github/workspace/_sources/bblock-model/closure.ttl
- - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
  - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
  - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
  - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl
- - /github/workspace/_sources/bblock-model/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
 Using snippet SHACL closures:
  - examples/register-item-dependencies.ttl
 Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results

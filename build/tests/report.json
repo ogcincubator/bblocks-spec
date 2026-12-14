@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T05:22:15.157783+00:00",
+  "generated": "2026-12-14T05:44:38.707557+00:00",
   "summary": {
     "total": 5,
     "passed": 5,
@@ -84,7 +84,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl"
                 },
                 {
                   "op": "shacl-report",
@@ -277,7 +277,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl"
                 },
                 {
                   "op": "shacl-report",
@@ -451,7 +451,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/api-common-component/ontology.ttl\n - /github/workspace/_sources/profiles/api-common-component/closure.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/api-common-component/closure.ttl\n - /github/workspace/_sources/profiles/api-common-component/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
                 },
                 {
                   "op": "shacl-report",
@@ -645,7 +645,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/api-common-component/ontology.ttl\n - /github/workspace/_sources/profiles/api-common-component/closure.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/api-common-component/closure.ttl\n - /github/workspace/_sources/profiles/api-common-component/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
                 },
                 {
                   "op": "shacl-report",
@@ -848,7 +848,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
                 },
                 {
                   "op": "shacl-report",
@@ -1039,7 +1039,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
                 },
                 {
                   "isError": false,
@@ -1245,7 +1245,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/specification/closure.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/profiles/specification/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/specification/closure.ttl\n - /github/workspace/_sources/profiles/specification/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
                 },
                 {
                   "op": "shacl-report",
@@ -1436,7 +1436,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/specification/closure.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/profiles/specification/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/specification/closure.ttl\n - /github/workspace/_sources/profiles/specification/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
                 },
                 {
                   "op": "shacl-report",
@@ -1599,7 +1599,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/specification/closure.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/profiles/specification/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/specification/closure.ttl\n - /github/workspace/_sources/profiles/specification/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
                 },
                 {
                   "op": "shacl-report",
@@ -1779,7 +1779,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - /github/workspace/_sources/domain-examples/hydrology/closure.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/domain-examples/hydrology/closure.ttl\n - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
                 },
                 {
                   "op": "shacl-report",
@@ -1998,7 +1998,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - /github/workspace/_sources/domain-examples/hydrology/closure.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/domain-examples/hydrology/closure.ttl\n - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
                 },
                 {
                   "isError": false,
@@ -2193,7 +2193,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - /github/workspace/_sources/domain-examples/hydrology/closure.ttl"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/domain-examples/hydrology/closure.ttl\n - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
                 },
                 {
                   "op": "shacl-report",

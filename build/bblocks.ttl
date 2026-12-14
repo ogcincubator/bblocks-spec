@@ -27,8 +27,8 @@
     dct:format "text/turtle" ;
     prov:wasAttributedTo _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            prov:endedAtTime "2026-12-14T05:22:15.388501"^^xsd:dateTime ;
-            prov:startedAtTime "2026-12-14T05:22:15.178521"^^xsd:dateTime ;
+            prov:endedAtTime "2026-12-14T05:44:39.094593"^^xsd:dateTime ;
+            prov:startedAtTime "2026-12-14T05:44:38.722631"^^xsd:dateTime ;
             prov:used [ a prov:Entity ;
                     dct:format "application/yaml" ;
                     rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ],
@@ -326,7 +326,7 @@ Application domains may profile these further; a hydrology example is included.
 See [the design document](https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md).
 **Status: design stubs, for discussion.**
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:modified "2026-12-14T05:22:10.352601"^^xsd:dateTime ;
+    dct:modified "2026-12-14T05:44:34.580529"^^xsd:dateTime ;
     owl:imports <https://ogcincubator.github.io/registered-item-model/build/register.json>,
         <https://opengeospatial.github.io/bblocks/register.json> ;
     skos:hasTopConcept <bblocks://ogc.bblocks.spec.bblock-model>,

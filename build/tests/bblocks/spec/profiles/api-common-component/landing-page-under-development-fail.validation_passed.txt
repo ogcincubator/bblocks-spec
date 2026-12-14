@@ -24,12 +24,12 @@ On instance['status']:
 
 === SHACL ===
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
- - /github/workspace/_sources/profiles/api-common-component/ontology.ttl
- - /github/workspace/_sources/profiles/api-common-component/closure.ttl
- - /github/workspace/_sources/bblock-model/closure.ttl
- - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
- - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
  - /github/workspace/_sources/bblock-model/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/profiles/api-common-component/closure.ttl
+ - /github/workspace/_sources/profiles/api-common-component/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
 Validation result for _sources/profiles/api-common-component/shapes.shacl: 1 violation
 
 ** Validation error **
