@@ -1,0 +1,43 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix bbapi:   <https://www.opengis.net/def/bblocks/profile/api-common-component/> .
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix bbic:    <https://www.opengis.net/def/bblocks/item-class/> .
+@prefix status:  <http://www.opengis.net/def/status/> .
+@prefix rim:     <https://w3id.org/ogc/rim/> .
+
+# Constrained profile: bblocks:BBlockShape and rim:RegisterItemShape still apply.
+
+bbapi:ApiComponentBBlockShape a sh:NodeShape ;
+    sh:targetClass bbapi:ApiComponentBBlock ;
+    sh:property [
+        sh:path rim:itemClass ;
+        sh:hasValue bbapi:apiComponentItemClass ;
+    ] ;
+    sh:property [
+        sh:path bblocks:itemClass ;
+        sh:in ( bbic:path bbic:parameter bbic:header bbic:cookie bbic:response bbic:schema bbic:datatype bbic:api ) ;
+        sh:message "An OGC API component is an OpenAPI-level building block." ;
+    ] ;
+    sh:property [
+        sh:path bblocks:status ;
+        sh:in ( status:experimental status:stable status:superseded status:retired ) ;
+        sh:message "Only released (experimental or stable) components, or retired ones kept for history, are in the component register." ;
+    ] ;
+    sh:property [
+        sh:path bblocks:conformanceClass ;
+        sh:qualifiedValueShape [ sh:pattern "^http://www\\.opengis\\.net/spec/ogcapi-" ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "An OGC API component traces to at least one OGC API conformance class." ;
+    ] ;
+    sh:property [
+        sh:path bblocks:hasSchema ;
+        sh:minCount 1 ;
+        sh:message "An OGC API component publishes a schema." ;
+    ] .
+
+bbapi:ApiComponentItemClassShape a sh:NodeShape ;
+    sh:targetNode bbapi:apiComponentItemClass ;
+    sh:property [
+        sh:path [ sh:inversePath rim:itemClass ] ;
+        sh:class bbapi:ApiComponentBBlock ;
+    ] .

@@ -1,0 +1,35 @@
+{
+  "name": "OGC Specification Building Block Profile",
+  "highlighted": true,
+  "group": "Building Blocks Model",
+  "abstract": "Entry requirements for a register of building blocks that define OGC specifications (Standards and their parts): ModSpec requirements and conformance classes, a published source document, a version, and the building blocks the specification is assembled from.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-14T00:00:00Z",
+  "dateOfLastChange": "2026-12-14",
+  "itemClass": "schema",
+  "version": "0.1",
+  "isProfileOf": [
+    "bblocks://ogc.bblocks.spec.bblock-model"
+  ],
+  "rdfType": [
+    "https://www.opengis.net/def/bblocks/profile/specification/SpecificationBBlock"
+  ],
+  "shaclShapes": [
+    "shapes.shacl"
+  ],
+  "shaclClosures": [
+    "closure.ttl"
+  ],
+  "sources": [
+    {
+      "title": "OGC Modular Specification (ModSpec)",
+      "link": "https://docs.ogc.org/is/08-131r3/08-131r3.html"
+    }
+  ],
+  "tags": [
+    "building blocks",
+    "register",
+    "specification",
+    "ModSpec"
+  ]
+}

@@ -1,0 +1,19 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Semantically annotated JSON Schema building block register entry
+description: STUB. Entry requirements for semantically annotated JSON Schema building blocks.
+allOf:
+  - $ref: bblocks://ogc.bblocks.spec.bblock-model
+  - type: object
+    required:
+      - schema
+      - ldContext
+    properties:
+      itemClass:
+        enum:
+          - schema
+          - datatype
+    anyOf:
+      - required:
+          - ontology
+      - required:
+          - dependsOn

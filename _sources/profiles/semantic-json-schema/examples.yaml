@@ -1,0 +1,20 @@
+prefixes:
+  bblocks: https://www.opengis.net/def/bblocks/
+  bbsem: https://www.opengis.net/def/bblocks/profile/semantic-json-schema/
+  rim: https://w3id.org/ogc/rim/
+
+examples:
+  - title: A schema whose meaning comes from an ontology it depends on
+    base-output-filename: register-item-schema
+    content: |
+      The Register Item schema from the Registered Item Model register. It publishes a
+      schema and a JSON-LD context but declares no ontology of its own. It depends on the
+      Register schema, which depends on the RIM core ontology block, which declares the
+      ontology. The SHACL closure supplies those two facts about the dependencies, as a
+      register would. The negative test is a schema that has a context but no ontology
+      anywhere in its dependencies. It passes JSON Schema validation and fails SHACL.
+    snippets:
+      - language: json
+        ref: examples/register-item-schema.json
+        shacl-closure:
+          - examples/register-item-dependencies.ttl

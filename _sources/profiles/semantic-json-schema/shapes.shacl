@@ -1,0 +1,36 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix bbsem:   <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/> .
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix bbic:    <https://www.opengis.net/def/bblocks/item-class/> .
+@prefix rim:     <https://w3id.org/ogc/rim/> .
+
+# Constrained profile: bblocks:BBlockShape and rim:RegisterItemShape still apply.
+
+bbsem:SemanticSchemaBBlockShape a sh:NodeShape ;
+    sh:targetClass bbsem:SemanticSchemaBBlock ;
+    sh:property [
+        sh:path bblocks:itemClass ;
+        sh:in ( bbic:schema bbic:datatype ) ;
+    ] ;
+    sh:property [
+        sh:path bblocks:hasSchema ;
+        sh:minCount 1 ;
+        sh:message "A semantically annotated schema block publishes a schema." ;
+    ] ;
+    sh:property [
+        sh:path bblocks:hasJsonLdContext ;
+        sh:minCount 1 ;
+        sh:message "A semantically annotated schema block publishes a JSON-LD context." ;
+    ] ;
+    sh:or (
+        [ sh:path bblocks:hasOntology ; sh:minCount 1 ]
+        [ sh:path ( [ sh:oneOrMorePath bblocks:dependsOn ] bblocks:hasOntology ) ; sh:minCount 1 ]
+    ) ;
+    sh:message "A semantically annotated schema block declares an ontology, or depends (directly or transitively) on a building block that declares one." .
+
+bbsem:SemanticSchemaItemClassShape a sh:NodeShape ;
+    sh:targetNode bbsem:semanticSchemaItemClass ;
+    sh:property [
+        sh:path [ sh:inversePath rim:itemClass ] ;
+        sh:class bbsem:SemanticSchemaBBlock ;
+    ] .

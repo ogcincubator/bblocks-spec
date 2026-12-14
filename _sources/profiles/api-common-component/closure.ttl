@@ -1,0 +1,6 @@
+@prefix bbapi: <https://www.opengis.net/def/bblocks/profile/api-common-component/> .
+@prefix rim:   <https://w3id.org/ogc/rim/> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+
+bbapi:apiComponentItemClass a rim:RegisterItemClass ;
+    dct:title "OGC API component" .

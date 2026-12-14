@@ -1,0 +1,17 @@
+prefixes:
+  bblocks: https://www.opengis.net/def/bblocks/
+  bbapi: https://www.opengis.net/def/bblocks/profile/api-common-component/
+  rim: https://w3id.org/ogc/rim/
+
+examples:
+  - title: A reusable parameter entering the OGC API Common component register
+    base-output-filename: bbox-parameter
+    content: |
+      The `bbox` parameter from the main OGC Building Blocks register (fields abridged,
+      conformance class added). It is stable, traces to an OGC API conformance class and
+      publishes a schema, so it can enter the component register as a
+      `bbapi:ApiComponentBBlock`. The negative test shows the landing page block, which
+      is still `under-development` and so cannot enter yet.
+    snippets:
+      - language: json
+        ref: examples/bbox-parameter.json

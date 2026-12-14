@@ -1,0 +1,7 @@
+PREFIX bblocks: <https://www.opengis.net/def/bblocks/>
+PREFIX bbsem:   <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/>
+PREFIX rim:     <https://w3id.org/ogc/rim/>
+
+DELETE { ?b rim:itemClass bblocks:buildingBlockItemClass }
+INSERT { ?b a bbsem:SemanticSchemaBBlock ; rim:itemClass bbsem:semanticSchemaItemClass }
+WHERE  { ?b rim:itemClass bblocks:buildingBlockItemClass }

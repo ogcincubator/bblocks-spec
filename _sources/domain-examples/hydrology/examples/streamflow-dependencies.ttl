@@ -1,0 +1,8 @@
+# Example closure: what the registers say about the example's dependencies.
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+
+<bblocks://example.hydrology.gauged-observation>
+    bblocks:dependsOn <bblocks://ogc.sosa.properties.observation> .
+
+<bblocks://ogc.sosa.properties.observation>
+    bblocks:hasOntology <http://www.w3.org/ns/sosa/> .

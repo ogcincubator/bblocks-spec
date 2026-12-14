@@ -1,0 +1,18 @@
+{
+  "itemIdentifier": "example.hydrology.catchment-summary",
+  "name": "Catchment summary",
+  "status": "stable",
+  "itemClass": "schema",
+  "version": "1.0",
+  "dependsOn": [
+    "bblocks://ogc.geo.features.feature"
+  ],
+  "ontology": "https://example.org/def/catchment/",
+  "ldContext": "https://example.org/hydrology-bblocks/catchment-summary/context.jsonld",
+  "schema": {
+    "application/json": "https://example.org/hydrology-bblocks/catchment-summary/schema.json"
+  },
+  "tags": [
+    "hydrology"
+  ]
+}

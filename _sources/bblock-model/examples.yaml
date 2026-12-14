@@ -1,0 +1,17 @@
+prefixes:
+  bblocks: https://www.opengis.net/def/bblocks/
+  rim: https://w3id.org/ogc/rim/
+  dct: http://purl.org/dc/terms/
+
+examples:
+  - title: A register.json entry read as a register item
+    base-output-filename: feature-entry
+    content: |
+      An entry from the main OGC Building Blocks register, unchanged. The JSON-LD context
+      and semantic uplift turn it into a `rim:RegisterItem`. It gets the object identifier
+      `bblocks://ogc.geo.features.feature`, the default register item class
+      `bblocks:buildingBlockItemClass`, and the validity and publication status that
+      correspond to `"status": "stable"`.
+    snippets:
+      - language: json
+        ref: examples/feature-entry.json

@@ -1,0 +1,47 @@
+{
+  "name": "Building Block Information Model",
+  "highlighted": true,
+  "group": "Building Blocks Model",
+  "abstract": "The information model of an OGC Building Block, expressed as a profile of the Registered Item Model (ISO 19135:2026): every building block is a governed register item, and register.json metadata maps onto register item metadata through a JSON-LD context.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-14T00:00:00Z",
+  "dateOfLastChange": "2026-12-14",
+  "itemClass": "schema",
+  "version": "0.1",
+  "isProfileOf": [
+    "bblocks://ogc.rim.core-ontology"
+  ],
+  "concept": [
+    "https://www.opengis.net/def/bblocks/BBlock"
+  ],
+  "rdfType": [
+    "https://www.opengis.net/def/bblocks/BBlock",
+    "https://w3id.org/ogc/rim/RegisterItem"
+  ],
+  "shaclShapes": [
+    "shapes.shacl"
+  ],
+  "shaclClosures": [
+    "closure.ttl"
+  ],
+  "sources": [
+    {
+      "title": "Building Blocks information model as a profile of the Registered Item Model (design document)",
+      "link": "https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md"
+    },
+    {
+      "title": "bblock.json metadata schema",
+      "link": "https://github.com/opengeospatial/bblocks-postprocess/blob/master/ogc/bblocks/schemas/bblock.schema.yaml"
+    },
+    {
+      "title": "ISO 19135:2026, Geographic information — Registration and register governance",
+      "link": "https://www.iso.org/standard/86261.html"
+    }
+  ],
+  "tags": [
+    "building blocks",
+    "register",
+    "ISO 19135",
+    "metadata"
+  ]
+}

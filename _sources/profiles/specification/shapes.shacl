@@ -1,0 +1,57 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix bbspec:  <https://www.opengis.net/def/bblocks/profile/specification/> .
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix status:  <http://www.opengis.net/def/status/> .
+@prefix rim:     <https://w3id.org/ogc/rim/> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+
+# Constrained profile: bblocks:BBlockShape and rim:RegisterItemShape still apply.
+
+bbspec:SpecificationBBlockShape a sh:NodeShape ;
+    sh:targetClass bbspec:SpecificationBBlock ;
+    sh:property [
+        sh:path rim:itemClass ;
+        sh:hasValue bbspec:specificationItemClass ;
+        sh:message "A specification building block has register item class bbspec:specificationItemClass." ;
+    ] ;
+    sh:property [
+        sh:path bblocks:requirementClass ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://www\\.opengis\\.net/spec/" ;
+        sh:message "A specification declares at least one ModSpec requirements class under http://www.opengis.net/spec/." ;
+    ] ;
+    sh:property [
+        sh:path bblocks:conformanceClass ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^http://www\\.opengis\\.net/spec/" ;
+        sh:message "A specification declares at least one ModSpec conformance class under http://www.opengis.net/spec/." ;
+    ] ;
+    sh:property [
+        sh:path dct:source ;
+        sh:minCount 1 ;
+        sh:message "A specification cites its source document." ;
+    ] ;
+    sh:property [
+        sh:path dct:hasVersion ;
+        sh:minCount 1 ;
+        sh:message "A specification has a version." ;
+    ] ;
+    sh:property [
+        sh:path bblocks:dependsOn ;
+        sh:minCount 1 ;
+        sh:message "A specification lists the building blocks it is assembled from." ;
+    ] ;
+    sh:property [
+        sh:path bblocks:status ;
+        sh:in ( status:under-development status:experimental status:stable status:superseded status:retired ) ;
+    ] .
+
+bbspec:SpecificationItemClassShape a sh:NodeShape ;
+    sh:targetNode bbspec:specificationItemClass ;
+    sh:property [
+        sh:path [ sh:inversePath rim:itemClass ] ;
+        sh:class bbspec:SpecificationBBlock ;
+        sh:message "Every item of class bbspec:specificationItemClass is a bbspec:SpecificationBBlock." ;
+    ] .

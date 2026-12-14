@@ -1,18 +1,31 @@
 # A short, descriptive name of this building block collection
-name: My OGC Building Blocks repository
+name: OGC Building Blocks Specification
 
 # Short abstract for this collection (optional)
 abstract: |
-  This is an example text for the abstract. It should be short and to the point.
-  A "Tell me more" link will appear if there is an additional description with a longer explanation.
+  The information model of OGC Building Blocks, expressed as a profile of the
+  Registered Item Model (ISO 19135:2026), with sub-profiles that set the entry
+  requirements for specific registers of building blocks.
 
 # Description for this collection (optional)
 description: |
-  The description can be longer. Both **the abstract** *and the description* support Markdown,
-  including [links](https://google.es).
+  A Building Blocks register *is* a register: every building block is a governed
+  register item with an identifier, a status and a change history. This repository
+  models the building block information model as a **profile of the
+  [Registered Item Model](https://ogcincubator.github.io/registered-item-model/)**,
+  so that the metadata in any `register.json` can be read as ISO 19135 register
+  metadata through a JSON-LD context.
+
+  Sub-profiles add the requirements a building block must meet to enter a particular
+  register: a register of **OGC specifications**, a register of reusable
+  **OGC API Common components**, and **semantically annotated JSON Schema** blocks.
+  Application domains may profile these further; a hydrology example is included.
+
+  See [the design document](https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md).
+  **Status: design stubs, for discussion.**
 
 # Customize the following prefix (will be prepended to the path of the building blocks):
-identifier-prefix: ogc.bbr.template.
+identifier-prefix: ogc.bblocks.spec.
 
 # List of imports ("default" is an alias for the main OGC Building Blocks Register).
 # An entry can also be an "@org/register" alias (e.g. "@ogc/main", equivalent to "default"),
@@ -20,6 +33,7 @@ identifier-prefix: ogc.bbr.template.
 # a full register.json URL.
 imports:
   - default
+  - https://ogcincubator.github.io/registered-item-model
 
 # Meta-registry used to resolve "@org/register" import aliases above (optional).
 # Defaults to the postprocessor's built-in meta-registry if omitted; set to null to disable
@@ -61,8 +75,13 @@ schema-oas30-downcompile: False
 #       export: MyTab                               # Optional: named export(s) to use (string or array; defaults to the default export)
 #       weight: 10                                   # Optional: controls tab ordering relative to other tab plugins
 
-# Deployment configuration (optional)
+# Deployment configuration
+# This register publishes to the gh-pages branch: build/ is not committed to master.
+deploy:
+  mode: branch
+  branch: gh-pages
 #
+# Options:
 # deploy:
 #   mode: artifact          # "artifact" (default): build/ is committed to the source branch and deployed to
 #                           #   GitHub Pages through GitHub Actions (Pages "Source" = "GitHub Actions")

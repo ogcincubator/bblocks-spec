@@ -1,0 +1,104 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "bblocks": "https://www.opengis.net/def/bblocks/",
+    "rim": "https://w3id.org/ogc/rim/",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prof": "http://www.w3.org/ns/dx/prof/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "itemIdentifier": {
+      "@id": "rim:functionalIdentifier",
+      "@type": "xsd:anyURI"
+    },
+    "name": "dct:title",
+    "abstract": "dct:abstract",
+    "description": "dct:description",
+    "status": {
+      "@id": "bblocks:status",
+      "@type": "@id",
+      "@context": {
+        "@base": "http://www.opengis.net/def/status/"
+      }
+    },
+    "itemClass": {
+      "@id": "bblocks:itemClass",
+      "@type": "@id",
+      "@context": {
+        "@base": "https://www.opengis.net/def/bblocks/item-class/"
+      }
+    },
+    "version": "dct:hasVersion",
+    "dateTimeAddition": {
+      "@id": "dct:created",
+      "@type": "xsd:dateTime"
+    },
+    "dateOfLastChange": {
+      "@id": "dct:modified",
+      "@type": "xsd:date"
+    },
+    "dependsOn": {
+      "@id": "bblocks:dependsOn",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "bblocks://"
+      }
+    },
+    "isProfileOf": {
+      "@id": "prof:isProfileOf",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "bblocks://"
+      }
+    },
+    "predecessor": {
+      "@id": "rim:supersedes",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "bblocks://"
+      }
+    },
+    "successor": {
+      "@id": "rim:supersededBy",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "bblocks://"
+      }
+    },
+    "seeAlso": {
+      "@id": "rdfs:seeAlso",
+      "@type": "@id"
+    },
+    "schema": {
+      "@id": "bblocks:hasSchema",
+      "@type": "@id",
+      "@container": "@index"
+    },
+    "ldContext": {
+      "@id": "bblocks:hasJsonLdContext",
+      "@type": "@id"
+    },
+    "ontology": {
+      "@id": "bblocks:hasOntology",
+      "@type": "@id"
+    },
+    "requirementClasses": {
+      "@id": "bblocks:requirementClass",
+      "@type": "@id"
+    },
+    "conformanceClasses": {
+      "@id": "bblocks:conformanceClass",
+      "@type": "@id"
+    },
+    "sources": {
+      "@id": "dct:source",
+      "@context": {
+        "link": "@id",
+        "title": "rdfs:label"
+      }
+    },
+    "tags": "dcat:keyword"
+  }
+}

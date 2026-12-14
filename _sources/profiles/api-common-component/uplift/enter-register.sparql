@@ -1,0 +1,7 @@
+PREFIX bblocks: <https://www.opengis.net/def/bblocks/>
+PREFIX bbapi:   <https://www.opengis.net/def/bblocks/profile/api-common-component/>
+PREFIX rim:     <https://w3id.org/ogc/rim/>
+
+DELETE { ?b rim:itemClass bblocks:buildingBlockItemClass }
+INSERT { ?b a bbapi:ApiComponentBBlock ; rim:itemClass bbapi:apiComponentItemClass }
+WHERE  { ?b rim:itemClass bblocks:buildingBlockItemClass }

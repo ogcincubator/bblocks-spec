@@ -1,0 +1,35 @@
+{
+  "name": "OGC API Common Component Profile",
+  "highlighted": true,
+  "group": "Building Blocks Model",
+  "abstract": "Entry requirements for a register of reusable OGC API components (paths, parameters, headers, responses, schemas) that OGC API Common could maintain for other OGC API Standards to reuse.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-14T00:00:00Z",
+  "dateOfLastChange": "2026-12-14",
+  "itemClass": "schema",
+  "version": "0.1",
+  "isProfileOf": [
+    "bblocks://ogc.bblocks.spec.bblock-model"
+  ],
+  "rdfType": [
+    "https://www.opengis.net/def/bblocks/profile/api-common-component/ApiComponentBBlock"
+  ],
+  "shaclShapes": [
+    "shapes.shacl"
+  ],
+  "shaclClosures": [
+    "closure.ttl"
+  ],
+  "sources": [
+    {
+      "title": "OGC API - Common",
+      "link": "https://ogcapi.ogc.org/common/"
+    }
+  ],
+  "tags": [
+    "building blocks",
+    "register",
+    "OGC API",
+    "OpenAPI"
+  ]
+}

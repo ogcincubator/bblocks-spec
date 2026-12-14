@@ -1,0 +1,123 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Building block register entry
+description: |
+  STUB. One building block entry, as published in a register.json (the fields of bblock.json plus
+  the fields the postprocessor adds). Only the fields relevant to the register item model are
+  constrained here; the authoritative metadata schema is bblock.schema.yaml in bblocks-postprocess.
+type: object
+required:
+  - itemIdentifier
+  - name
+  - status
+  - itemClass
+properties:
+  id:
+    description: |
+      IRI of the building block. Normally absent from register.json; uplift sets it to
+      bblocks://{itemIdentifier}.
+    type: string
+    format: uri
+  itemIdentifier:
+    description: Globally unique, dot-separated identifier (register identifier-prefix + path).
+    type: string
+    pattern: '^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$'
+  name:
+    type: string
+  abstract:
+    type: string
+  description:
+    type: string
+  status:
+    enum:
+      - retired
+      - superseded
+      - experimental
+      - stable
+      - under-development
+      - invalid
+      - reserved
+      - submitted
+  itemClass:
+    description: Technical kind of building block (not the RIM register item class).
+    enum:
+      - schema
+      - datatype
+      - path
+      - parameter
+      - header
+      - cookie
+      - response
+      - api
+      - model
+      - requirements-class
+      - clause
+      - terms
+      - references
+  version:
+    type: string
+  dateTimeAddition:
+    type: string
+    format: date-time
+  dateOfLastChange:
+    type: string
+    format: date
+  register:
+    type: string
+  predecessor:
+    type: string
+  successor:
+    type: string
+  dependsOn:
+    $ref: '#/$defs/bblockRefs'
+  isProfileOf:
+    $ref: '#/$defs/bblockRefs'
+  seeAlso:
+    type: array
+    items:
+      type: string
+  schema:
+    description: Annotated schema URLs, keyed by media type.
+    type: object
+    additionalProperties:
+      type: string
+      format: uri
+  ldContext:
+    type: string
+    format: uri
+  ontology:
+    type: string
+    format: uri
+  requirementClasses:
+    type: array
+    items:
+      type: string
+      format: uri
+  conformanceClasses:
+    type: array
+    items:
+      type: string
+      pattern: '^https?://.*'
+  sources:
+    type: array
+    items:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+        link:
+          type: string
+          format: uri
+  tags:
+    type: array
+    items:
+      type: string
+$defs:
+  bblockRefs:
+    description: bblocks:// URIs (as published in register.json) or bare identifiers.
+    oneOf:
+      - type: string
+      - type: array
+        items:
+          type: string

@@ -1,0 +1,6 @@
+@prefix bbspec: <https://www.opengis.net/def/bblocks/profile/specification/> .
+@prefix rim:    <https://w3id.org/ogc/rim/> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+
+bbspec:specificationItemClass a rim:RegisterItemClass ;
+    dct:title "OGC specification" .
