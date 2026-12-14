@@ -1,0 +1,9 @@
+# Example closure: what the register says about the example's dependencies.
+# The Register schema depends on the core ontology block, which declares an ontology.
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+
+<bblocks://ogc.rim.schemas.register>
+    bblocks:dependsOn <bblocks://ogc.rim.core-ontology> .
+
+<bblocks://ogc.rim.core-ontology>
+    bblocks:hasOntology <https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl> .

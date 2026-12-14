@@ -1,0 +1,28 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix bbsem: <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<bblocks://ogc.rim.schemas.register-item> a rim:RegisterItem,
+        bblocks:BBlock,
+        bbsem:SemanticSchemaBBlock ;
+    dct:abstract "A REGISTER ITEM model with JSON/LD/RDF implementation as defined by ISO/FDIS 19135:2026." ;
+    dct:created "2026-09-25T00:00:00+00:00"^^xsd:dateTime ;
+    dct:hasVersion "0.2" ;
+    dct:modified "2026-11-25"^^xsd:date ;
+    dct:title "Register Item" ;
+    rim:functionalIdentifier "ogc.rim.schemas.register-item"^^xsd:anyURI ;
+    rim:itemClass bbsem:semanticSchemaItemClass ;
+    rim:objectIdentifier "bblocks://ogc.rim.schemas.register-item"^^xsd:anyURI ;
+    rim:publicationStatus rim:unpublished ;
+    rim:validityStatus rim:valid ;
+    bblocks:dependsOn <bblocks://ogc.rim.schemas.concept-version>,
+        <bblocks://ogc.rim.schemas.register>,
+        <bblocks://ogc.rim.schemas.register-item-class> ;
+    bblocks:hasJsonLdContext <https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/context.jsonld> ;
+    bblocks:hasSchema <https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/schema.json>,
+        <https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/schema.yaml> ;
+    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/schema> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> .
+

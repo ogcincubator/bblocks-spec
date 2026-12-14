@@ -1,0 +1,21 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/context.jsonld",
+  "itemIdentifier": "ogc.example.spec-without-conformance",
+  "name": "A specification without conformance classes",
+  "status": "stable",
+  "itemClass": "api",
+  "version": "1.0",
+  "requirementClasses": [
+    "http://www.opengis.net/spec/example/1.0/req/core"
+  ],
+  "dependsOn": [
+    "bblocks://ogc.geo.features.feature"
+  ],
+  "sources": [
+    {
+      "title": "Example specification",
+      "link": "https://example.org/spec"
+    }
+  ],
+  "id": "bblocks://ogc.example.spec-without-conformance"
+}

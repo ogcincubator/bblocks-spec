@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    // Upgrade http:// subresources only when served over https; plain-http
+    // viewers (e.g. local testing against http://localhost registers) are left alone.
+    if (location.protocol === 'https:') {
+      var csp = document.createElement('meta');
+      csp.httpEquiv = 'Content-Security-Policy';
+      csp.content = 'upgrade-insecure-requests';
+      document.head.appendChild(csp);
+    }
+  </script>
+  <link rel="icon" href="https://ogcincubator.github.io/bblocks-viewer/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OGC Building Blocks Specification</title>
+  <meta name="description" content="The information model of OGC Building Blocks, expressed as a profile of the
+Registered Item Model (ISO 19135:2026), with sub-profiles that set the entry
+requirements for specific registers of building blocks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OGC Building Blocks Specification" />
+  <meta property="og:description" content="The information model of OGC Building Blocks, expressed as a profile of the
+Registered Item Model (ISO 19135:2026), with sub-profiles that set the entry
+requirements for specific registers of building blocks." />
+  <meta property="og:url" content="https://ogcincubator.github.io/bblocks-spec/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="OGC Building Blocks Specification" />
+  <meta name="twitter:description" content="The information model of OGC Building Blocks, expressed as a profile of the
+Registered Item Model (ISO 19135:2026), with sub-profiles that set the entry
+requirements for specific registers of building blocks." />
+  <script src="https://ogcincubator.github.io/bblocks-spec/config.js"></script>
+  <script type="module" crossorigin src="https://ogcincubator.github.io/bblocks-viewer/assets/index.js"></script>
+  <link rel="stylesheet" href="https://ogcincubator.github.io/bblocks-viewer/assets/index.css">
+</head>
+<body>
+  <div id="app"></div>
+</body>
+</html>

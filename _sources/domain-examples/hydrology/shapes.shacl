@@ -1,0 +1,36 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix hydrobb: <https://example.org/def/hydrology-bblocks/> .
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix status:  <http://www.opengis.net/def/status/> .
+@prefix rim:     <https://w3id.org/ogc/rim/> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+
+# Domain profile: all bbsem:, bblocks: and rim: shapes still apply.
+
+hydrobb:HydrologyBBlockShape a sh:NodeShape ;
+    sh:targetClass hydrobb:HydrologyBBlock ;
+    sh:property [
+        sh:path rim:itemClass ;
+        sh:hasValue hydrobb:hydrologyItemClass ;
+    ] ;
+    sh:property [
+        sh:path [ sh:oneOrMorePath bblocks:dependsOn ] ;
+        sh:hasValue <bblocks://ogc.sosa.properties.observation> ;
+        sh:message "A hydrology building block builds on the SOSA observation model, directly or transitively." ;
+    ] ;
+    sh:property [
+        sh:path dcat:keyword ;
+        sh:hasValue "hydrology" ;
+        sh:message "A hydrology building block is tagged 'hydrology'." ;
+    ] ;
+    sh:property [
+        sh:path bblocks:status ;
+        sh:in ( status:experimental status:stable ) ;
+    ] .
+
+hydrobb:HydrologyItemClassShape a sh:NodeShape ;
+    sh:targetNode hydrobb:hydrologyItemClass ;
+    sh:property [
+        sh:path [ sh:inversePath rim:itemClass ] ;
+        sh:class hydrobb:HydrologyBBlock ;
+    ] .

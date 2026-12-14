@@ -1,0 +1,167 @@
+
+
+{
+  "itemIdentifier": "ogc.bblocks.spec.domain-examples.hydrology",
+  "name": "Example: Hydrology Domain Profile",
+  "highlighted": true,
+  "group": "Building Blocks Model: Domain Profile Examples",
+  "abstract": "An illustrative application domain profile: the entry requirements a hydrology community might set for its own register of building blocks, on top of the semantically annotated JSON Schema profile.",
+  "status": "experimental",
+  "dateTimeAddition": "2026-12-14T00:00:00Z",
+  "dateOfLastChange": "2026-12-14",
+  "itemClass": "schema",
+  "version": "0.1",
+  "isProfileOf": [
+    "ogc.bblocks.spec.profiles.semantic-json-schema"
+  ],
+  "rdfType": [
+    "https://example.org/def/hydrology-bblocks/HydrologyBBlock"
+  ],
+  "shaclShapes": {
+    "ogc.bblocks.spec.domain-examples.hydrology": [
+      "https://ogcincubator.github.io/bblocks-spec/_sources/domain-examples/hydrology/shapes.shacl"
+    ],
+    "ogc.bblocks.spec.profiles.semantic-json-schema": [
+      "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/shapes.shacl"
+    ],
+    "ogc.bblocks.spec.bblock-model": [
+      "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl"
+    ],
+    "ogc.rim.core-ontology": [
+      "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+    ]
+  },
+  "shaclClosures": [
+    "closure.ttl"
+  ],
+  "sources": [
+    {
+      "title": "W3C/OGC Semantic Sensor Network Ontology (SOSA/SSN)",
+      "link": "https://www.w3.org/TR/vocab-ssn/"
+    }
+  ],
+  "tags": [
+    "building blocks",
+    "register",
+    "domain profile",
+    "hydrology",
+    "example"
+  ],
+  "dependsOn": [
+    "ogc.bblocks.spec.profiles.semantic-json-schema"
+  ],
+  "ontology": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/ontology.ttl",
+  "schema": {
+    "application/yaml": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/schema.yaml",
+    "application/json": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/schema.json"
+  },
+  "sourceSchema": "https://ogcincubator.github.io/bblocks-spec/_sources/domain-examples/hydrology/schema.yaml",
+  "ldContext": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/context.jsonld",
+  "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/resolvedProperties.json",
+  "sourceFiles": "https://ogcincubator.github.io/bblocks-spec/_sources/domain-examples/hydrology/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/ogcincubator/bblocks-spec/blob/master/build/tests/bblocks/spec/domain-examples/hydrology/",
+  "semanticUplift": {
+    "additionalSteps": [
+      {
+        "type": "jq",
+        "ref": "../../bblock-model/uplift/item-iri.jq",
+        "stage": "pre",
+        "code": "# The item IRI is bblocks://{itemIdentifier}, as in the postprocessor's bblocks.ttl.\nif type == \"object\" and has(\"itemIdentifier\") and (has(\"id\") | not)\nthen .id = (\"bblocks://\" + .itemIdentifier)\nelse . end\n"
+      },
+      {
+        "type": "sparql-update",
+        "ref": "../../bblock-model/uplift/register-item.sparql",
+        "stage": "post",
+        "code": "# Building block -> RIM register item.\nPREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\nPREFIX status:  <http://www.opengis.net/def/status/>\nPREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>\n\n# 1. Every entry with an itemIdentifier is a building block and a register item;\n#    its object identifier is its IRI.\nINSERT {\n  ?b a bblocks:BBlock , rim:RegisterItem ;\n     rim:objectIdentifier ?oid .\n}\nWHERE {\n  ?b rim:functionalIdentifier ?fid .\n  FILTER(isIRI(?b))\n  FILTER NOT EXISTS { ?b rim:objectIdentifier ?any }\n  BIND(STRDT(STR(?b), xsd:anyURI) AS ?oid)\n} ;\n\n# 2. Default register item class. A profile that assigns a narrower class\n#    replaces this one (and this step does nothing if it already has).\nINSERT { ?b rim:itemClass bblocks:buildingBlockItemClass }\nWHERE {\n  ?b a bblocks:BBlock .\n  FILTER NOT EXISTS { ?b rim:itemClass ?any }\n} ;\n\n# 3. Building block status -> ISO 19135 validity and publication status.\n#    PROVISIONAL mapping, see docs/design.md (\"Status mapping\").\nINSERT { ?b rim:validityStatus ?v ; rim:publicationStatus ?p }\nWHERE {\n  ?b bblocks:status ?s .\n  VALUES (?s ?v ?p) {\n    (status:stable            rim:valid   rim:published)\n    (status:experimental      rim:valid   rim:published)\n    (status:under-development rim:valid   rim:unpublished)\n    (status:submitted         rim:valid   rim:unpublished)\n    (status:reserved          rim:valid   rim:unpublished)\n    (status:superseded        rim:invalid rim:published)\n    (status:retired           rim:invalid rim:published)\n    (status:invalid           rim:invalid rim:unpublished)\n  }\n  FILTER NOT EXISTS { ?b rim:validityStatus ?any }\n}\n"
+      },
+      {
+        "type": "sparql-update",
+        "ref": "../../profiles/semantic-json-schema/uplift/enter-register.sparql",
+        "stage": "post",
+        "code": "PREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX bbsem:   <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\n\nDELETE { ?b rim:itemClass bblocks:buildingBlockItemClass }\nINSERT { ?b a bbsem:SemanticSchemaBBlock ; rim:itemClass bbsem:semanticSchemaItemClass }\nWHERE  { ?b rim:itemClass bblocks:buildingBlockItemClass }\n"
+      },
+      {
+        "type": "sparql-update",
+        "ref": "uplift/enter-register.sparql",
+        "stage": "post",
+        "code": "PREFIX bbsem:   <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/>\nPREFIX hydrobb: <https://example.org/def/hydrology-bblocks/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\n\nDELETE { ?b rim:itemClass bbsem:semanticSchemaItemClass }\nINSERT { ?b a hydrobb:HydrologyBBlock ; rim:itemClass hydrobb:hydrologyItemClass }\nWHERE  { ?b rim:itemClass bbsem:semanticSchemaItemClass }\n"
+      }
+    ]
+  },
+  "description": "## Example: Hydrology Domain Profile\n\n**Status: illustrative example.** See the [design document](https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md).\n\nApplication domains can set their own entry rules for the building blocks they adopt. To do so\nthey profile one of the generic profiles. This example is a hypothetical hydrology community\nregister. It profiles the\nSemantically Annotated JSON Schema Profile (`ogc.bblocks.spec.profiles.semantic-json-schema`),\nso every requirement of that profile (and of the base model) still applies, and it adds:\n\n| Requirement | JSON (`register.json`) | RDF (SHACL) |\n|---|---|---|\n| build on the SOSA observation model, directly or transitively | `dependsOn` | `bblocks:dependsOn+` reaches `bblocks://ogc.sosa.properties.observation` |\n| be tagged for discovery as `hydrology` | `tags` | `dcat:keyword` |\n| be released (`experimental` or `stable`) | `status` | `bblocks:status` |\n\nThe pattern is the same at every level. A profile adds a class and a register item class, and\nshapes that hold items to stricter requirements. It never relaxes its parent's requirements. A\nblock that enters the hydrology register therefore also satisfies the semantic schema profile and\nthe base building block model, and is still a valid ISO 19135 register item.\n",
+  "examples": [
+    {
+      "title": "A streamflow observation schema entering the hydrology register",
+      "base-output-filename": "streamflow-observation",
+      "content": "A hypothetical hydrology building block. It has a schema and a JSON-LD context. Through\nits dependency on a gauged-observation block, it reaches both the SOSA observation\nblock (the domain requirement) and an ontology (the semantic profile's requirement).\nThe closure supplies what the registers say about those dependencies. The negative\ntest declares its own ontology and is tagged `hydrology`, so it meets the semantic\nprofile, but it does not build on SOSA, so the domain profile rejects it.\n",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-spec/_sources/domain-examples/hydrology/examples/streamflow-observation.json",
+          "shacl-closure": [
+            "examples/streamflow-dependencies.ttl"
+          ],
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/domain-examples/hydrology/streamflow-observation.json",
+          "sizeBytes": 808,
+          "code": "{\n  \"itemIdentifier\": \"example.hydrology.streamflow-observation\",\n  \"name\": \"Streamflow observation\",\n  \"abstract\": \"An observation of discharge at a stream gauge, as a SOSA observation with hydrology-specific observed properties and units.\",\n  \"status\": \"experimental\",\n  \"dateTimeAddition\": \"2026-12-14T00:00:00Z\",\n  \"dateOfLastChange\": \"2026-12-14\",\n  \"itemClass\": \"schema\",\n  \"version\": \"0.1\",\n  \"dependsOn\": [\n    \"bblocks://example.hydrology.gauged-observation\"\n  ],\n  \"ldContext\": \"https://example.org/hydrology-bblocks/build/annotated/hydrology/streamflow-observation/context.jsonld\",\n  \"schema\": {\n    \"application/json\": \"https://example.org/hydrology-bblocks/build/annotated/hydrology/streamflow-observation/schema.json\"\n  },\n  \"tags\": [\n    \"hydrology\",\n    \"streamflow\",\n    \"observation\"\n  ]\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/domain-examples/hydrology/streamflow-observation.jsonld",
+          "sizeBytes": 1400,
+          "code": "{\n  \"@context\": [\n    {\n      \"bblocks\": \"https://www.opengis.net/def/bblocks/\",\n      \"bbsem\": \"https://www.opengis.net/def/bblocks/profile/semantic-json-schema/\",\n      \"hydrobb\": \"https://example.org/def/hydrology-bblocks/\",\n      \"rim\": \"https://w3id.org/ogc/rim/\",\n      \"dct\": \"http://purl.org/dc/terms/\",\n      \"prov\": \"http://www.w3.org/ns/prov#\",\n      \"ex\": \"https://example.org/registers/\"\n    },\n    \"https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/context.jsonld\"\n  ],\n  \"itemIdentifier\": \"example.hydrology.streamflow-observation\",\n  \"name\": \"Streamflow observation\",\n  \"abstract\": \"An observation of discharge at a stream gauge, as a SOSA observation with hydrology-specific observed properties and units.\",\n  \"status\": \"experimental\",\n  \"dateTimeAddition\": \"2026-12-14T00:00:00Z\",\n  \"dateOfLastChange\": \"2026-12-14\",\n  \"itemClass\": \"schema\",\n  \"version\": \"0.1\",\n  \"dependsOn\": [\n    \"bblocks://example.hydrology.gauged-observation\"\n  ],\n  \"ldContext\": \"https://example.org/hydrology-bblocks/build/annotated/hydrology/streamflow-observation/context.jsonld\",\n  \"schema\": {\n    \"application/json\": \"https://example.org/hydrology-bblocks/build/annotated/hydrology/streamflow-observation/schema.json\"\n  },\n  \"tags\": [\n    \"hydrology\",\n    \"streamflow\",\n    \"observation\"\n  ],\n  \"id\": \"bblocks://example.hydrology.streamflow-observation\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/domain-examples/hydrology/streamflow-observation.ttl",
+          "sizeBytes": 1734,
+          "code": "@prefix bblocks: <https://www.opengis.net/def/bblocks/> .\n@prefix bbsem: <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hydrobb: <https://example.org/def/hydrology-bblocks/> .\n@prefix rim: <https://w3id.org/ogc/rim/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<bblocks://example.hydrology.streamflow-observation> a hydrobb:HydrologyBBlock,\n        rim:RegisterItem,\n        bblocks:BBlock,\n        bbsem:SemanticSchemaBBlock ;\n    dct:abstract \"An observation of discharge at a stream gauge, as a SOSA observation with hydrology-specific observed properties and units.\" ;\n    dct:created \"2026-12-14T00:00:00+00:00\"^^xsd:dateTime ;\n    dct:hasVersion \"0.1\" ;\n    dct:modified \"2026-12-14\"^^xsd:date ;\n    dct:title \"Streamflow observation\" ;\n    dcat:keyword \"hydrology\",\n        \"observation\",\n        \"streamflow\" ;\n    rim:functionalIdentifier \"example.hydrology.streamflow-observation\"^^xsd:anyURI ;\n    rim:itemClass hydrobb:hydrologyItemClass ;\n    rim:objectIdentifier \"bblocks://example.hydrology.streamflow-observation\"^^xsd:anyURI ;\n    rim:publicationStatus rim:published ;\n    rim:validityStatus rim:valid ;\n    bblocks:dependsOn <bblocks://example.hydrology.gauged-observation> ;\n    bblocks:hasJsonLdContext <https://example.org/hydrology-bblocks/build/annotated/hydrology/streamflow-observation/context.jsonld> ;\n    bblocks:hasSchema <https://example.org/hydrology-bblocks/build/annotated/hydrology/streamflow-observation/schema.json> ;\n    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/schema> ;\n    bblocks:status <http://www.opengis.net/def/status/experimental> .\n\n"
+        }
+      ],
+      "prefixes": {
+        "bblocks": "https://www.opengis.net/def/bblocks/",
+        "bbsem": "https://www.opengis.net/def/bblocks/profile/semantic-json-schema/",
+        "hydrobb": "https://example.org/def/hydrology-bblocks/",
+        "rim": "https://w3id.org/ogc/rim/",
+        "dct": "http://purl.org/dc/terms/",
+        "prov": "http://www.w3.org/ns/prov#",
+        "ex": "https://example.org/registers/"
+      }
+    },
+    {
+      "title": "The domain register and its governance",
+      "base-output-filename": "hydrology-register",
+      "content": "The domain register is governed by the domain community, not by OGC. Its register item\nclass comes from this profile. Its entries can still be read, alongside every other\nBuilding Blocks register, as ISO 19135 register items.\n",
+      "snippets": [
+        {
+          "language": "turtle",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/domain-examples/hydrology/hydrology-register.ttl",
+          "sizeBytes": 429,
+          "code": "ex:hydrology-bblocks a rim:Register ;\n    dct:title \"Hydrology building blocks (example)\" ;\n    rim:registerOwner ex:hydrology-community ;\n    rim:controlBody ex:hydrology-dwg .\n\nhydrobb:hydrologyItemClass rim:definedIn ex:hydrology-bblocks .\n\nex:hydrology-community a prov:Organization ;\n    dct:title \"An example hydrology community\" .\nex:hydrology-dwg a prov:Agent ;\n    dct:title \"Hydrology Domain Working Group (example)\" .\n"
+        }
+      ],
+      "prefixes": {
+        "bblocks": "https://www.opengis.net/def/bblocks/",
+        "bbsem": "https://www.opengis.net/def/bblocks/profile/semantic-json-schema/",
+        "hydrobb": "https://example.org/def/hydrology-bblocks/",
+        "rim": "https://w3id.org/ogc/rim/",
+        "dct": "http://purl.org/dc/terms/",
+        "prov": "http://www.w3.org/ns/prov#",
+        "ex": "https://example.org/registers/"
+      }
+    }
+  ],
+  "examplePrefixes": {
+    "bblocks": "https://www.opengis.net/def/bblocks/",
+    "bbsem": "https://www.opengis.net/def/bblocks/profile/semantic-json-schema/",
+    "hydrobb": "https://example.org/def/hydrology-bblocks/",
+    "rim": "https://w3id.org/ogc/rim/",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "ex": "https://example.org/registers/"
+  },
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Hydrology building block register entry (example domain profile)\ndescription: STUB. Example entry requirements set by an application domain.\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/schema.yaml\n- type: object\n  required:\n  - dependsOn\n  - tags\n  properties:\n    status:\n      enum:\n      - experimental\n      - stable\n    tags:\n      type: array\n      contains:\n        const: hydrology\nx-bblocks-metadata:\n  itemIdentifier: ogc.bblocks.spec.domain-examples.hydrology\n  register: https://ogcincubator.github.io/bblocks-spec/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-14'\n",
+  "gitRepository": "https://github.com/ogcincubator/bblocks-spec",
+  "gitPath": "_sources/domain-examples/hydrology"
+}

@@ -1,0 +1,27 @@
+@prefix bbapi: <https://www.opengis.net/def/bblocks/profile/api-common-component/> .
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+
+bbapi: a owl:Ontology ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "OGC API Common Component Profile (STUB)" ;
+    owl:imports bblocks:model .
+
+bbapi:ApiComponentBBlock a owl:Class ;
+    rdfs:label "OGC API component" ;
+    rdfs:comment "A reusable OpenAPI-level building block (path, parameter, header, response, schema) traceable to an OGC API conformance class." ;
+    rdfs:subClassOf bblocks:BBlock .
+
+bbapi:apiComponentItemClass a rim:RegisterItemClass ;
+    dct:description "Register item class of the OGC API Common register of reusable components. Items must be bbapi:ApiComponentBBlock." ;
+    dct:title "OGC API component" ;
+    rim:validatedBy bbapi:ApiComponentBBlockShape .
+
+bbapi:registerSpecification a rim:RegisterSpecification ;
+    dct:description "Entry requirements: the shapes of this profile. Acceptance decisions: the OGC API Common Standards Working Group." ;
+    dct:title "OGC API Common component register — register specification (STUB)" ;
+    rim:definesSubstantiveChange "Any change that would make a previously valid API response, request or schema instance invalid." .
+

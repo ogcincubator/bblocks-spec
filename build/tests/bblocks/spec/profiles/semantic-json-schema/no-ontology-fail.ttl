@@ -1,0 +1,20 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<bblocks://ogc.example.unexplained-schema> a rim:RegisterItem,
+        bblocks:BBlock,
+        <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/SemanticSchemaBBlock> ;
+    dct:title "A schema whose terms are not defined anywhere" ;
+    rim:functionalIdentifier "ogc.example.unexplained-schema"^^xsd:anyURI ;
+    rim:itemClass <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/semanticSchemaItemClass> ;
+    rim:objectIdentifier "bblocks://ogc.example.unexplained-schema"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:valid ;
+    bblocks:dependsOn <bblocks://ogc.geo.features.feature> ;
+    bblocks:hasJsonLdContext <https://example.org/unexplained/context.jsonld> ;
+    bblocks:hasSchema <https://example.org/unexplained/schema.json> ;
+    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/schema> ;
+    bblocks:status <http://www.opengis.net/def/status/stable> .
+

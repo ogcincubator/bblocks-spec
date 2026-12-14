@@ -1,0 +1,43 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix bbic:    <https://www.opengis.net/def/bblocks/item-class/> .
+@prefix status:  <http://www.opengis.net/def/status/> .
+@prefix rim:     <https://w3id.org/ogc/rim/> .
+@prefix prof:    <http://www.w3.org/ns/dx/prof/> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# Requirements on every building block, in addition to the inherited
+# rim:RegisterItemShape (object identifier, item class, validity and
+# publication status). Profiles add their own shapes; they never relax these.
+
+bblocks:BBlockShape a sh:NodeShape ;
+    sh:targetClass bblocks:BBlock ;
+    sh:property [
+        sh:path rim:functionalIdentifier ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A building block has exactly one itemIdentifier." ;
+    ] ;
+    sh:property [
+        sh:path dct:title ;
+        sh:minCount 1 ;
+        sh:message "A building block has a name." ;
+    ] ;
+    sh:property [
+        sh:path bblocks:status ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( status:retired status:superseded status:experimental status:stable
+                status:under-development status:invalid status:reserved status:submitted ) ;
+    ] ;
+    sh:property [
+        sh:path bblocks:itemClass ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( bbic:schema bbic:datatype bbic:path bbic:parameter bbic:header bbic:cookie
+                bbic:response bbic:api bbic:model bbic:requirements-class bbic:clause
+                bbic:terms bbic:references ) ;
+    ] ;
+    sh:property [ sh:path dct:hasVersion ;   sh:maxCount 1 ] ;
+    sh:property [ sh:path dct:created ;      sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path dct:modified ;     sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path bblocks:dependsOn ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path prof:isProfileOf ;  sh:nodeKind sh:IRI ] .

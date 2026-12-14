@@ -1,0 +1,5 @@
+{
+  "itemIdentifier": "ogc.example.no-status",
+  "name": "A building block without a status",
+  "itemClass": "schema"
+}

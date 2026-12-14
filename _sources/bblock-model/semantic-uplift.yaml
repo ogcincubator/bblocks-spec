@@ -1,0 +1,8 @@
+# Derives the Registered Item Model management metadata that register.json does not
+# state directly. Every step is idempotent, so profiles re-run these steps (see their
+# own semantic-uplift.yaml) before adding their own.
+additionalSteps:
+  - type: jq
+    ref: uplift/item-iri.jq
+  - type: sparql-update
+    ref: uplift/register-item.sparql

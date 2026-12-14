@@ -1,0 +1,11 @@
+# Entering the hydrology register: re-run the base and parent profile steps
+# (idempotent), then assert the domain class and item class.
+additionalSteps:
+  - type: jq
+    ref: ../../bblock-model/uplift/item-iri.jq
+  - type: sparql-update
+    ref: ../../bblock-model/uplift/register-item.sparql
+  - type: sparql-update
+    ref: ../../profiles/semantic-json-schema/uplift/enter-register.sparql
+  - type: sparql-update
+    ref: uplift/enter-register.sparql

@@ -1,0 +1,367 @@
+{
+  "title": "Validation report for ogc.bblocks.spec.bblock-model - Building Block Information Model",
+  "bblockName": "Building Block Information Model",
+  "bblockId": "ogc.bblocks.spec.bblock-model",
+  "result": true,
+  "items": [
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/bblock-model/tests/no-status-fail.json",
+        "url": "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/tests/no-status-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using no-status-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "no-status-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD no-status-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "no-status-fail.ttl",
+              "size": 7,
+              "isError": false,
+              "message": "Output Turtle no-status-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'status' is a required property",
+              "isError": true,
+              "message": "ValidationError: 'status' is a required property\n\nFailed validating 'required' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'Building block register entry',\n     'description': 'STUB. One building block entry, as published in a '\n                    'register.json (the fields of bblock.json plus\\n'\n                    'the fields the postprocessor adds). Only the fields '\n                    'relevant to the register item model are\\n'\n                    'constrained here; the authoritative metadata schema '\n                    'is bblock.schema.yaml in bblocks-postprocess.\\n',\n     'type': 'object',\n     'required': ['itemIdentifier', 'name', 'status', 'itemClass'],\n     'properties': {'id': {'description': 'IRI of the building block. '\n                                          'Normally absent from '\n                                          'register.json; uplift sets it '\n                                          'to\\n'\n                                          'bblocks://{itemIdentifier}.\\n',\n                           'type': 'string',\n                           'format': 'uri',\n                           'x-jsonld-id': '@id'},\n                    'itemIdentifier': {'description': 'Globally unique, '\n                                                      'dot-separated '\n                                                      'identifier '\n                                                      '(register '\n                                                      'identifier-prefix + '\n                                                      'path).',\n                                       'type': 'string',\n                                       'pattern': '^[A-Za-z0-9_-]+(\\\\.[A-Za-z0-9_-]+)+$',\n                                       'x-jsonld-id': 'https://w3id.org/ogc/rim/functionalIdentifier',\n                                       'x-jsonld-type': 'http://www.w3.org/2001/XMLSchema#anyURI'},\n                    'name': {'type': 'string',\n                             'x-jsonld-id': 'http://purl.org/dc/terms/title'},\n                    'abstract': {'type': 'string',\n                                 'x-jsonld-id': 'http://purl.org/dc/terms/abstract'},\n                    'description': {'type': 'string',\n                                    'x-jsonld-id': 'http://purl.org/dc/terms/description'},\n                    'status': {'enum': ['retired',\n                                        'superseded',\n                                        'experimental',\n                                        'stable',\n                                        'under-development',\n                                        'invalid',\n                                        'reserved',\n                                        'submitted'],\n                               'x-jsonld-id': 'https://www.opengis.net/def/bblocks/status',\n                               'x-jsonld-type': '@id',\n                               'x-jsonld-base': 'http://www.opengis.net/def/status/'},\n                    'itemClass': {'description': 'Technical kind of '\n                                                 'building block (not the '\n                                                 'RIM register item '\n                                                 'class).',\n                                  'enum': ['schema',\n                                           'datatype',\n                                           'path',\n                                           'parameter',\n                                           'header',\n                                           'cookie',\n                                           'response',\n                                           'api',\n                                           'model',\n                                           'requirements-class',\n                                           'clause',\n                                           'terms',\n                                           'references'],\n                                  'x-jsonld-id': 'https://www.opengis.net/def/bblocks/itemClass',\n                                  'x-jsonld-type': '@id',\n                                  'x-jsonld-base': 'https://www.opengis.net/def/bblocks/item-class/'},\n                    'version': {'type': 'string',\n                                'x-jsonld-id': 'http://purl.org/dc/terms/hasVersion'},\n                    'dateTimeAddition': {'type': 'string',\n                                         'format': 'date-time',\n                                         'x-jsonld-id': 'http://purl.org/dc/terms/created',\n                                         'x-jsonld-type': 'http://www.w3.org/2001/XMLSchema#dateTime'},\n                    'dateOfLastChange': {'type': 'string',\n                                         'format': 'date',\n                                         'x-jsonld-id': 'http://purl.org/dc/terms/modified',\n                                         'x-jsonld-type': 'http://www.w3.org/2001/XMLSchema#date'},\n                    'register': {'type': 'string'},\n                    'predecessor': {'type': 'string',\n                                    'x-jsonld-id': 'https://w3id.org/ogc/rim/supersedes',\n                                    'x-jsonld-type': '@vocab',\n                                    'x-jsonld-vocab': 'https://www.opengis.net/def/bblocks///'},\n                    'successor': {'type': 'string',\n                                  'x-jsonld-id': 'https://w3id.org/ogc/rim/supersededBy',\n                                  'x-jsonld-type': '@vocab',\n                                  'x-jsonld-vocab': 'https://www.opengis.net/def/bblocks///'},\n                    'dependsOn': {'$ref': '#/$defs/bblockRefs',\n                                  'x-jsonld-id': 'https://www.opengis.net/def/bblocks/dependsOn',\n                                  'x-jsonld-type': '@vocab',\n                                  'x-jsonld-vocab': 'https://www.opengis.net/def/bblocks///'},\n                    'isProfileOf': {'$ref': '#/$defs/bblockRefs',\n                                    'x-jsonld-id': 'http://www.w3.org/ns/dx/prof/isProfileOf',\n                                    'x-jsonld-type': '@vocab',\n                                    'x-jsonld-vocab': 'https://www.opengis.net/def/bblocks///'},\n                    'seeAlso': {'type': 'array',\n                                'items': {'type': 'string'},\n                                'x-jsonld-id': 'http://www.w3.org/2000/01/rdf-schema#seeAlso',\n                                'x-jsonld-type': '@id'},\n                    'schema': {'description': 'Annotated schema URLs, '\n                                              'keyed by media type.',\n                               'type': 'object',\n                               'additionalProperties': {'type': 'string',\n                                                        'format': 'uri'},\n                               'x-jsonld-id': 'https://www.opengis.net/def/bblocks/hasSchema',\n                               'x-jsonld-type': '@id',\n                               'x-jsonld-container': '@index'},\n                    'ldContext': {'type': 'string',\n                                  'format': 'uri',\n                                  'x-jsonld-id': 'https://www.opengis.net/def/bblocks/hasJsonLdContext',\n                                  'x-jsonld-type': '@id'},\n                    'ontology': {'type': 'string',\n                                 'format': 'uri',\n                                 'x-jsonld-id': 'https://www.opengis.net/def/bblocks/hasOntology',\n                                 'x-jsonld-type': '@id'},\n                    'requirementClasses': {'type': 'array',\n                                           'items': {'type': 'string',\n                                                     'format': 'uri'},\n                                           'x-jsonld-id': 'https://www.opengis.net/def/bblocks/requirementClass',\n                                           'x-jsonld-type': '@id'},\n                    'conformanceClasses': {'type': 'array',\n                                           'items': {'type': 'string',\n                                                     'pattern': '^https?://.*'},\n                                           'x-jsonld-id': 'https://www.opengis.net/def/bblocks/conformanceClass',\n                                           'x-jsonld-type': '@id'},\n                    'sources': {'type': 'array',\n                                'items': {'type': 'object',\n                                          'required': ['title'],\n                                          'properties': {'title': {'type': 'string',\n                                                                   'x-jsonld-id': 'http://www.w3.org/2000/01/rdf-schema#label'},\n                                                         'link': {'type': 'string',\n                                                                  'format': 'uri',\n                                                                  'x-jsonld-id': '@id'}}},\n                                'x-jsonld-id': 'http://purl.org/dc/terms/source'},\n                    'tags': {'type': 'array',\n                             'items': {'type': 'string'},\n                             'x-jsonld-id': 'http://www.w3.org/ns/dcat#keyword'}},\n     '$defs': {'bblockRefs': {'description': 'bblocks:// URIs (as '\n                                             'published in register.json) '\n                                             'or bare identifiers.',\n                              'oneOf': [{'type': 'string'},\n                                        {'type': 'array',\n                                         'items': {'type': 'string'}}]}},\n     'x-jsonld-prefixes': {'rim': 'https://w3id.org/ogc/rim/',\n                           'xsd': 'http://www.w3.org/2001/XMLSchema#',\n                           'dct': 'http://purl.org/dc/terms/',\n                           'bblocks': 'https://www.opengis.net/def/bblocks/',\n                           'prof': 'http://www.w3.org/ns/dx/prof/',\n                           'rdfs': 'http://www.w3.org/2000/01/rdf-schema#',\n                           'dcat': 'http://www.w3.org/ns/dcat#'},\n     'x-bblocks-metadata': {'itemIdentifier': 'ogc.bblocks.spec.bblock-model',\n                            'register': 'https://ogcincubator.github.io/bblocks-spec/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-14'},\n     '$id': 'file:///github/workspace/build/annotated/bblocks/spec/bblock-model/schema.yaml'}\n\nOn instance:\n    {'itemIdentifier': 'ogc.example.no-status',\n     'name': 'A building block without a status',\n     'itemClass': 'schema'}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix bblocks: <https://www.opengis.net/def/bblocks/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix status: <http://www.opengis.net/def/status/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <bblocks://ogc.example.no-status> ;\n            sh:resultMessage \"Less than 1 values on <bblocks://ogc.example.no-status>->bblocks:status\" ;\n            sh:resultPath bblocks:status ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:in ( status:retired status:superseded status:experimental status:stable status:under-development status:invalid status:reserved status:submitted ) ;\n                    sh:maxCount 1 ;\n                    sh:minCount 1 ;\n                    sh:path bblocks:status ] ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "bblocks://ogc.example.no-status",
+              "resultPath": "bblocks:status",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "bblocks:BBlockShape/sh:property (path bblocks:status)",
+              "value": null,
+              "resultMessage": "Less than 1 values on <bblocks://ogc.example.no-status>->bblocks:status",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: bblocks:BBlockShape/sh:property (path bblocks:status)\n  Focus node: <bblocks://ogc.example.no-status>\n  Result path: bblocks:status\n  Message: Less than 1 values on <bblocks://ogc.example.no-status>->bblocks:status"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.example.no-status>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: <bblocks://ogc.example.no-status>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix rim: <https://w3id.org/ogc/rim/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <bblocks://ogc.example.no-status> ;\n            sh:resultMessage \"Less than 1 values on <bblocks://ogc.example.no-status>->rim:validityStatus\" ;\n            sh:resultPath rim:validityStatus ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:class rim:ValidityStatus ;\n                    sh:maxCount 1 ;\n                    sh:minCount 1 ;\n                    sh:path rim:validityStatus ] ],\n        [ a sh:ValidationResult ;\n            sh:focusNode <bblocks://ogc.example.no-status> ;\n            sh:resultMessage \"Less than 1 values on <bblocks://ogc.example.no-status>->rim:publicationStatus\" ;\n            sh:resultPath rim:publicationStatus ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:class rim:PublicationStatus ;\n                    sh:maxCount 1 ;\n                    sh:minCount 1 ;\n                    sh:path rim:publicationStatus ] ] .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: 2 violations"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "bblocks://ogc.example.no-status",
+              "resultPath": "rim:validityStatus",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "rim:RegisterItemShape/sh:property (path rim:validityStatus)",
+              "value": null,
+              "resultMessage": "Less than 1 values on <bblocks://ogc.example.no-status>->rim:validityStatus",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: rim:RegisterItemShape/sh:property (path rim:validityStatus)\n  Focus node: <bblocks://ogc.example.no-status>\n  Result path: rim:validityStatus\n  Message: Less than 1 values on <bblocks://ogc.example.no-status>->rim:validityStatus"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "bblocks://ogc.example.no-status",
+              "resultPath": "rim:publicationStatus",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "rim:RegisterItemShape/sh:property (path rim:publicationStatus)",
+              "value": null,
+              "resultMessage": "Less than 1 values on <bblocks://ogc.example.no-status>->rim:publicationStatus",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: rim:RegisterItemShape/sh:property (path rim:publicationStatus)\n  Focus node: <bblocks://ogc.example.no-status>\n  Result path: rim:publicationStatus\n  Message: Less than 1 values on <bblocks://ogc.example.no-status>->rim:publicationStatus"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": [
+                    "<bblocks://ogc.example.no-status>"
+                  ]
+                },
+                "rim:RegisterShape": {
+                  "nodes": []
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: <bblocks://ogc.example.no-status>\n - Shape rim:RegisterShape: *none*\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from uplift/item-iri.jq"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from uplift/register-item.sparql"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/bblocks/spec/bblock-model/feature-entry.json",
+        "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/bblock-model/feature-entry.json",
+        "exampleIndex": 1,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using examples/feature-entry.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "feature-entry.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD feature-entry.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "feature-entry.ttl",
+              "size": 20,
+              "isError": false,
+              "message": "Output Turtle feature-entry.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.geo.features.feature>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: <bblocks://ogc.geo.features.feature>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": [
+                    "<bblocks://ogc.geo.features.feature>"
+                  ]
+                },
+                "rim:RegisterShape": {
+                  "nodes": []
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: <bblocks://ogc.geo.features.feature>\n - Shape rim:RegisterShape: *none*\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from uplift/item-iri.jq"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from uplift/register-item.sparql"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  }
+}

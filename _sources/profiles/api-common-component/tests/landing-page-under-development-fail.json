@@ -1,0 +1,13 @@
+{
+  "itemIdentifier": "ogc.api.common.landingPage",
+  "name": "Landing page",
+  "status": "under-development",
+  "itemClass": "schema",
+  "version": "1.0",
+  "conformanceClasses": [
+    "http://www.opengis.net/spec/ogcapi-common-1/1.0/conf/core"
+  ],
+  "schema": {
+    "application/json": "https://opengeospatial.github.io/bblocks/annotated-schemas/api/common/landingPage/schema.json"
+  }
+}

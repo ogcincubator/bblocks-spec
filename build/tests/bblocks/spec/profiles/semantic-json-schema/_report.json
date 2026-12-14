@@ -1,0 +1,395 @@
+{
+  "title": "Validation report for ogc.bblocks.spec.profiles.semantic-json-schema - Semantically Annotated JSON Schema Profile",
+  "bblockName": "Semantically Annotated JSON Schema Profile",
+  "bblockId": "ogc.bblocks.spec.profiles.semantic-json-schema",
+  "result": true,
+  "items": [
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/profiles/semantic-json-schema/tests/no-ontology-fail.json",
+        "url": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/tests/no-ontology-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using no-ontology-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "no-ontology-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD no-ontology-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "no-ontology-fail.ttl",
+              "size": 14,
+              "isError": false,
+              "message": "Output Turtle no-ontology-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "graph": "@prefix bbsem: <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <bblocks://ogc.example.unexplained-schema> ;\n            sh:resultMessage \"A semantically annotated schema block declares an ontology, or depends (directly or transitively) on a building block that declares one.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:OrConstraintComponent ;\n            sh:sourceShape bbsem:SemanticSchemaBBlockShape ;\n            sh:value <bblocks://ogc.example.unexplained-schema> ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "bblocks://ogc.example.unexplained-schema",
+              "resultPath": null,
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent",
+              "sourceShape": "https://www.opengis.net/def/bblocks/profile/semantic-json-schema/SemanticSchemaBBlockShape",
+              "sourceShapeDescription": "bbsem:SemanticSchemaBBlockShape",
+              "value": "<bblocks://ogc.example.unexplained-schema>",
+              "resultMessage": "A semantically annotated schema block declares an ontology, or depends (directly or transitively) on a building block that declares one.",
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:OrConstraintComponent):\n  Source shape: bbsem:SemanticSchemaBBlockShape\n  Focus node: <bblocks://ogc.example.unexplained-schema>\n  Value: <bblocks://ogc.example.unexplained-schema>\n  Message: A semantically annotated schema block declares an ontology, or depends (directly or transitively) on a building block that declares one."
+            },
+            {
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "focusNodes": {
+                "bbsem:SemanticSchemaBBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.example.unexplained-schema>"
+                  ]
+                },
+                "bbsem:SemanticSchemaItemClassShape": {
+                  "nodes": [
+                    "<https://www.opengis.net/def/bblocks/profile/semantic-json-schema/semanticSchemaItemClass>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:\n - Shape bbsem:SemanticSchemaBBlockShape: <bblocks://ogc.example.unexplained-schema>\n - Shape bbsem:SemanticSchemaItemClassShape: <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/semanticSchemaItemClass>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.example.unexplained-schema>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: <bblocks://ogc.example.unexplained-schema>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": [
+                    "<bblocks://ogc.example.unexplained-schema>"
+                  ]
+                },
+                "rim:RegisterShape": {
+                  "nodes": []
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: <bblocks://ogc.example.unexplained-schema>\n - Shape rim:RegisterShape: *none*\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from uplift/enter-register.sparql"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/bblocks/spec/profiles/semantic-json-schema/register-item-schema.json",
+        "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/profiles/semantic-json-schema/register-item-schema.json",
+        "exampleIndex": 1,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using examples/register-item-schema.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "register-item-schema.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD register-item-schema.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "register-item-schema.ttl",
+              "size": 21,
+              "isError": false,
+              "message": "Output Turtle register-item-schema.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+            },
+            {
+              "isError": false,
+              "message": "Using snippet SHACL closures:\n - examples/register-item-dependencies.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "focusNodes": {
+                "bbsem:SemanticSchemaBBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.rim.schemas.register-item>"
+                  ]
+                },
+                "bbsem:SemanticSchemaItemClassShape": {
+                  "nodes": [
+                    "bbsem:semanticSchemaItemClass"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:\n - Shape bbsem:SemanticSchemaBBlockShape: <bblocks://ogc.rim.schemas.register-item>\n - Shape bbsem:SemanticSchemaItemClassShape: bbsem:semanticSchemaItemClass\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.rim.schemas.register-item>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: <bblocks://ogc.rim.schemas.register-item>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": [
+                    "<bblocks://ogc.rim.schemas.register-item>"
+                  ]
+                },
+                "rim:RegisterShape": {
+                  "nodes": []
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: <bblocks://ogc.rim.schemas.register-item>\n - Shape rim:RegisterShape: *none*\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from uplift/enter-register.sparql"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  }
+}

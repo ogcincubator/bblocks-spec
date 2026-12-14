@@ -1,0 +1,22 @@
+{
+  "itemIdentifier": "example.hydrology.streamflow-observation",
+  "name": "Streamflow observation",
+  "abstract": "An observation of discharge at a stream gauge, as a SOSA observation with hydrology-specific observed properties and units.",
+  "status": "experimental",
+  "dateTimeAddition": "2026-12-14T00:00:00Z",
+  "dateOfLastChange": "2026-12-14",
+  "itemClass": "schema",
+  "version": "0.1",
+  "dependsOn": [
+    "bblocks://example.hydrology.gauged-observation"
+  ],
+  "ldContext": "https://example.org/hydrology-bblocks/build/annotated/hydrology/streamflow-observation/context.jsonld",
+  "schema": {
+    "application/json": "https://example.org/hydrology-bblocks/build/annotated/hydrology/streamflow-observation/schema.json"
+  },
+  "tags": [
+    "hydrology",
+    "streamflow",
+    "observation"
+  ]
+}

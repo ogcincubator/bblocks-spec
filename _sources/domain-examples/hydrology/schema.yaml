@@ -1,0 +1,18 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Hydrology building block register entry (example domain profile)
+description: STUB. Example entry requirements set by an application domain.
+allOf:
+  - $ref: bblocks://ogc.bblocks.spec.profiles.semantic-json-schema
+  - type: object
+    required:
+      - dependsOn
+      - tags
+    properties:
+      status:
+        enum:
+          - experimental
+          - stable
+      tags:
+        type: array
+        contains:
+          const: hydrology

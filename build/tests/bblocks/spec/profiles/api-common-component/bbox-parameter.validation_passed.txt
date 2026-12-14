@@ -1,0 +1,52 @@
+Validation report for ogc.bblocks.spec.profiles.api-common-component - OGC API Common Component Profile
+=== Files ===
+Using examples/bbox-parameter.json from examples
+JSON-LD context is present - uplifting
+Output JSON-LD bbox-parameter.jsonld created
+Output Turtle bbox-parameter.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+Validation passed
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/api-common-component/ontology.ttl
+ - /github/workspace/_sources/profiles/api-common-component/closure.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+Validation result for _sources/profiles/api-common-component/shapes.shacl: no results
+Focus nodes for _sources/profiles/api-common-component/shapes.shacl:
+ - Shape bbapi:ApiComponentBBlockShape/sh:property/sh:qualifiedValueShape: *none*
+ - Shape bbapi:ApiComponentBBlockShape: <bblocks://ogc.geo.common.parameters.bbox>
+ - Shape bbapi:ApiComponentItemClassShape: bbapi:apiComponentItemClass
+
+Validation result for _sources/bblock-model/shapes.shacl: no results
+Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: <bblocks://ogc.geo.common.parameters.bbox>
+
+Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results
+Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: <bblocks://ogc.geo.common.parameters.bbox>
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+
+=== End SHACL ===
+
+=== Semantic Uplift ===
+Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq
+Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql
+Running post-uplift sparql-update transform step from uplift/enter-register.sparql
+=== End Semantic Uplift ===
+

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    {
+      "bblocks": "https://www.opengis.net/def/bblocks/",
+      "rim": "https://w3id.org/ogc/rim/",
+      "dct": "http://purl.org/dc/terms/"
+    },
+    "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/context.jsonld"
+  ],
+  "itemIdentifier": "ogc.geo.features.feature",
+  "name": "Feature",
+  "abstract": "A feature. Any spatial object that may or may not have a geometry.",
+  "status": "stable",
+  "dateTimeAddition": "2023-05-19T00:00:00Z",
+  "dateOfLastChange": "2023-05-19",
+  "itemClass": "schema",
+  "register": "ogc-building-block-register",
+  "version": "1.0",
+  "dependsOn": [
+    "bblocks://ogc.geo.common.data_types.geojson"
+  ],
+  "schema": {
+    "application/yaml": "https://opengeospatial.github.io/bblocks/annotated-schemas/geo/features/feature/schema.yaml",
+    "application/json": "https://opengeospatial.github.io/bblocks/annotated-schemas/geo/features/feature/schema.json"
+  },
+  "ldContext": "https://opengeospatial.github.io/bblocks/annotated-schemas/geo/features/feature/context.jsonld",
+  "tags": [
+    "feature",
+    "geojson"
+  ],
+  "id": "bblocks://ogc.geo.features.feature"
+}

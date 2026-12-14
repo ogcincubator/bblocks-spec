@@ -1,0 +1,147 @@
+@prefix bbic: <https://www.opengis.net/def/bblocks/item-class/> .
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+prof:isProfileOf rdfs:subPropertyOf rim:relatedItem .
+
+bblocks:buildingBlockItemClass a rim:RegisterItemClass ;
+    dct:description "Default register item class of a building block. Profiles define narrower item classes carrying their own entry requirements." ;
+    dct:title "Building block" ;
+    rim:validatedBy bblocks:BBlockShape .
+
+bblocks:conformanceClass a owl:ObjectProperty ;
+    rdfs:label "conformance class" ;
+    rdfs:comment "A ModSpec conformance class this building block refers to." .
+
+bblocks:dependsOn a owl:ObjectProperty ;
+    rdfs:label "depends on" ;
+    rdfs:domain bblocks:BBlock ;
+    rdfs:range bblocks:BBlock ;
+    rdfs:subPropertyOf rim:relatedItem .
+
+bblocks:hasJsonLdContext a owl:ObjectProperty ;
+    rdfs:label "has JSON-LD context" ;
+    rdfs:comment "The assembled JSON-LD context for this building block." ;
+    rdfs:subPropertyOf prof:hasResource .
+
+bblocks:hasOntology a owl:ObjectProperty ;
+    rdfs:label "has ontology" ;
+    rdfs:comment "An RDF ontology declared by this building block." ;
+    rdfs:subPropertyOf prof:hasResource .
+
+bblocks:hasSchema a owl:ObjectProperty ;
+    rdfs:label "has schema" ;
+    rdfs:comment "An (annotated) JSON Schema for this building block." ;
+    rdfs:subPropertyOf prof:hasResource .
+
+bblocks:itemClass a owl:ObjectProperty ;
+    rdfs:label "building block kind" ;
+    rdfs:comment "The technical kind of a building block (bblock.json itemClass): schema, api, parameter, model, ... Not to be confused with rim:itemClass." ;
+    rdfs:domain bblocks:BBlock ;
+    rdfs:range skos:Concept .
+
+bblocks:model a owl:Ontology ;
+    dct:description "Aligns the OGC Building Blocks metadata vocabulary with the Registered Item Model so that any Building Blocks register can be read as an ISO 19135 register." ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "Building Block Information Model (profile of the Registered Item Model)" ;
+    owl:imports rim: .
+
+bblocks:requirementClass a owl:ObjectProperty ;
+    rdfs:label "requirement class" ;
+    rdfs:comment "A ModSpec requirements class that can be used to validate this building block." .
+
+bblocks:status a owl:ObjectProperty ;
+    rdfs:label "status" ;
+    rdfs:domain bblocks:BBlock .
+
+bbic:api a skos:Concept ;
+    skos:definition "Partial or full OpenAPI document" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "api" .
+
+bbic:clause a skos:Concept ;
+    skos:definition "Prose-only clause" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "clause" .
+
+bbic:cookie a skos:Concept ;
+    skos:definition "OpenAPI cookie" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "cookie" .
+
+bbic:datatype a skos:Concept ;
+    skos:definition "Simple JSON Schema data type" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "datatype" .
+
+bbic:header a skos:Concept ;
+    skos:definition "OpenAPI header" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "header" .
+
+bbic:model a skos:Concept ;
+    skos:definition "Ontology or data model" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "model" .
+
+bbic:parameter a skos:Concept ;
+    skos:definition "OpenAPI parameter" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "parameter" .
+
+bbic:path a skos:Concept ;
+    skos:definition "OpenAPI path" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "path" .
+
+bbic:references a skos:Concept ;
+    skos:definition "Normative and informative references clause" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "references" .
+
+bbic:requirements-class a skos:Concept ;
+    skos:definition "ModSpec requirements class" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "requirements class" .
+
+bbic:response a skos:Concept ;
+    skos:definition "OpenAPI response object" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "response" .
+
+bbic:schema a skos:Concept ;
+    skos:definition "Full JSON Schema object / feature type" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "schema" .
+
+bbic:terms a skos:Concept ;
+    skos:definition "Terms and definitions clause" ;
+    skos:inScheme bbic: ;
+    skos:prefLabel "terms" .
+
+bblocks:BBlock a owl:Class ;
+    rdfs:label "Building block" ;
+    rdfs:comment "A reusable specification component, governed as an item of a Building Blocks register." ;
+    rdfs:subClassOf rim:RegisterItem .
+
+bbic: a skos:ConceptScheme ;
+    skos:hasTopConcept bbic:api,
+        bbic:clause,
+        bbic:cookie,
+        bbic:datatype,
+        bbic:header,
+        bbic:model,
+        bbic:parameter,
+        bbic:path,
+        bbic:references,
+        bbic:requirements-class,
+        bbic:response,
+        bbic:schema,
+        bbic:terms ;
+    skos:prefLabel "Building block kinds" .
+

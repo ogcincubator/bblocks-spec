@@ -1,0 +1,22 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix bbsem: <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+
+bbsem: a owl:Ontology ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "Semantically Annotated JSON Schema Profile (STUB)" ;
+    owl:imports bblocks:model .
+
+bbsem:SemanticSchemaBBlock a owl:Class ;
+    rdfs:label "Semantically annotated JSON Schema building block" ;
+    rdfs:comment "A JSON Schema building block with a JSON-LD context, whose terms are defined by an ontology it declares or depends on." ;
+    rdfs:subClassOf bblocks:BBlock .
+
+bbsem:semanticSchemaItemClass a rim:RegisterItemClass ;
+    dct:description "Register item class for semantically annotated JSON Schema building blocks. Items must be bbsem:SemanticSchemaBBlock." ;
+    dct:title "Semantically annotated JSON Schema" ;
+    rim:validatedBy bbsem:SemanticSchemaBBlockShape .
+

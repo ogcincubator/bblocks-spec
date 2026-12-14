@@ -1,0 +1,9 @@
+# Entering this register: the register asserts the profile class and item class.
+# The core steps are re-run first (they are idempotent).
+additionalSteps:
+  - type: jq
+    ref: ../../bblock-model/uplift/item-iri.jq
+  - type: sparql-update
+    ref: ../../bblock-model/uplift/register-item.sparql
+  - type: sparql-update
+    ref: uplift/enter-register.sparql

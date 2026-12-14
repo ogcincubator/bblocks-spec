@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Building block register entry",
+  "description": "STUB. One building block entry, as published in a register.json (the fields of bblock.json plus\nthe fields the postprocessor adds). Only the fields relevant to the register item model are\nconstrained here; the authoritative metadata schema is bblock.schema.yaml in bblocks-postprocess.\n",
+  "type": "object",
+  "required": [
+    "itemIdentifier",
+    "name",
+    "status",
+    "itemClass"
+  ],
+  "properties": {
+    "id": {
+      "description": "IRI of the building block. Normally absent from register.json; uplift sets it to\nbblocks://{itemIdentifier}.\n",
+      "type": "string",
+      "format": "uri",
+      "x-jsonld-id": "@id"
+    },
+    "itemIdentifier": {
+      "description": "Globally unique, dot-separated identifier (register identifier-prefix + path).",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)+$",
+      "x-jsonld-id": "https://w3id.org/ogc/rim/functionalIdentifier",
+      "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#anyURI"
+    },
+    "name": {
+      "type": "string",
+      "x-jsonld-id": "http://purl.org/dc/terms/title"
+    },
+    "abstract": {
+      "type": "string",
+      "x-jsonld-id": "http://purl.org/dc/terms/abstract"
+    },
+    "description": {
+      "type": "string",
+      "x-jsonld-id": "http://purl.org/dc/terms/description"
+    },
+    "status": {
+      "enum": [
+        "retired",
+        "superseded",
+        "experimental",
+        "stable",
+        "under-development",
+        "invalid",
+        "reserved",
+        "submitted"
+      ],
+      "x-jsonld-id": "https://www.opengis.net/def/bblocks/status",
+      "x-jsonld-type": "@id",
+      "x-jsonld-base": "http://www.opengis.net/def/status/"
+    },
+    "itemClass": {
+      "description": "Technical kind of building block (not the RIM register item class).",
+      "enum": [
+        "schema",
+        "datatype",
+        "path",
+        "parameter",
+        "header",
+        "cookie",
+        "response",
+        "api",
+        "model",
+        "requirements-class",
+        "clause",
+        "terms",
+        "references"
+      ],
+      "x-jsonld-id": "https://www.opengis.net/def/bblocks/itemClass",
+      "x-jsonld-type": "@id",
+      "x-jsonld-base": "https://www.opengis.net/def/bblocks/item-class/"
+    },
+    "version": {
+      "type": "string",
+      "x-jsonld-id": "http://purl.org/dc/terms/hasVersion"
+    },
+    "dateTimeAddition": {
+      "type": "string",
+      "format": "date-time",
+      "x-jsonld-id": "http://purl.org/dc/terms/created",
+      "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "dateOfLastChange": {
+      "type": "string",
+      "format": "date",
+      "x-jsonld-id": "http://purl.org/dc/terms/modified",
+      "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#date"
+    },
+    "register": {
+      "type": "string"
+    },
+    "predecessor": {
+      "type": "string",
+      "x-jsonld-id": "https://w3id.org/ogc/rim/supersedes",
+      "x-jsonld-type": "@vocab",
+      "x-jsonld-vocab": "https://www.opengis.net/def/bblocks///"
+    },
+    "successor": {
+      "type": "string",
+      "x-jsonld-id": "https://w3id.org/ogc/rim/supersededBy",
+      "x-jsonld-type": "@vocab",
+      "x-jsonld-vocab": "https://www.opengis.net/def/bblocks///"
+    },
+    "dependsOn": {
+      "$ref": "#/$defs/bblockRefs",
+      "x-jsonld-id": "https://www.opengis.net/def/bblocks/dependsOn",
+      "x-jsonld-type": "@vocab",
+      "x-jsonld-vocab": "https://www.opengis.net/def/bblocks///"
+    },
+    "isProfileOf": {
+      "$ref": "#/$defs/bblockRefs",
+      "x-jsonld-id": "http://www.w3.org/ns/dx/prof/isProfileOf",
+      "x-jsonld-type": "@vocab",
+      "x-jsonld-vocab": "https://www.opengis.net/def/bblocks///"
+    },
+    "seeAlso": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-jsonld-id": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+      "x-jsonld-type": "@id"
+    },
+    "schema": {
+      "description": "Annotated schema URLs, keyed by media type.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "format": "uri"
+      },
+      "x-jsonld-id": "https://www.opengis.net/def/bblocks/hasSchema",
+      "x-jsonld-type": "@id",
+      "x-jsonld-container": "@index"
+    },
+    "ldContext": {
+      "type": "string",
+      "format": "uri",
+      "x-jsonld-id": "https://www.opengis.net/def/bblocks/hasJsonLdContext",
+      "x-jsonld-type": "@id"
+    },
+    "ontology": {
+      "type": "string",
+      "format": "uri",
+      "x-jsonld-id": "https://www.opengis.net/def/bblocks/hasOntology",
+      "x-jsonld-type": "@id"
+    },
+    "requirementClasses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "x-jsonld-id": "https://www.opengis.net/def/bblocks/requirementClass",
+      "x-jsonld-type": "@id"
+    },
+    "conformanceClasses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://.*"
+      },
+      "x-jsonld-id": "https://www.opengis.net/def/bblocks/conformanceClass",
+      "x-jsonld-type": "@id"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "x-jsonld-id": "http://www.w3.org/2000/01/rdf-schema#label"
+          },
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "x-jsonld-id": "@id"
+          }
+        }
+      },
+      "x-jsonld-id": "http://purl.org/dc/terms/source"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-jsonld-id": "http://www.w3.org/ns/dcat#keyword"
+    }
+  },
+  "$defs": {
+    "bblockRefs": {
+      "description": "bblocks:// URIs (as published in register.json) or bare identifiers.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    }
+  },
+  "x-jsonld-prefixes": {
+    "rim": "https://w3id.org/ogc/rim/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dct": "http://purl.org/dc/terms/",
+    "bblocks": "https://www.opengis.net/def/bblocks/",
+    "prof": "http://www.w3.org/ns/dx/prof/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "dcat": "http://www.w3.org/ns/dcat#"
+  },
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.bblocks.spec.bblock-model",
+    "register": "https://ogcincubator.github.io/bblocks-spec/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2026-12-14"
+  }
+}

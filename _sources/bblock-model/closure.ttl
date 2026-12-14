@@ -1,0 +1,14 @@
+# Specification closure for the Building Block Information Model: the
+# RDF that its shapes (and the inherited RIM shapes) need whatever the
+# data. Declared once, here; profiles inherit it.
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix rim:     <https://w3id.org/ogc/rim/> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+
+rim:valid       a rim:ValidityStatus .
+rim:invalid     a rim:ValidityStatus .
+rim:published   a rim:PublicationStatus .
+rim:unpublished a rim:PublicationStatus .
+
+bblocks:buildingBlockItemClass a rim:RegisterItemClass ;
+    dct:title "Building block" .

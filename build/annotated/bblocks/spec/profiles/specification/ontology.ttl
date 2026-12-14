@@ -1,0 +1,27 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix bbspec: <https://www.opengis.net/def/bblocks/profile/specification/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+
+bbspec: a owl:Ontology ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "OGC Specification Building Block Profile (STUB)" ;
+    owl:imports bblocks:model .
+
+bbspec:SpecificationBBlock a owl:Class ;
+    rdfs:label "Specification building block" ;
+    rdfs:comment "A building block that defines an OGC specification (a Standard or a part of one), with ModSpec requirements and conformance classes." ;
+    rdfs:subClassOf bblocks:BBlock .
+
+bbspec:registerSpecification a rim:RegisterSpecification ;
+    dct:description "Entry requirements: the shapes of this profile. Acceptance decisions: the responsible Standards Working Group, subject to OGC Technical Committee approval." ;
+    dct:title "Register of OGC specification building blocks — register specification (STUB)" ;
+    rim:definesSubstantiveChange "A change to a requirements class or conformance class, or to the set of building blocks the specification depends on." .
+
+bbspec:specificationItemClass a rim:RegisterItemClass ;
+    dct:description "Register item class of a register of OGC specifications. Items must be bbspec:SpecificationBBlock." ;
+    dct:title "OGC specification" ;
+    rim:validatedBy bbspec:SpecificationBBlockShape .
+

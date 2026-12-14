@@ -1,0 +1,24 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<bblocks://ogc.example.spec-without-conformance> a rim:RegisterItem,
+        bblocks:BBlock,
+        <https://www.opengis.net/def/bblocks/profile/specification/SpecificationBBlock> ;
+    dct:hasVersion "1.0" ;
+    dct:source <https://example.org/spec> ;
+    dct:title "A specification without conformance classes" ;
+    rim:functionalIdentifier "ogc.example.spec-without-conformance"^^xsd:anyURI ;
+    rim:itemClass <https://www.opengis.net/def/bblocks/profile/specification/specificationItemClass> ;
+    rim:objectIdentifier "bblocks://ogc.example.spec-without-conformance"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:valid ;
+    bblocks:dependsOn <bblocks://ogc.geo.features.feature> ;
+    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/api> ;
+    bblocks:requirementClass <http://www.opengis.net/spec/example/1.0/req/core> ;
+    bblocks:status <http://www.opengis.net/def/status/stable> .
+
+<https://example.org/spec> rdfs:label "Example specification" .
+

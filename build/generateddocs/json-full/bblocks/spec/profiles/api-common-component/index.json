@@ -1,0 +1,124 @@
+
+
+{
+  "itemIdentifier": "ogc.bblocks.spec.profiles.api-common-component",
+  "name": "OGC API Common Component Profile",
+  "highlighted": true,
+  "group": "Building Blocks Model",
+  "abstract": "Entry requirements for a register of reusable OGC API components (paths, parameters, headers, responses, schemas) that OGC API Common could maintain for other OGC API Standards to reuse.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-14T00:00:00Z",
+  "dateOfLastChange": "2026-12-14",
+  "itemClass": "schema",
+  "version": "0.1",
+  "isProfileOf": [
+    "ogc.bblocks.spec.bblock-model"
+  ],
+  "rdfType": [
+    "https://www.opengis.net/def/bblocks/profile/api-common-component/ApiComponentBBlock"
+  ],
+  "shaclShapes": {
+    "ogc.bblocks.spec.profiles.api-common-component": [
+      "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/api-common-component/shapes.shacl"
+    ],
+    "ogc.bblocks.spec.bblock-model": [
+      "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl"
+    ],
+    "ogc.rim.core-ontology": [
+      "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+    ]
+  },
+  "shaclClosures": [
+    "closure.ttl"
+  ],
+  "sources": [
+    {
+      "title": "OGC API - Common",
+      "link": "https://ogcapi.ogc.org/common/"
+    }
+  ],
+  "tags": [
+    "building blocks",
+    "register",
+    "OGC API",
+    "OpenAPI"
+  ],
+  "dependsOn": [
+    "ogc.bblocks.spec.bblock-model"
+  ],
+  "ontology": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/ontology.ttl",
+  "schema": {
+    "application/yaml": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/schema.yaml",
+    "application/json": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/schema.json"
+  },
+  "sourceSchema": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/api-common-component/schema.yaml",
+  "ldContext": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/context.jsonld",
+  "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/resolvedProperties.json",
+  "sourceFiles": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/api-common-component/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/ogcincubator/bblocks-spec/blob/master/build/tests/bblocks/spec/profiles/api-common-component/",
+  "semanticUplift": {
+    "additionalSteps": [
+      {
+        "type": "jq",
+        "ref": "../../bblock-model/uplift/item-iri.jq",
+        "stage": "pre",
+        "code": "# The item IRI is bblocks://{itemIdentifier}, as in the postprocessor's bblocks.ttl.\nif type == \"object\" and has(\"itemIdentifier\") and (has(\"id\") | not)\nthen .id = (\"bblocks://\" + .itemIdentifier)\nelse . end\n"
+      },
+      {
+        "type": "sparql-update",
+        "ref": "../../bblock-model/uplift/register-item.sparql",
+        "stage": "post",
+        "code": "# Building block -> RIM register item.\nPREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\nPREFIX status:  <http://www.opengis.net/def/status/>\nPREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>\n\n# 1. Every entry with an itemIdentifier is a building block and a register item;\n#    its object identifier is its IRI.\nINSERT {\n  ?b a bblocks:BBlock , rim:RegisterItem ;\n     rim:objectIdentifier ?oid .\n}\nWHERE {\n  ?b rim:functionalIdentifier ?fid .\n  FILTER(isIRI(?b))\n  FILTER NOT EXISTS { ?b rim:objectIdentifier ?any }\n  BIND(STRDT(STR(?b), xsd:anyURI) AS ?oid)\n} ;\n\n# 2. Default register item class. A profile that assigns a narrower class\n#    replaces this one (and this step does nothing if it already has).\nINSERT { ?b rim:itemClass bblocks:buildingBlockItemClass }\nWHERE {\n  ?b a bblocks:BBlock .\n  FILTER NOT EXISTS { ?b rim:itemClass ?any }\n} ;\n\n# 3. Building block status -> ISO 19135 validity and publication status.\n#    PROVISIONAL mapping, see docs/design.md (\"Status mapping\").\nINSERT { ?b rim:validityStatus ?v ; rim:publicationStatus ?p }\nWHERE {\n  ?b bblocks:status ?s .\n  VALUES (?s ?v ?p) {\n    (status:stable            rim:valid   rim:published)\n    (status:experimental      rim:valid   rim:published)\n    (status:under-development rim:valid   rim:unpublished)\n    (status:submitted         rim:valid   rim:unpublished)\n    (status:reserved          rim:valid   rim:unpublished)\n    (status:superseded        rim:invalid rim:published)\n    (status:retired           rim:invalid rim:published)\n    (status:invalid           rim:invalid rim:unpublished)\n  }\n  FILTER NOT EXISTS { ?b rim:validityStatus ?any }\n}\n"
+      },
+      {
+        "type": "sparql-update",
+        "ref": "uplift/enter-register.sparql",
+        "stage": "post",
+        "code": "PREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX bbapi:   <https://www.opengis.net/def/bblocks/profile/api-common-component/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\n\nDELETE { ?b rim:itemClass bblocks:buildingBlockItemClass }\nINSERT { ?b a bbapi:ApiComponentBBlock ; rim:itemClass bbapi:apiComponentItemClass }\nWHERE  { ?b rim:itemClass bblocks:buildingBlockItemClass }\n"
+      }
+    ]
+  },
+  "description": "## OGC API Common Component Profile\n\n**Status: design stub.** See the [design document](https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md).\n\nThis profile treats OGC API Common as a **register of reusable components**. Other OGC API\nStandards build their APIs from paths, parameters, headers, responses and schemas held in it.\nThe profile of the Building Block Information Model (`ogc.bblocks.spec.bblock-model`)\nsets what a component must provide to enter that register:\n\n| Requirement | JSON (`register.json`) | RDF (SHACL) |\n|---|---|---|\n| be an OpenAPI-level component (`path`, `parameter`, `header`, `cookie`, `response`, `schema`, `datatype` or `api`) | `itemClass` | `bblocks:itemClass` |\n| be released for reuse: `experimental` or `stable` (or retained for history as `superseded`/`retired`) | `status` | `bblocks:status` |\n| trace to at least one conformance class of an OGC API Standard (`http://www.opengis.net/spec/ogcapi-...`) | `conformanceClasses` | `bblocks:conformanceClass` |\n| publish a (JSON) schema | `schema` | `bblocks:hasSchema` |\n\nThese are the entry rules of a register of lower-level building blocks. Compare them with the\nspecification profile (`ogc.bblocks.spec.profiles.specification`): a specification is\nassembled from components like these, and is what a Standards Working Group governs.\n\nItems entering this register are `bbapi:ApiComponentBBlock` with register item class\n`bbapi:apiComponentItemClass`.\n",
+  "examples": [
+    {
+      "title": "A reusable parameter entering the OGC API Common component register",
+      "base-output-filename": "bbox-parameter",
+      "content": "The `bbox` parameter from the main OGC Building Blocks register (fields abridged,\nconformance class added). It is stable, traces to an OGC API conformance class and\npublishes a schema, so it can enter the component register as a\n`bbapi:ApiComponentBBlock`. The negative test shows the landing page block, which\nis still `under-development` and so cannot enter yet.\n",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/api-common-component/examples/bbox-parameter.json",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/profiles/api-common-component/bbox-parameter.json",
+          "sizeBytes": 780,
+          "code": "{\n  \"itemIdentifier\": \"ogc.geo.common.parameters.bbox\",\n  \"name\": \"bbox\",\n  \"abstract\": \"The bbox query parameter: only items whose geometry intersects the bounding box are returned.\",\n  \"status\": \"stable\",\n  \"dateTimeAddition\": \"2023-05-19T00:00:00Z\",\n  \"dateOfLastChange\": \"2023-05-19\",\n  \"itemClass\": \"parameter\",\n  \"version\": \"1.0\",\n  \"conformanceClasses\": [\n    \"http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core\"\n  ],\n  \"schema\": {\n    \"application/yaml\": \"https://opengeospatial.github.io/bblocks/annotated-schemas/geo/common/parameters/bbox/schema.yaml\",\n    \"application/json\": \"https://opengeospatial.github.io/bblocks/annotated-schemas/geo/common/parameters/bbox/schema.json\"\n  },\n  \"dependsOn\": [\n    \"bblocks://ogc.geo.common.data_types.bounding_box\"\n  ]\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/profiles/api-common-component/bbox-parameter.jsonld",
+          "sizeBytes": 1171,
+          "code": "{\n  \"@context\": [\n    {\n      \"bblocks\": \"https://www.opengis.net/def/bblocks/\",\n      \"bbapi\": \"https://www.opengis.net/def/bblocks/profile/api-common-component/\",\n      \"rim\": \"https://w3id.org/ogc/rim/\"\n    },\n    \"https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/context.jsonld\"\n  ],\n  \"itemIdentifier\": \"ogc.geo.common.parameters.bbox\",\n  \"name\": \"bbox\",\n  \"abstract\": \"The bbox query parameter: only items whose geometry intersects the bounding box are returned.\",\n  \"status\": \"stable\",\n  \"dateTimeAddition\": \"2023-05-19T00:00:00Z\",\n  \"dateOfLastChange\": \"2023-05-19\",\n  \"itemClass\": \"parameter\",\n  \"version\": \"1.0\",\n  \"conformanceClasses\": [\n    \"http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core\"\n  ],\n  \"schema\": {\n    \"application/yaml\": \"https://opengeospatial.github.io/bblocks/annotated-schemas/geo/common/parameters/bbox/schema.yaml\",\n    \"application/json\": \"https://opengeospatial.github.io/bblocks/annotated-schemas/geo/common/parameters/bbox/schema.json\"\n  },\n  \"dependsOn\": [\n    \"bblocks://ogc.geo.common.data_types.bounding_box\"\n  ],\n  \"id\": \"bblocks://ogc.geo.common.parameters.bbox\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/profiles/api-common-component/bbox-parameter.ttl",
+          "sizeBytes": 1502,
+          "code": "@prefix bbapi: <https://www.opengis.net/def/bblocks/profile/api-common-component/> .\n@prefix bblocks: <https://www.opengis.net/def/bblocks/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix rim: <https://w3id.org/ogc/rim/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<bblocks://ogc.geo.common.parameters.bbox> a rim:RegisterItem,\n        bblocks:BBlock,\n        bbapi:ApiComponentBBlock ;\n    dct:abstract \"The bbox query parameter: only items whose geometry intersects the bounding box are returned.\" ;\n    dct:created \"2023-05-19T00:00:00+00:00\"^^xsd:dateTime ;\n    dct:hasVersion \"1.0\" ;\n    dct:modified \"2023-05-19\"^^xsd:date ;\n    dct:title \"bbox\" ;\n    rim:functionalIdentifier \"ogc.geo.common.parameters.bbox\"^^xsd:anyURI ;\n    rim:itemClass bbapi:apiComponentItemClass ;\n    rim:objectIdentifier \"bblocks://ogc.geo.common.parameters.bbox\"^^xsd:anyURI ;\n    rim:publicationStatus rim:published ;\n    rim:validityStatus rim:valid ;\n    bblocks:conformanceClass <http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core> ;\n    bblocks:dependsOn <bblocks://ogc.geo.common.data_types.bounding_box> ;\n    bblocks:hasSchema <https://opengeospatial.github.io/bblocks/annotated-schemas/geo/common/parameters/bbox/schema.json>,\n        <https://opengeospatial.github.io/bblocks/annotated-schemas/geo/common/parameters/bbox/schema.yaml> ;\n    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/parameter> ;\n    bblocks:status <http://www.opengis.net/def/status/stable> .\n\n"
+        }
+      ],
+      "prefixes": {
+        "bblocks": "https://www.opengis.net/def/bblocks/",
+        "bbapi": "https://www.opengis.net/def/bblocks/profile/api-common-component/",
+        "rim": "https://w3id.org/ogc/rim/"
+      }
+    }
+  ],
+  "examplePrefixes": {
+    "bblocks": "https://www.opengis.net/def/bblocks/",
+    "bbapi": "https://www.opengis.net/def/bblocks/profile/api-common-component/",
+    "rim": "https://w3id.org/ogc/rim/"
+  },
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: OGC API Common component register entry\ndescription: STUB. Entry requirements for a register of reusable OGC API components.\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/schema.yaml\n- type: object\n  required:\n  - conformanceClasses\n  - schema\n  properties:\n    itemClass:\n      enum:\n      - path\n      - parameter\n      - header\n      - cookie\n      - response\n      - schema\n      - datatype\n      - api\n    status:\n      enum:\n      - experimental\n      - stable\n      - superseded\n      - retired\n    conformanceClasses:\n      type: array\n      minItems: 1\n      contains:\n        type: string\n        pattern: ^http://www\\.opengis\\.net/spec/ogcapi-\nx-bblocks-metadata:\n  itemIdentifier: ogc.bblocks.spec.profiles.api-common-component\n  register: https://ogcincubator.github.io/bblocks-spec/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-14'\n",
+  "gitRepository": "https://github.com/ogcincubator/bblocks-spec",
+  "gitPath": "_sources/profiles/api-common-component"
+}

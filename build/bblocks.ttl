@@ -1,0 +1,421 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix iana: <http://www.iana.org/assignments/> .
+@prefix linkrel: <http://www.iana.org/assignments/relation/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix schema: <https://schema.org/> .
+@prefix shacl: <https://www.w3.org/TR/shacl/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://docs.ogc.org/is/08-131r3/08-131r3.html> rdfs:label "OGC Modular Specification (ModSpec)" .
+
+<https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md> rdfs:label "Building Blocks information model as a profile of the Registered Item Model (design document)" .
+
+<https://github.com/opengeospatial/bblocks-postprocess/blob/master/ogc/bblocks/schemas/bblock.schema.yaml> rdfs:label "bblock.json metadata schema" .
+
+<https://ogcapi.ogc.org/common/> rdfs:label "OGC API - Common" .
+
+<https://ogcincubator.github.io/bblocks-spec/build/bblocks.ttl> a prov:Entity ;
+    dct:format "text/turtle" ;
+    prov:wasAttributedTo _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ;
+    prov:wasGeneratedBy [ a prov:Activity ;
+            prov:endedAtTime "2026-12-14T05:22:15.388501"^^xsd:dateTime ;
+            prov:startedAtTime "2026-12-14T05:22:15.178521"^^xsd:dateTime ;
+            prov:used [ a prov:Entity ;
+                    dct:format "application/yaml" ;
+                    rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ],
+                [ a prov:Entity ;
+                    dct:format "application/json" ;
+                    dct:hasVersion "git:bafc8465f85118a59626cf4e69d575eef4372934" ;
+                    rdfs:seeAlso <https://ogcincubator.github.io/bblocks-spec/build/register.json> ] ;
+            prov:wasAssociatedWith _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ] .
+
+<https://www.iso.org/standard/86261.html> rdfs:label "ISO 19135:2026, Geographic information — Registration and register governance" .
+
+<https://www.w3.org/TR/vocab-ssn/> rdfs:label "W3C/OGC Semantic Sensor Network Ontology (SOSA/SSN)" .
+
+<bblocks://ogc.bblocks.spec.domain-examples.hydrology> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Example: Hydrology Domain Profile" ;
+    dct:abstract "An illustrative application domain profile: the entry requirements a hydrology community might set for its own register of building blocks, on top of the semantically annotated JSON Schema profile."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-14T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/build/generateddocs/json-full/bblocks/spec/domain-examples/hydrology/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/bblock/ogc.bblocks.spec.domain-examples.hydrology> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/build/generateddocs/markdown/bblocks/spec/domain-examples/hydrology/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-14"^^xsd:date ;
+    dct:source <https://www.w3.org/TR/vocab-ssn/> ;
+    rdfs:subClassOf <https://example.org/def/hydrology-bblocks/HydrologyBBlock> ;
+    skos:inScheme <https://ogcincubator.github.io/bblocks-spec/> ;
+    skos:prefLabel "Example: Hydrology Domain Profile" ;
+    skos:topConceptOf <https://ogcincubator.github.io/bblocks-spec/> ;
+    dcat:keyword "building blocks",
+        "domain profile",
+        "example",
+        "hydrology",
+        "register" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo owl:Ontology ;
+            dct:format "text/turtle" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/ontology.ttl> ;
+            prof:hasRole role:specification ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.rim.core-ontology> ;
+            prof:hasArtifact <https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.bblocks.spec.domain-examples.hydrology> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/_sources/domain-examples/hydrology/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.bblocks.spec.profiles.semantic-json-schema> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.bblocks.spec.bblock-model> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
+    prof:isProfileOf <bblocks://ogc.bblocks.spec.profiles.semantic-json-schema> ;
+    bblocks:dependsOn <bblocks://ogc.bblocks.spec.profiles.semantic-json-schema> ;
+    bblocks:status <http://www.opengis.net/def/status/experimental> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.bblocks.spec.profiles.api-common-component> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "OGC API Common Component Profile" ;
+    dct:abstract "Entry requirements for a register of reusable OGC API components (paths, parameters, headers, responses, schemas) that OGC API Common could maintain for other OGC API Standards to reuse."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-14T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/build/generateddocs/json-full/bblocks/spec/profiles/api-common-component/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/bblock/ogc.bblocks.spec.profiles.api-common-component> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/build/generateddocs/markdown/bblocks/spec/profiles/api-common-component/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-14"^^xsd:date ;
+    dct:source <https://ogcapi.ogc.org/common/> ;
+    rdfs:subClassOf <https://www.opengis.net/def/bblocks/profile/api-common-component/ApiComponentBBlock> ;
+    skos:inScheme <https://ogcincubator.github.io/bblocks-spec/> ;
+    skos:prefLabel "OGC API Common Component Profile" ;
+    skos:topConceptOf <https://ogcincubator.github.io/bblocks-spec/> ;
+    dcat:keyword "OGC API",
+        "OpenAPI",
+        "building blocks",
+        "register" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.bblocks.spec.bblock-model> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo owl:Ontology ;
+            dct:format "text/turtle" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/ontology.ttl> ;
+            prof:hasRole role:specification ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.bblocks.spec.profiles.api-common-component> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/_sources/profiles/api-common-component/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.rim.core-ontology> ;
+            prof:hasArtifact <https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    prof:isProfileOf <bblocks://ogc.bblocks.spec.bblock-model> ;
+    bblocks:dependsOn <bblocks://ogc.bblocks.spec.bblock-model> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.bblocks.spec.profiles.specification> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "OGC Specification Building Block Profile" ;
+    dct:abstract "Entry requirements for a register of building blocks that define OGC specifications (Standards and their parts): ModSpec requirements and conformance classes, a published source document, a version, and the building blocks the specification is assembled from."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-14T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/build/generateddocs/json-full/bblocks/spec/profiles/specification/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/bblock/ogc.bblocks.spec.profiles.specification> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/build/generateddocs/markdown/bblocks/spec/profiles/specification/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-14"^^xsd:date ;
+    dct:source <https://docs.ogc.org/is/08-131r3/08-131r3.html> ;
+    rdfs:subClassOf <https://www.opengis.net/def/bblocks/profile/specification/SpecificationBBlock> ;
+    skos:inScheme <https://ogcincubator.github.io/bblocks-spec/> ;
+    skos:prefLabel "OGC Specification Building Block Profile" ;
+    skos:topConceptOf <https://ogcincubator.github.io/bblocks-spec/> ;
+    dcat:keyword "ModSpec",
+        "building blocks",
+        "register",
+        "specification" ;
+    prof:hasResource [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.bblocks.spec.bblock-model> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo owl:Ontology ;
+            dct:format "text/turtle" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/ontology.ttl> ;
+            prof:hasRole role:specification ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.bblocks.spec.profiles.specification> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/_sources/profiles/specification/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.rim.core-ontology> ;
+            prof:hasArtifact <https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
+    prof:isProfileOf <bblocks://ogc.bblocks.spec.bblock-model> ;
+    bblocks:dependsOn <bblocks://ogc.bblocks.spec.bblock-model> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.bblocks.spec.profiles.semantic-json-schema> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Semantically Annotated JSON Schema Profile" ;
+    dct:abstract "Entry requirements for JSON Schema building blocks whose data has defined meaning: a JSON-LD context, and either an ontology declared by the block or a dependency (direct or transitive) on a block that declares one."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-14T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/build/generateddocs/json-full/bblocks/spec/profiles/semantic-json-schema/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/bblock/ogc.bblocks.spec.profiles.semantic-json-schema> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/build/generateddocs/markdown/bblocks/spec/profiles/semantic-json-schema/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-14"^^xsd:date ;
+    dct:source <https://www.w3.org/TR/json-ld11/> ;
+    rdfs:subClassOf <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/SemanticSchemaBBlock> ;
+    skos:inScheme <https://ogcincubator.github.io/bblocks-spec/> ;
+    skos:prefLabel "Semantically Annotated JSON Schema Profile" ;
+    skos:topConceptOf <https://ogcincubator.github.io/bblocks-spec/> ;
+    dcat:keyword "JSON Schema",
+        "JSON-LD",
+        "building blocks",
+        "register",
+        "semantics" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.bblocks.spec.profiles.semantic-json-schema> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.bblocks.spec.bblock-model> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo owl:Ontology ;
+            dct:format "text/turtle" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/ontology.ttl> ;
+            prof:hasRole role:specification ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.rim.core-ontology> ;
+            prof:hasArtifact <https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
+    prof:isProfileOf <bblocks://ogc.bblocks.spec.bblock-model> ;
+    bblocks:dependsOn <bblocks://ogc.bblocks.spec.bblock-model> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<https://www.w3.org/TR/json-ld11/> rdfs:label "JSON-LD 1.1" .
+
+<https://ogcincubator.github.io/bblocks-spec/> a skos:ConceptScheme,
+        dcat:Catalog,
+        bblocks:BBlocksRegister ;
+    rdfs:label "Building Blocks - OGC Building Blocks Specification" ;
+    dct:abstract """The information model of OGC Building Blocks, expressed as a profile of the
+Registered Item Model (ISO 19135:2026), with sub-profiles that set the entry
+requirements for specific registers of building blocks.
+"""^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:description """A Building Blocks register *is* a register: every building block is a governed
+register item with an identifier, a status and a change history. This repository
+models the building block information model as a **profile of the
+[Registered Item Model](https://ogcincubator.github.io/registered-item-model/)**,
+so that the metadata in any `register.json` can be read as ISO 19135 register
+metadata through a JSON-LD context.
+
+Sub-profiles add the requirements a building block must meet to enter a particular
+register: a register of **OGC specifications**, a register of reusable
+**OGC API Common components**, and **semantically annotated JSON Schema** blocks.
+Application domains may profile these further; a hydrology example is included.
+
+See [the design document](https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md).
+**Status: design stubs, for discussion.**
+"""^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:modified "2026-12-14T05:22:10.352601"^^xsd:dateTime ;
+    owl:imports <https://ogcincubator.github.io/registered-item-model/build/register.json>,
+        <https://opengeospatial.github.io/bblocks/register.json> ;
+    skos:hasTopConcept <bblocks://ogc.bblocks.spec.bblock-model>,
+        <bblocks://ogc.bblocks.spec.domain-examples.hydrology>,
+        <bblocks://ogc.bblocks.spec.profiles.api-common-component>,
+        <bblocks://ogc.bblocks.spec.profiles.semantic-json-schema>,
+        <bblocks://ogc.bblocks.spec.profiles.specification> ;
+    skos:prefLabel "Building Blocks - OGC Building Blocks Specification" ;
+    prof:hasResource [ rdfs:label "This Building Blocks Register in JSON format" ;
+            dct:type "application/json" ;
+            iana:relation linkrel:self ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-spec/build/register.json> ],
+        [ rdfs:label "This Building Blocks Register in RDF Turtle format" ;
+            dct:type "text/turtle" ;
+            iana:relation linkrel:self ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-spec/build/bblocks.ttl> ],
+        [ rdfs:label "This Building Blocks Register in JSON-LD format" ;
+            dct:type "application/ld+json" ;
+            iana:relation linkrel:self ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-spec/build/bblocks.jsonld> ] ;
+    foaf:homepage <https://ogcincubator.github.io/bblocks-spec/> ;
+    bblocks:hasValidationReport <https://ogcincubator.github.io/bblocks-spec/build/tests/report.html> .
+
+<bblocks://ogc.bblocks.spec.bblock-model> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Building Block Information Model" ;
+    dct:abstract "The information model of an OGC Building Block, expressed as a profile of the Registered Item Model (ISO 19135:2026): every building block is a governed register item, and register.json metadata maps onto register item metadata through a JSON-LD context."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-14T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/build/generateddocs/markdown/bblocks/spec/bblock-model/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/build/generateddocs/json-full/bblocks/spec/bblock-model/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-spec/bblock/ogc.bblocks.spec.bblock-model> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-14"^^xsd:date ;
+    dct:source <https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md>,
+        <https://github.com/opengeospatial/bblocks-postprocess/blob/master/ogc/bblocks/schemas/bblock.schema.yaml>,
+        <https://www.iso.org/standard/86261.html> ;
+    rdfs:subClassOf <https://w3id.org/ogc/rim/RegisterItem>,
+        bblocks:BBlock ;
+    skos:closeMatch bblocks:BBlock ;
+    skos:inScheme <https://ogcincubator.github.io/bblocks-spec/> ;
+    skos:prefLabel "Building Block Information Model" ;
+    skos:topConceptOf <https://ogcincubator.github.io/bblocks-spec/> ;
+    dcat:keyword "ISO 19135",
+        "building blocks",
+        "metadata",
+        "register" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.bblocks.spec.bblock-model> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo owl:Ontology ;
+            dct:format "text/turtle" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/ontology.ttl> ;
+            prof:hasRole role:specification ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.rim.core-ontology> ;
+            prof:hasArtifact <https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    prof:isProfileOf <bblocks://ogc.rim.core-ontology> ;
+    bblocks:dependsOn <bblocks://ogc.rim.core-ontology> ;
+    bblocks:hasSourceJsonLdContext <https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/context.jsonld> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+_:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 a prov:Agent,
+        schema:SoftwareApplication ;
+    rdfs:label "OGC-NA tools" ;
+    dct:hasVersion "0.6.3" ;
+    rdfs:seeAlso <https://github.com/opengeospatial/ogc-na-tools> .
+

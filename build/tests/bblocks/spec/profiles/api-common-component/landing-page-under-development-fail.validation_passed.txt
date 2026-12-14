@@ -1,0 +1,72 @@
+Validation report for ogc.bblocks.spec.profiles.api-common-component - OGC API Common Component Profile
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using landing-page-under-development-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD landing-page-under-development-fail.jsonld created
+Output Turtle landing-page-under-development-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: 'under-development' is not one of ['experimental', 'stable', 'superseded', 'retired']
+
+Failed validating 'enum' in schema['allOf'][1]['properties']['status']:
+    {'enum': ['experimental', 'stable', 'superseded', 'retired']}
+
+On instance['status']:
+    'under-development'
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/api-common-component/ontology.ttl
+ - /github/workspace/_sources/profiles/api-common-component/closure.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+Validation result for _sources/profiles/api-common-component/shapes.shacl: 1 violation
+
+** Validation error **
+Violation (sh:InConstraintComponent):
+  Source shape: bbapi:ApiComponentBBlockShape/sh:property (path bblocks:status)
+  Focus node: <bblocks://ogc.api.common.landingPage>
+  Result path: bblocks:status
+  Value: <http://www.opengis.net/def/status/under-development>
+  Message: Only released (experimental or stable) components, or retired ones kept for history, are in the component register.
+Focus nodes for _sources/profiles/api-common-component/shapes.shacl:
+ - Shape bbapi:ApiComponentBBlockShape/sh:property/sh:qualifiedValueShape: *none*
+ - Shape bbapi:ApiComponentBBlockShape: <bblocks://ogc.api.common.landingPage>
+ - Shape bbapi:ApiComponentItemClassShape: <https://www.opengis.net/def/bblocks/profile/api-common-component/apiComponentItemClass>
+
+Validation result for _sources/bblock-model/shapes.shacl: no results
+Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: <bblocks://ogc.api.common.landingPage>
+
+Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results
+Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: <bblocks://ogc.api.common.landingPage>
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+
+=== End SHACL ===
+
+=== Semantic Uplift ===
+Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq
+Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql
+Running post-uplift sparql-update transform step from uplift/enter-register.sparql
+=== End Semantic Uplift ===
+

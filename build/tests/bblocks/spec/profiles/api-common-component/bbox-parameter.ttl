@@ -1,0 +1,26 @@
+@prefix bbapi: <https://www.opengis.net/def/bblocks/profile/api-common-component/> .
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<bblocks://ogc.geo.common.parameters.bbox> a rim:RegisterItem,
+        bblocks:BBlock,
+        bbapi:ApiComponentBBlock ;
+    dct:abstract "The bbox query parameter: only items whose geometry intersects the bounding box are returned." ;
+    dct:created "2023-05-19T00:00:00+00:00"^^xsd:dateTime ;
+    dct:hasVersion "1.0" ;
+    dct:modified "2023-05-19"^^xsd:date ;
+    dct:title "bbox" ;
+    rim:functionalIdentifier "ogc.geo.common.parameters.bbox"^^xsd:anyURI ;
+    rim:itemClass bbapi:apiComponentItemClass ;
+    rim:objectIdentifier "bblocks://ogc.geo.common.parameters.bbox"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:valid ;
+    bblocks:conformanceClass <http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core> ;
+    bblocks:dependsOn <bblocks://ogc.geo.common.data_types.bounding_box> ;
+    bblocks:hasSchema <https://opengeospatial.github.io/bblocks/annotated-schemas/geo/common/parameters/bbox/schema.json>,
+        <https://opengeospatial.github.io/bblocks/annotated-schemas/geo/common/parameters/bbox/schema.yaml> ;
+    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/parameter> ;
+    bblocks:status <http://www.opengis.net/def/status/stable> .
+

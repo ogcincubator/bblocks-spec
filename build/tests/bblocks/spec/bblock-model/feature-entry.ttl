@@ -1,0 +1,27 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<bblocks://ogc.geo.features.feature> a rim:RegisterItem,
+        bblocks:BBlock ;
+    dct:abstract "A feature. Any spatial object that may or may not have a geometry." ;
+    dct:created "2023-05-19T00:00:00+00:00"^^xsd:dateTime ;
+    dct:hasVersion "1.0" ;
+    dct:modified "2023-05-19"^^xsd:date ;
+    dct:title "Feature" ;
+    dcat:keyword "feature",
+        "geojson" ;
+    rim:functionalIdentifier "ogc.geo.features.feature"^^xsd:anyURI ;
+    rim:itemClass bblocks:buildingBlockItemClass ;
+    rim:objectIdentifier "bblocks://ogc.geo.features.feature"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:valid ;
+    bblocks:dependsOn <bblocks://ogc.geo.common.data_types.geojson> ;
+    bblocks:hasJsonLdContext <https://opengeospatial.github.io/bblocks/annotated-schemas/geo/features/feature/context.jsonld> ;
+    bblocks:hasSchema <https://opengeospatial.github.io/bblocks/annotated-schemas/geo/features/feature/schema.json>,
+        <https://opengeospatial.github.io/bblocks/annotated-schemas/geo/features/feature/schema.yaml> ;
+    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/schema> ;
+    bblocks:status <http://www.opengis.net/def/status/stable> .
+

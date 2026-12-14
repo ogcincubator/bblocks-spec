@@ -1,0 +1,7 @@
+PREFIX bbsem:   <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/>
+PREFIX hydrobb: <https://example.org/def/hydrology-bblocks/>
+PREFIX rim:     <https://w3id.org/ogc/rim/>
+
+DELETE { ?b rim:itemClass bbsem:semanticSchemaItemClass }
+INSERT { ?b a hydrobb:HydrologyBBlock ; rim:itemClass hydrobb:hydrologyItemClass }
+WHERE  { ?b rim:itemClass bbsem:semanticSchemaItemClass }

@@ -1,0 +1,61 @@
+Validation report for ogc.bblocks.spec.domain-examples.hydrology - Example: Hydrology Domain Profile
+=== Files ===
+Using examples/streamflow-observation.json from examples
+JSON-LD context is present - uplifting
+Output JSON-LD streamflow-observation.jsonld created
+Output Turtle streamflow-observation.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+Validation passed
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/closure.ttl
+Using snippet SHACL closures:
+ - examples/streamflow-dependencies.ttl
+Validation result for _sources/domain-examples/hydrology/shapes.shacl: no results
+Focus nodes for _sources/domain-examples/hydrology/shapes.shacl:
+ - Shape hydrobb:HydrologyBBlockShape: <bblocks://example.hydrology.streamflow-observation>
+ - Shape hydrobb:HydrologyItemClassShape: hydrobb:hydrologyItemClass
+
+Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results
+Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:
+ - Shape bbsem:SemanticSchemaBBlockShape: <bblocks://example.hydrology.streamflow-observation>
+ - Shape bbsem:SemanticSchemaItemClassShape: bbsem:semanticSchemaItemClass
+
+Validation result for _sources/bblock-model/shapes.shacl: no results
+Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: <bblocks://example.hydrology.streamflow-observation>
+
+Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results
+Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: <bblocks://example.hydrology.streamflow-observation>
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+
+=== End SHACL ===
+
+=== Semantic Uplift ===
+Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq
+Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql
+Running post-uplift sparql-update transform step from ../../profiles/semantic-json-schema/uplift/enter-register.sparql
+Running post-uplift sparql-update transform step from uplift/enter-register.sparql
+=== End Semantic Uplift ===
+

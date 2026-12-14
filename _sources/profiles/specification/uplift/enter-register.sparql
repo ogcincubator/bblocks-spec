@@ -1,0 +1,7 @@
+PREFIX bblocks: <https://www.opengis.net/def/bblocks/>
+PREFIX bbspec:  <https://www.opengis.net/def/bblocks/profile/specification/>
+PREFIX rim:     <https://w3id.org/ogc/rim/>
+
+DELETE { ?b rim:itemClass bblocks:buildingBlockItemClass }
+INSERT { ?b a bbspec:SpecificationBBlock ; rim:itemClass bbspec:specificationItemClass }
+WHERE  { ?b rim:itemClass bblocks:buildingBlockItemClass }

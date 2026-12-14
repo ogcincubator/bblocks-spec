@@ -1,0 +1,1694 @@
+
+
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Building Blocks validation report</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+        <style>
+            .entry-message.text-warning-emphasis,
+            .entry-message.text-danger {
+                border-left: 3px solid var(--bs-warning);
+                padding-left: .4rem;
+            }
+            .entry-message.text-danger {
+                border-left-color: var(--bs-danger);
+            }
+            .entry-message {
+                white-space: pre-wrap;
+                font-size: 80%;
+                line-height: 1.1;
+            }
+            *[data-bs-toggle] .caret {
+                display: inline-block;
+                transform: rotate(90deg);
+                transition: transform 0.25s;
+            }
+            *[data-bs-toggle].collapsed .caret {
+                transform: rotate(0deg);
+            }
+            .highlighted {
+                animation: highlight-border 3500ms ease-out;
+            }
+            .highlighted h2 button {
+                animation: highlight 3500ms ease-out;
+            }
+            @keyframes highlight {
+                0% {
+                    background: #ffff90;
+                }
+                100% {
+                    background: var(--bs-accordion-active-bg);
+                }
+            }
+            @keyframes highlight-border {
+                0% {
+                    border-color: red;
+                    border-width: 2px;
+                }
+                100% {
+                    border-color: var(--bs-accordion-border-color);
+                    border-width: var(--bs-accordion-border-width);
+                }
+            }
+            .anchor {
+                color: black;
+                opacity: 0;
+                text-decoration: none;
+                margin-left: 0.5em;
+                margin-right: 0.5em;
+            }
+            .anchor-container:hover .anchor {
+                opacity: 60%;
+            }
+            .anchor-container:hover .anchor:hover {
+                opacity: 100%;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1 class="title">Building blocks validation report</h1>
+            <small class="datetime">Generated at 2026-12-14T05:22:15.174255+00:00</small>
+                <p class="summary fw-semibold text-success">
+                    Number of passing building blocks: 5 / 5 (100%)
+                </p>
+            <div class="text-end small" id="expand-collapse">
+                <a href="#" class="expand-all">Expand all</a>
+                <a href="#" class="collapse-all">Collapse all</a>
+            </div>
+                <div class="accordion mt-2" id="bblock-reports">
+                        <div class="accordion-item bblock-report" data-bblock-id="ogc.bblocks.spec.bblock-model" id="bblock-ogc.bblocks.spec.bblock-model">
+                            <h2 class="accordion-header bblock-title anchor-container">
+                                <button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bblock-collapse-ogc\.bblocks\.spec\.bblock-model">
+                                    <div class="flex-fill">
+                                        Building Block Information Model
+                                        <small class="ms-2 bblock-id">ogc.bblocks.spec.bblock-model</small>
+                                        <a class="anchor" href="#bblock-ogc.bblocks.spec.bblock-model">¶</a>
+                                    </div>
+
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
+                                    </span>
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.bblocks.spec.bblock-model">
+                                <div class="accordion-body">
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 2 / 2
+                                        </p>
+                                        <div class="card mb-2 validation-item require-fail" id="item-ogc.bblocks.spec.bblock-model-1">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-1"
+                                                            aria-expanded="false" aria-controls="uid-1"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="../../_sources/bblock-model/tests/no-status-fail.json" target="_blank">no-status-fail.json</a>
+                                                    <span class="badge bg-secondary test_resource">Test resource</span>
+                                                        <span class="badge text-bg-info">Requires fail</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.bblock-model-1">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-1">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">General</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using no-status-fail.json from test resources</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">JSON-LD context is present - uplifting</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output JSON-LD no-status-fail.jsonld created</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle no-status-fail.ttl created</div>
+                                                                    <div class="font-monospace subsection-title mt-2">JSON Schema</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: &#x27;status&#x27; is a required property
+
+Failed validating &#x27;required&#x27; in schema:
+    {&#x27;$schema&#x27;: &#x27;https://json-schema.org/draft/2020-12/schema&#x27;,
+     &#x27;title&#x27;: &#x27;Building block register entry&#x27;,
+     &#x27;description&#x27;: &#x27;STUB. One building block entry, as published in a &#x27;
+                    &#x27;register.json (the fields of bblock.json plus\n&#x27;
+                    &#x27;the fields the postprocessor adds). Only the fields &#x27;
+                    &#x27;relevant to the register item model are\n&#x27;
+                    &#x27;constrained here; the authoritative metadata schema &#x27;
+                    &#x27;is bblock.schema.yaml in bblocks-postprocess.\n&#x27;,
+     &#x27;type&#x27;: &#x27;object&#x27;,
+     &#x27;required&#x27;: [&#x27;itemIdentifier&#x27;, &#x27;name&#x27;, &#x27;status&#x27;, &#x27;itemClass&#x27;],
+     &#x27;properties&#x27;: {&#x27;id&#x27;: {&#x27;description&#x27;: &#x27;IRI of the building block. &#x27;
+                                          &#x27;Normally absent from &#x27;
+                                          &#x27;register.json; uplift sets it &#x27;
+                                          &#x27;to\n&#x27;
+                                          &#x27;bblocks://{itemIdentifier}.\n&#x27;,
+                           &#x27;type&#x27;: &#x27;string&#x27;,
+                           &#x27;format&#x27;: &#x27;uri&#x27;,
+                           &#x27;x-jsonld-id&#x27;: &#x27;@id&#x27;},
+                    &#x27;itemIdentifier&#x27;: {&#x27;description&#x27;: &#x27;Globally unique, &#x27;
+                                                      &#x27;dot-separated &#x27;
+                                                      &#x27;identifier &#x27;
+                                                      &#x27;(register &#x27;
+                                                      &#x27;identifier-prefix + &#x27;
+                                                      &#x27;path).&#x27;,
+                                       &#x27;type&#x27;: &#x27;string&#x27;,
+                                       &#x27;pattern&#x27;: &#x27;^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)+$&#x27;,
+                                       &#x27;x-jsonld-id&#x27;: &#x27;https://w3id.org/ogc/rim/functionalIdentifier&#x27;,
+                                       &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#anyURI&#x27;},
+                    &#x27;name&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                             &#x27;x-jsonld-id&#x27;: &#x27;http://purl.org/dc/terms/title&#x27;},
+                    &#x27;abstract&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                 &#x27;x-jsonld-id&#x27;: &#x27;http://purl.org/dc/terms/abstract&#x27;},
+                    &#x27;description&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                    &#x27;x-jsonld-id&#x27;: &#x27;http://purl.org/dc/terms/description&#x27;},
+                    &#x27;status&#x27;: {&#x27;enum&#x27;: [&#x27;retired&#x27;,
+                                        &#x27;superseded&#x27;,
+                                        &#x27;experimental&#x27;,
+                                        &#x27;stable&#x27;,
+                                        &#x27;under-development&#x27;,
+                                        &#x27;invalid&#x27;,
+                                        &#x27;reserved&#x27;,
+                                        &#x27;submitted&#x27;],
+                               &#x27;x-jsonld-id&#x27;: &#x27;https://www.opengis.net/def/bblocks/status&#x27;,
+                               &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;,
+                               &#x27;x-jsonld-base&#x27;: &#x27;http://www.opengis.net/def/status/&#x27;},
+                    &#x27;itemClass&#x27;: {&#x27;description&#x27;: &#x27;Technical kind of &#x27;
+                                                 &#x27;building block (not the &#x27;
+                                                 &#x27;RIM register item &#x27;
+                                                 &#x27;class).&#x27;,
+                                  &#x27;enum&#x27;: [&#x27;schema&#x27;,
+                                           &#x27;datatype&#x27;,
+                                           &#x27;path&#x27;,
+                                           &#x27;parameter&#x27;,
+                                           &#x27;header&#x27;,
+                                           &#x27;cookie&#x27;,
+                                           &#x27;response&#x27;,
+                                           &#x27;api&#x27;,
+                                           &#x27;model&#x27;,
+                                           &#x27;requirements-class&#x27;,
+                                           &#x27;clause&#x27;,
+                                           &#x27;terms&#x27;,
+                                           &#x27;references&#x27;],
+                                  &#x27;x-jsonld-id&#x27;: &#x27;https://www.opengis.net/def/bblocks/itemClass&#x27;,
+                                  &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;,
+                                  &#x27;x-jsonld-base&#x27;: &#x27;https://www.opengis.net/def/bblocks/item-class/&#x27;},
+                    &#x27;version&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                &#x27;x-jsonld-id&#x27;: &#x27;http://purl.org/dc/terms/hasVersion&#x27;},
+                    &#x27;dateTimeAddition&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                         &#x27;format&#x27;: &#x27;date-time&#x27;,
+                                         &#x27;x-jsonld-id&#x27;: &#x27;http://purl.org/dc/terms/created&#x27;,
+                                         &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                    &#x27;dateOfLastChange&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                         &#x27;format&#x27;: &#x27;date&#x27;,
+                                         &#x27;x-jsonld-id&#x27;: &#x27;http://purl.org/dc/terms/modified&#x27;,
+                                         &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#date&#x27;},
+                    &#x27;register&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
+                    &#x27;predecessor&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                    &#x27;x-jsonld-id&#x27;: &#x27;https://w3id.org/ogc/rim/supersedes&#x27;,
+                                    &#x27;x-jsonld-type&#x27;: &#x27;@vocab&#x27;,
+                                    &#x27;x-jsonld-vocab&#x27;: &#x27;https://www.opengis.net/def/bblocks///&#x27;},
+                    &#x27;successor&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                  &#x27;x-jsonld-id&#x27;: &#x27;https://w3id.org/ogc/rim/supersededBy&#x27;,
+                                  &#x27;x-jsonld-type&#x27;: &#x27;@vocab&#x27;,
+                                  &#x27;x-jsonld-vocab&#x27;: &#x27;https://www.opengis.net/def/bblocks///&#x27;},
+                    &#x27;dependsOn&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/bblockRefs&#x27;,
+                                  &#x27;x-jsonld-id&#x27;: &#x27;https://www.opengis.net/def/bblocks/dependsOn&#x27;,
+                                  &#x27;x-jsonld-type&#x27;: &#x27;@vocab&#x27;,
+                                  &#x27;x-jsonld-vocab&#x27;: &#x27;https://www.opengis.net/def/bblocks///&#x27;},
+                    &#x27;isProfileOf&#x27;: {&#x27;$ref&#x27;: &#x27;#/$defs/bblockRefs&#x27;,
+                                    &#x27;x-jsonld-id&#x27;: &#x27;http://www.w3.org/ns/dx/prof/isProfileOf&#x27;,
+                                    &#x27;x-jsonld-type&#x27;: &#x27;@vocab&#x27;,
+                                    &#x27;x-jsonld-vocab&#x27;: &#x27;https://www.opengis.net/def/bblocks///&#x27;},
+                    &#x27;seeAlso&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
+                                &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
+                                &#x27;x-jsonld-id&#x27;: &#x27;http://www.w3.org/2000/01/rdf-schema#seeAlso&#x27;,
+                                &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                    &#x27;schema&#x27;: {&#x27;description&#x27;: &#x27;Annotated schema URLs, &#x27;
+                                              &#x27;keyed by media type.&#x27;,
+                               &#x27;type&#x27;: &#x27;object&#x27;,
+                               &#x27;additionalProperties&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                        &#x27;format&#x27;: &#x27;uri&#x27;},
+                               &#x27;x-jsonld-id&#x27;: &#x27;https://www.opengis.net/def/bblocks/hasSchema&#x27;,
+                               &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;,
+                               &#x27;x-jsonld-container&#x27;: &#x27;@index&#x27;},
+                    &#x27;ldContext&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                  &#x27;format&#x27;: &#x27;uri&#x27;,
+                                  &#x27;x-jsonld-id&#x27;: &#x27;https://www.opengis.net/def/bblocks/hasJsonLdContext&#x27;,
+                                  &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                    &#x27;ontology&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                 &#x27;format&#x27;: &#x27;uri&#x27;,
+                                 &#x27;x-jsonld-id&#x27;: &#x27;https://www.opengis.net/def/bblocks/hasOntology&#x27;,
+                                 &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                    &#x27;requirementClasses&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
+                                           &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                     &#x27;format&#x27;: &#x27;uri&#x27;},
+                                           &#x27;x-jsonld-id&#x27;: &#x27;https://www.opengis.net/def/bblocks/requirementClass&#x27;,
+                                           &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                    &#x27;conformanceClasses&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
+                                           &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                     &#x27;pattern&#x27;: &#x27;^https?://.*&#x27;},
+                                           &#x27;x-jsonld-id&#x27;: &#x27;https://www.opengis.net/def/bblocks/conformanceClass&#x27;,
+                                           &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                    &#x27;sources&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
+                                &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;object&#x27;,
+                                          &#x27;required&#x27;: [&#x27;title&#x27;],
+                                          &#x27;properties&#x27;: {&#x27;title&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                                   &#x27;x-jsonld-id&#x27;: &#x27;http://www.w3.org/2000/01/rdf-schema#label&#x27;},
+                                                         &#x27;link&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                                  &#x27;format&#x27;: &#x27;uri&#x27;,
+                                                                  &#x27;x-jsonld-id&#x27;: &#x27;@id&#x27;}}},
+                                &#x27;x-jsonld-id&#x27;: &#x27;http://purl.org/dc/terms/source&#x27;},
+                    &#x27;tags&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
+                             &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
+                             &#x27;x-jsonld-id&#x27;: &#x27;http://www.w3.org/ns/dcat#keyword&#x27;}},
+     &#x27;$defs&#x27;: {&#x27;bblockRefs&#x27;: {&#x27;description&#x27;: &#x27;bblocks:// URIs (as &#x27;
+                                             &#x27;published in register.json) &#x27;
+                                             &#x27;or bare identifiers.&#x27;,
+                              &#x27;oneOf&#x27;: [{&#x27;type&#x27;: &#x27;string&#x27;},
+                                        {&#x27;type&#x27;: &#x27;array&#x27;,
+                                         &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;}}]}},
+     &#x27;x-jsonld-prefixes&#x27;: {&#x27;rim&#x27;: &#x27;https://w3id.org/ogc/rim/&#x27;,
+                           &#x27;xsd&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#&#x27;,
+                           &#x27;dct&#x27;: &#x27;http://purl.org/dc/terms/&#x27;,
+                           &#x27;bblocks&#x27;: &#x27;https://www.opengis.net/def/bblocks/&#x27;,
+                           &#x27;prof&#x27;: &#x27;http://www.w3.org/ns/dx/prof/&#x27;,
+                           &#x27;rdfs&#x27;: &#x27;http://www.w3.org/2000/01/rdf-schema#&#x27;,
+                           &#x27;dcat&#x27;: &#x27;http://www.w3.org/ns/dcat#&#x27;},
+     &#x27;x-bblocks-metadata&#x27;: {&#x27;itemIdentifier&#x27;: &#x27;ogc.bblocks.spec.bblock-model&#x27;,
+                            &#x27;register&#x27;: &#x27;https://ogcincubator.github.io/bblocks-spec/build/register.json&#x27;,
+                            &#x27;version&#x27;: &#x27;0.1&#x27;,
+                            &#x27;dateOfLastChange&#x27;: &#x27;2026-12-14&#x27;},
+     &#x27;$id&#x27;: &#x27;file:///github/workspace/build/annotated/bblocks/spec/bblock-model/schema.yaml&#x27;}
+
+On instance:
+    {&#x27;itemIdentifier&#x27;: &#x27;ogc.example.no-status&#x27;,
+     &#x27;name&#x27;: &#x27;A building block without a status&#x27;,
+     &#x27;itemClass&#x27;: &#x27;schema&#x27;}</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: 1 violation</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:MinCountConstraintComponent):
+  Source shape: bblocks:BBlockShape/sh:property (path bblocks:status)
+  Focus node: &lt;bblocks://ogc.example.no-status&gt;
+  Result path: bblocks:status
+  Message: Less than 1 values on &lt;bblocks://ogc.example.no-status&gt;-&gt;bblocks:status</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: &lt;bblocks://ogc.example.no-status&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: 2 violations</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:MinCountConstraintComponent):
+  Source shape: rim:RegisterItemShape/sh:property (path rim:validityStatus)
+  Focus node: &lt;bblocks://ogc.example.no-status&gt;
+  Result path: rim:validityStatus
+  Message: Less than 1 values on &lt;bblocks://ogc.example.no-status&gt;-&gt;rim:validityStatus</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:MinCountConstraintComponent):
+  Source shape: rim:RegisterItemShape/sh:property (path rim:publicationStatus)
+  Focus node: &lt;bblocks://ogc.example.no-status&gt;
+  Result path: rim:publicationStatus
+  Message: Less than 1 values on &lt;bblocks://ogc.example.no-status&gt;-&gt;rim:publicationStatus</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: &lt;bblocks://ogc.example.no-status&gt;
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running pre-uplift jq transform step from uplift/item-iri.jq</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from uplift/register-item.sparql</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card mb-2 validation-item " id="item-ogc.bblocks.spec.bblock-model-2">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-2"
+                                                            aria-expanded="false" aria-controls="uid-2"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="bblocks/spec/bblock-model/feature-entry.json" target="_blank">feature-entry.json</a>
+                                                    <span class="badge bg-secondary example">Example</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.bblock-model-2">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-2">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using examples/feature-entry.json from examples</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">JSON-LD context is present - uplifting</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output JSON-LD feature-entry.jsonld created</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle feature-entry.ttl created</div>
+                                                                    <div class="font-monospace subsection-title mt-2">JSON Schema</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: &lt;bblocks://ogc.geo.features.feature&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: &lt;bblocks://ogc.geo.features.feature&gt;
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running pre-uplift jq transform step from uplift/item-iri.jq</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from uplift/register-item.sparql</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bblock-report" data-bblock-id="ogc.bblocks.spec.profiles.api-common-component" id="bblock-ogc.bblocks.spec.profiles.api-common-component">
+                            <h2 class="accordion-header bblock-title anchor-container">
+                                <button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bblock-collapse-ogc\.bblocks\.spec\.profiles\.api-common-component">
+                                    <div class="flex-fill">
+                                        OGC API Common Component Profile
+                                        <small class="ms-2 bblock-id">ogc.bblocks.spec.profiles.api-common-component</small>
+                                        <a class="anchor" href="#bblock-ogc.bblocks.spec.profiles.api-common-component">¶</a>
+                                    </div>
+
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
+                                    </span>
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.bblocks.spec.profiles.api-common-component">
+                                <div class="accordion-body">
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 2 / 2
+                                        </p>
+                                        <div class="card mb-2 validation-item require-fail" id="item-ogc.bblocks.spec.profiles.api-common-component-1">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-3"
+                                                            aria-expanded="false" aria-controls="uid-3"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="../../_sources/profiles/api-common-component/tests/landing-page-under-development-fail.json" target="_blank">landing-page-under-development-fail.json</a>
+                                                    <span class="badge bg-secondary test_resource">Test resource</span>
+                                                        <span class="badge text-bg-info">Requires fail</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.profiles.api-common-component-1">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-3">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">General</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using landing-page-under-development-fail.json from test resources</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">JSON-LD context is present - uplifting</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output JSON-LD landing-page-under-development-fail.jsonld created</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle landing-page-under-development-fail.ttl created</div>
+                                                                    <div class="font-monospace subsection-title mt-2">JSON Schema</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: &#x27;under-development&#x27; is not one of [&#x27;experimental&#x27;, &#x27;stable&#x27;, &#x27;superseded&#x27;, &#x27;retired&#x27;]
+
+Failed validating &#x27;enum&#x27; in schema[&#x27;allOf&#x27;][1][&#x27;properties&#x27;][&#x27;status&#x27;]:
+    {&#x27;enum&#x27;: [&#x27;experimental&#x27;, &#x27;stable&#x27;, &#x27;superseded&#x27;, &#x27;retired&#x27;]}
+
+On instance[&#x27;status&#x27;]:
+    &#x27;under-development&#x27;</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/api-common-component/ontology.ttl
+ - /github/workspace/_sources/profiles/api-common-component/closure.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/api-common-component/shapes.shacl: 1 violation</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:InConstraintComponent):
+  Source shape: bbapi:ApiComponentBBlockShape/sh:property (path bblocks:status)
+  Focus node: &lt;bblocks://ogc.api.common.landingPage&gt;
+  Result path: bblocks:status
+  Value: &lt;http://www.opengis.net/def/status/under-development&gt;
+  Message: Only released (experimental or stable) components, or retired ones kept for history, are in the component register.</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/api-common-component/shapes.shacl:
+ - Shape bbapi:ApiComponentBBlockShape/sh:property/sh:qualifiedValueShape: *none*
+ - Shape bbapi:ApiComponentBBlockShape: &lt;bblocks://ogc.api.common.landingPage&gt;
+ - Shape bbapi:ApiComponentItemClassShape: &lt;https://www.opengis.net/def/bblocks/profile/api-common-component/apiComponentItemClass&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: &lt;bblocks://ogc.api.common.landingPage&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: &lt;bblocks://ogc.api.common.landingPage&gt;
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from uplift/enter-register.sparql</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card mb-2 validation-item " id="item-ogc.bblocks.spec.profiles.api-common-component-2">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-4"
+                                                            aria-expanded="false" aria-controls="uid-4"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="bblocks/spec/profiles/api-common-component/bbox-parameter.json" target="_blank">bbox-parameter.json</a>
+                                                    <span class="badge bg-secondary example">Example</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.profiles.api-common-component-2">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-4">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using examples/bbox-parameter.json from examples</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">JSON-LD context is present - uplifting</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output JSON-LD bbox-parameter.jsonld created</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle bbox-parameter.ttl created</div>
+                                                                    <div class="font-monospace subsection-title mt-2">JSON Schema</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/api-common-component/ontology.ttl
+ - /github/workspace/_sources/profiles/api-common-component/closure.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/api-common-component/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/api-common-component/shapes.shacl:
+ - Shape bbapi:ApiComponentBBlockShape/sh:property/sh:qualifiedValueShape: *none*
+ - Shape bbapi:ApiComponentBBlockShape: &lt;bblocks://ogc.geo.common.parameters.bbox&gt;
+ - Shape bbapi:ApiComponentItemClassShape: bbapi:apiComponentItemClass
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: &lt;bblocks://ogc.geo.common.parameters.bbox&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: &lt;bblocks://ogc.geo.common.parameters.bbox&gt;
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from uplift/enter-register.sparql</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bblock-report" data-bblock-id="ogc.bblocks.spec.profiles.semantic-json-schema" id="bblock-ogc.bblocks.spec.profiles.semantic-json-schema">
+                            <h2 class="accordion-header bblock-title anchor-container">
+                                <button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bblock-collapse-ogc\.bblocks\.spec\.profiles\.semantic-json-schema">
+                                    <div class="flex-fill">
+                                        Semantically Annotated JSON Schema Profile
+                                        <small class="ms-2 bblock-id">ogc.bblocks.spec.profiles.semantic-json-schema</small>
+                                        <a class="anchor" href="#bblock-ogc.bblocks.spec.profiles.semantic-json-schema">¶</a>
+                                    </div>
+
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
+                                    </span>
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.bblocks.spec.profiles.semantic-json-schema">
+                                <div class="accordion-body">
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 2 / 2
+                                        </p>
+                                        <div class="card mb-2 validation-item require-fail" id="item-ogc.bblocks.spec.profiles.semantic-json-schema-1">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-5"
+                                                            aria-expanded="false" aria-controls="uid-5"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="../../_sources/profiles/semantic-json-schema/tests/no-ontology-fail.json" target="_blank">no-ontology-fail.json</a>
+                                                    <span class="badge bg-secondary test_resource">Test resource</span>
+                                                        <span class="badge text-bg-info">Requires fail</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.profiles.semantic-json-schema-1">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-5">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">General</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using no-ontology-fail.json from test resources</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">JSON-LD context is present - uplifting</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output JSON-LD no-ontology-fail.jsonld created</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle no-ontology-fail.ttl created</div>
+                                                                    <div class="font-monospace subsection-title mt-2">JSON Schema</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: 1 violation</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:OrConstraintComponent):
+  Source shape: bbsem:SemanticSchemaBBlockShape
+  Focus node: &lt;bblocks://ogc.example.unexplained-schema&gt;
+  Value: &lt;bblocks://ogc.example.unexplained-schema&gt;
+  Message: A semantically annotated schema block declares an ontology, or depends (directly or transitively) on a building block that declares one.</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:
+ - Shape bbsem:SemanticSchemaBBlockShape: &lt;bblocks://ogc.example.unexplained-schema&gt;
+ - Shape bbsem:SemanticSchemaItemClassShape: &lt;https://www.opengis.net/def/bblocks/profile/semantic-json-schema/semanticSchemaItemClass&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: &lt;bblocks://ogc.example.unexplained-schema&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: &lt;bblocks://ogc.example.unexplained-schema&gt;
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from uplift/enter-register.sparql</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card mb-2 validation-item " id="item-ogc.bblocks.spec.profiles.semantic-json-schema-2">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-6"
+                                                            aria-expanded="false" aria-controls="uid-6"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="bblocks/spec/profiles/semantic-json-schema/register-item-schema.json" target="_blank">register-item-schema.json</a>
+                                                    <span class="badge bg-secondary example">Example</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.profiles.semantic-json-schema-2">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-6">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using examples/register-item-schema.json from examples</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">JSON-LD context is present - uplifting</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output JSON-LD register-item-schema.jsonld created</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle register-item-schema.ttl created</div>
+                                                                    <div class="font-monospace subsection-title mt-2">JSON Schema</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using snippet SHACL closures:
+ - examples/register-item-dependencies.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:
+ - Shape bbsem:SemanticSchemaBBlockShape: &lt;bblocks://ogc.rim.schemas.register-item&gt;
+ - Shape bbsem:SemanticSchemaItemClassShape: bbsem:semanticSchemaItemClass
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: &lt;bblocks://ogc.rim.schemas.register-item&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: &lt;bblocks://ogc.rim.schemas.register-item&gt;
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from uplift/enter-register.sparql</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bblock-report" data-bblock-id="ogc.bblocks.spec.profiles.specification" id="bblock-ogc.bblocks.spec.profiles.specification">
+                            <h2 class="accordion-header bblock-title anchor-container">
+                                <button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bblock-collapse-ogc\.bblocks\.spec\.profiles\.specification">
+                                    <div class="flex-fill">
+                                        OGC Specification Building Block Profile
+                                        <small class="ms-2 bblock-id">ogc.bblocks.spec.profiles.specification</small>
+                                        <a class="anchor" href="#bblock-ogc.bblocks.spec.profiles.specification">¶</a>
+                                    </div>
+
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
+                                    </span>
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.bblocks.spec.profiles.specification">
+                                <div class="accordion-body">
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 3 / 3
+                                        </p>
+                                        <div class="card mb-2 validation-item require-fail" id="item-ogc.bblocks.spec.profiles.specification-1">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-7"
+                                                            aria-expanded="false" aria-controls="uid-7"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="../../_sources/profiles/specification/tests/no-conformance-classes-fail.json" target="_blank">no-conformance-classes-fail.json</a>
+                                                    <span class="badge bg-secondary test_resource">Test resource</span>
+                                                        <span class="badge text-bg-info">Requires fail</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.profiles.specification-1">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-7">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">General</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using no-conformance-classes-fail.json from test resources</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">JSON-LD context is present - uplifting</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output JSON-LD no-conformance-classes-fail.jsonld created</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle no-conformance-classes-fail.ttl created</div>
+                                                                    <div class="font-monospace subsection-title mt-2">JSON Schema</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-json_schema text-danger">ValidationError: &#x27;conformanceClasses&#x27; is a required property
+
+Failed validating &#x27;required&#x27; in schema[&#x27;allOf&#x27;][1]:
+    {&#x27;type&#x27;: &#x27;object&#x27;,
+     &#x27;required&#x27;: [&#x27;version&#x27;,
+                  &#x27;requirementClasses&#x27;,
+                  &#x27;conformanceClasses&#x27;,
+                  &#x27;sources&#x27;,
+                  &#x27;dependsOn&#x27;],
+     &#x27;properties&#x27;: {&#x27;status&#x27;: {&#x27;enum&#x27;: [&#x27;under-development&#x27;,
+                                        &#x27;experimental&#x27;,
+                                        &#x27;stable&#x27;,
+                                        &#x27;superseded&#x27;,
+                                        &#x27;retired&#x27;]},
+                    &#x27;requirementClasses&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
+                                           &#x27;minItems&#x27;: 1,
+                                           &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                     &#x27;pattern&#x27;: &#x27;^http://www\\.opengis\\.net/spec/&#x27;}},
+                    &#x27;conformanceClasses&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
+                                           &#x27;minItems&#x27;: 1,
+                                           &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
+                                                     &#x27;pattern&#x27;: &#x27;^http://www\\.opengis\\.net/spec/&#x27;}},
+                    &#x27;sources&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;, &#x27;minItems&#x27;: 1},
+                    &#x27;dependsOn&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;, &#x27;minItems&#x27;: 1}}}
+
+On instance:
+    {&#x27;itemIdentifier&#x27;: &#x27;ogc.example.spec-without-conformance&#x27;,
+     &#x27;name&#x27;: &#x27;A specification without conformance classes&#x27;,
+     &#x27;status&#x27;: &#x27;stable&#x27;,
+     &#x27;itemClass&#x27;: &#x27;api&#x27;,
+     &#x27;version&#x27;: &#x27;1.0&#x27;,
+     &#x27;requirementClasses&#x27;: [&#x27;http://www.opengis.net/spec/example/1.0/req/core&#x27;],
+     &#x27;dependsOn&#x27;: [&#x27;bblocks://ogc.geo.features.feature&#x27;],
+     &#x27;sources&#x27;: [{&#x27;title&#x27;: &#x27;Example specification&#x27;,
+                  &#x27;link&#x27;: &#x27;https://example.org/spec&#x27;}]}</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/specification/closure.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - /github/workspace/_sources/profiles/specification/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/specification/shapes.shacl: 1 violation</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:MinCountConstraintComponent):
+  Source shape: bbspec:SpecificationBBlockShape/sh:property (path bblocks:conformanceClass)
+  Focus node: &lt;bblocks://ogc.example.spec-without-conformance&gt;
+  Result path: bblocks:conformanceClass
+  Message: A specification declares at least one ModSpec conformance class under http://www.opengis.net/spec/.</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/specification/shapes.shacl:
+ - Shape bbspec:SpecificationBBlockShape: &lt;bblocks://ogc.example.spec-without-conformance&gt;
+ - Shape bbspec:SpecificationItemClassShape: &lt;https://www.opengis.net/def/bblocks/profile/specification/specificationItemClass&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: &lt;bblocks://ogc.example.spec-without-conformance&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: &lt;bblocks://ogc.example.spec-without-conformance&gt;
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from uplift/enter-register.sparql</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card mb-2 validation-item " id="item-ogc.bblocks.spec.profiles.specification-2">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-8"
+                                                            aria-expanded="false" aria-controls="uid-8"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="bblocks/spec/profiles/specification/features-core.json" target="_blank">features-core.json</a>
+                                                    <span class="badge bg-secondary example">Example</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.profiles.specification-2">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-8">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using examples/features-core.json from examples</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">JSON-LD context is present - uplifting</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output JSON-LD features-core.jsonld created</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle features-core.ttl created</div>
+                                                                    <div class="font-monospace subsection-title mt-2">JSON Schema</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/specification/closure.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - /github/workspace/_sources/profiles/specification/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/specification/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/specification/shapes.shacl:
+ - Shape bbspec:SpecificationBBlockShape: &lt;bblocks://ogc.api.features.part1-core&gt;
+ - Shape bbspec:SpecificationItemClassShape: bbspec:specificationItemClass
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: &lt;bblocks://ogc.api.features.part1-core&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: &lt;bblocks://ogc.api.features.part1-core&gt;
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from uplift/enter-register.sparql</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card mb-2 validation-item " id="item-ogc.bblocks.spec.profiles.specification-3">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-9"
+                                                            aria-expanded="false" aria-controls="uid-9"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="bblocks/spec/profiles/specification/specification-register.ttl" target="_blank">specification-register.ttl</a>
+                                                    <span class="badge bg-secondary example">Example</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.profiles.specification-3">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-9">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using example_2_1.ttl from examples</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle specification-register.ttl kept as provided</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Turtle</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-turtle ">Prefixes are defined for bblocks, bbspec, rim, dct, prov, ex</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/specification/closure.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - /github/workspace/_sources/profiles/specification/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/specification/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/specification/shapes.shacl:
+ - Shape bbspec:SpecificationBBlockShape: *none*
+ - Shape bbspec:SpecificationItemClassShape: bbspec:specificationItemClass
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: *none*
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: *none*
+ - Shape rim:RegisterShape: ex:ogc-specifications
+ - Shape rim:RegisterSpecificationShape: bbspec:registerSpecification
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bblock-report" data-bblock-id="ogc.bblocks.spec.domain-examples.hydrology" id="bblock-ogc.bblocks.spec.domain-examples.hydrology">
+                            <h2 class="accordion-header bblock-title anchor-container">
+                                <button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#bblock-collapse-ogc\.bblocks\.spec\.domain-examples\.hydrology">
+                                    <div class="flex-fill">
+                                        Example: Hydrology Domain Profile
+                                        <small class="ms-2 bblock-id">ogc.bblocks.spec.domain-examples.hydrology</small>
+                                        <a class="anchor" href="#bblock-ogc.bblocks.spec.domain-examples.hydrology">¶</a>
+                                    </div>
+
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
+                                    </span>
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.bblocks.spec.domain-examples.hydrology">
+                                <div class="accordion-body">
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 3 / 3
+                                        </p>
+                                        <div class="card mb-2 validation-item require-fail" id="item-ogc.bblocks.spec.domain-examples.hydrology-1">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-10"
+                                                            aria-expanded="false" aria-controls="uid-10"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="../../_sources/domain-examples/hydrology/tests/no-sosa-fail.json" target="_blank">no-sosa-fail.json</a>
+                                                    <span class="badge bg-secondary test_resource">Test resource</span>
+                                                        <span class="badge text-bg-info">Requires fail</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.domain-examples.hydrology-1">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-10">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">General</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using no-sosa-fail.json from test resources</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">JSON-LD context is present - uplifting</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output JSON-LD no-sosa-fail.jsonld created</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle no-sosa-fail.ttl created</div>
+                                                                    <div class="font-monospace subsection-title mt-2">JSON Schema</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/closure.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/domain-examples/hydrology/shapes.shacl: 1 violation</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:HasValueConstraintComponent):
+  Source shape: hydrobb:HydrologyBBlockShape/sh:property (path bblocks:dependsOn+)
+  Focus node: &lt;bblocks://example.hydrology.catchment-summary&gt;
+  Result path: bblocks:dependsOn+
+  Message: A hydrology building block builds on the SOSA observation model, directly or transitively.</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/domain-examples/hydrology/shapes.shacl:
+ - Shape hydrobb:HydrologyBBlockShape: &lt;bblocks://example.hydrology.catchment-summary&gt;
+ - Shape hydrobb:HydrologyItemClassShape: &lt;https://example.org/def/hydrology-bblocks/hydrologyItemClass&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:
+ - Shape bbsem:SemanticSchemaBBlockShape: &lt;bblocks://example.hydrology.catchment-summary&gt;
+ - Shape bbsem:SemanticSchemaItemClassShape: &lt;https://www.opengis.net/def/bblocks/profile/semantic-json-schema/semanticSchemaItemClass&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: &lt;bblocks://example.hydrology.catchment-summary&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: &lt;bblocks://example.hydrology.catchment-summary&gt;
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from ../../profiles/semantic-json-schema/uplift/enter-register.sparql</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from uplift/enter-register.sparql</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card mb-2 validation-item " id="item-ogc.bblocks.spec.domain-examples.hydrology-2">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-11"
+                                                            aria-expanded="false" aria-controls="uid-11"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="bblocks/spec/domain-examples/hydrology/streamflow-observation.json" target="_blank">streamflow-observation.json</a>
+                                                    <span class="badge bg-secondary example">Example</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.domain-examples.hydrology-2">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-11">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using examples/streamflow-observation.json from examples</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">JSON-LD context is present - uplifting</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output JSON-LD streamflow-observation.jsonld created</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle streamflow-observation.ttl created</div>
+                                                                    <div class="font-monospace subsection-title mt-2">JSON Schema</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-json_schema ">Validation passed</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/closure.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using snippet SHACL closures:
+ - examples/streamflow-dependencies.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/domain-examples/hydrology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/domain-examples/hydrology/shapes.shacl:
+ - Shape hydrobb:HydrologyBBlockShape: &lt;bblocks://example.hydrology.streamflow-observation&gt;
+ - Shape hydrobb:HydrologyItemClassShape: hydrobb:hydrologyItemClass
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:
+ - Shape bbsem:SemanticSchemaBBlockShape: &lt;bblocks://example.hydrology.streamflow-observation&gt;
+ - Shape bbsem:SemanticSchemaItemClassShape: bbsem:semanticSchemaItemClass
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: &lt;bblocks://example.hydrology.streamflow-observation&gt;
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: &lt;bblocks://example.hydrology.streamflow-observation&gt;
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from ../../profiles/semantic-json-schema/uplift/enter-register.sparql</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-semantic_uplift ">Running post-uplift sparql-update transform step from uplift/enter-register.sparql</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card mb-2 validation-item " id="item-ogc.bblocks.spec.domain-examples.hydrology-3">
+                                            <div class="card-body">
+                                                <div class="card-title mb-0 anchor-container">
+                                                    <button type="button" class="btn btn-sm btn-primary collapsed"
+                                                            data-bs-toggle="collapse" data-bs-target="#uid-12"
+                                                            aria-expanded="false" aria-controls="uid-12"
+                                                            style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">
+                                                        <i class="bi bi-caret-right-fill caret"></i>
+                                                        Details
+                                                    </button>
+                                                    <a href="bblocks/spec/domain-examples/hydrology/hydrology-register.ttl" target="_blank">hydrology-register.ttl</a>
+                                                    <span class="badge bg-secondary example">Example</span>
+                                                    <a class="anchor" href="#item-ogc.bblocks.spec.domain-examples.hydrology-3">¶</a>
+                                                    <div class="float-end">
+                                                            <span class="badge text-bg-success me-2">Passed</span>
+                                                    </div>
+                                                </div>
+                                                <div class="card-text mt-2 validation-text collapse" id="uid-12">
+                                                    <div class="validation-text-inner">
+                                                                    <div class="font-monospace subsection-title mt-2">Files</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Using example_2_1.ttl from examples</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-files ">Output Turtle hydrology-register.ttl kept as provided</div>
+                                                                    <div class="font-monospace subsection-title mt-2">Turtle</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-turtle ">Prefixes are defined for bblocks, bbsem, hydrobb, rim, dct, prov, ex</div>
+                                                                    <div class="font-monospace subsection-title mt-2">SHACL</div>
+                                                                
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/closure.ttl</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/domain-examples/hydrology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/domain-examples/hydrology/shapes.shacl:
+ - Shape hydrobb:HydrologyBBlockShape: *none*
+ - Shape hydrobb:HydrologyItemClassShape: hydrobb:hydrologyItemClass
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:
+ - Shape bbsem:SemanticSchemaBBlockShape: *none*
+ - Shape bbsem:SemanticSchemaItemClassShape: bbsem:semanticSchemaItemClass
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/bblock-model/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: *none*
+</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl ">Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: *none*
+ - Shape rim:RegisterShape: ex:hydrology-bblocks
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+        <script type="text/javascript">
+            window.addEventListener('load', () => {
+                const accordionEntries = [...document.querySelectorAll('#bblock-reports .accordion-collapse')];
+                document.querySelector('#expand-collapse').addEventListener('click', ev => {
+                    ev.preventDefault();
+                    if (ev.target.matches('.expand-all')) {
+                        accordionEntries.forEach(e => e.classList.add('show'));
+                    } else if (ev.target.matches('.collapse-all')) {
+                        accordionEntries.forEach(e => e.classList.remove('show'));
+                    }
+                });
+                if (/^#(bblock|item)-/.test(location.hash)) {
+                    const highlight = document.querySelector(location.hash.replaceAll('.', '\\.'));
+                    if (highlight) {
+                        highlight.querySelector('.accordion-collapse').classList.add('show');
+                        highlight.classList.add('highlighted');
+                    }
+                }
+                document.addEventListener('click', ev => {
+                    if (!ev.target.classList.contains('anchor') || !ev.target.href) {
+                      return;
+                    }
+                    ev.stopPropagation();
+                    navigator?.clipboard?.writeText(ev.target.href);
+                });
+            });
+        </script>
+    </body>
+</html>

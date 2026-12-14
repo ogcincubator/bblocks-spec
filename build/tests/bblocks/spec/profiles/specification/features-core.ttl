@@ -1,0 +1,37 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix bbspec: <https://www.opengis.net/def/bblocks/profile/specification/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<bblocks://ogc.api.features.part1-core> a rim:RegisterItem,
+        bblocks:BBlock,
+        bbspec:SpecificationBBlock ;
+    dct:abstract "Building blocks to create, modify and query features on the Web." ;
+    dct:created "2023-05-19T00:00:00+00:00"^^xsd:dateTime ;
+    dct:hasVersion "1.0.1" ;
+    dct:modified "2023-05-19"^^xsd:date ;
+    dct:source <https://docs.ogc.org/is/17-069r4/17-069r4.html> ;
+    dct:title "OGC API - Features - Part 1: Core" ;
+    dcat:keyword "OGC API",
+        "features" ;
+    rim:functionalIdentifier "ogc.api.features.part1-core"^^xsd:anyURI ;
+    rim:itemClass bbspec:specificationItemClass ;
+    rim:objectIdentifier "bblocks://ogc.api.features.part1-core"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:valid ;
+    bblocks:conformanceClass <http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core>,
+        <http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/geojson> ;
+    bblocks:dependsOn <bblocks://ogc.api.common.confClasses>,
+        <bblocks://ogc.api.common.landingPage>,
+        <bblocks://ogc.geo.common.parameters.bbox>,
+        <bblocks://ogc.geo.features.featureCollection> ;
+    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/api> ;
+    bblocks:requirementClass <http://www.opengis.net/spec/ogcapi-features-1/1.0/req/core>,
+        <http://www.opengis.net/spec/ogcapi-features-1/1.0/req/geojson> ;
+    bblocks:status <http://www.opengis.net/def/status/stable> .
+
+<https://docs.ogc.org/is/17-069r4/17-069r4.html> rdfs:label "OGC 17-069r4, OGC API - Features - Part 1: Core corrigendum" .
+

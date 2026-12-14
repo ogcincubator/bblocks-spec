@@ -1,0 +1,399 @@
+{
+  "title": "Validation report for ogc.bblocks.spec.profiles.api-common-component - OGC API Common Component Profile",
+  "bblockName": "OGC API Common Component Profile",
+  "bblockId": "ogc.bblocks.spec.profiles.api-common-component",
+  "result": true,
+  "items": [
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/profiles/api-common-component/tests/landing-page-under-development-fail.json",
+        "url": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/api-common-component/tests/landing-page-under-development-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using landing-page-under-development-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "landing-page-under-development-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD landing-page-under-development-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "landing-page-under-development-fail.ttl",
+              "size": 14,
+              "isError": false,
+              "message": "Output Turtle landing-page-under-development-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'under-development' is not one of ['experimental', 'stable', 'superseded', 'retired']",
+              "isError": true,
+              "message": "ValidationError: 'under-development' is not one of ['experimental', 'stable', 'superseded', 'retired']\n\nFailed validating 'enum' in schema['allOf'][1]['properties']['status']:\n    {'enum': ['experimental', 'stable', 'superseded', 'retired']}\n\nOn instance['status']:\n    'under-development'"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/api-common-component/ontology.ttl\n - /github/workspace/_sources/profiles/api-common-component/closure.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/profiles/api-common-component/shapes.shacl",
+              "graph": "@prefix bblocks: <https://www.opengis.net/def/bblocks/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix status: <http://www.opengis.net/def/status/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <bblocks://ogc.api.common.landingPage> ;\n            sh:resultMessage \"Only released (experimental or stable) components, or retired ones kept for history, are in the component register.\" ;\n            sh:resultPath bblocks:status ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:InConstraintComponent ;\n            sh:sourceShape [ sh:in ( status:experimental status:stable status:superseded status:retired ) ;\n                    sh:message \"Only released (experimental or stable) components, or retired ones kept for history, are in the component register.\" ;\n                    sh:path bblocks:status ] ;\n            sh:value status:under-development ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/profiles/api-common-component/shapes.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "bblocks://ogc.api.common.landingPage",
+              "resultPath": "bblocks:status",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#InConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "bbapi:ApiComponentBBlockShape/sh:property (path bblocks:status)",
+              "value": "<http://www.opengis.net/def/status/under-development>",
+              "resultMessage": "Only released (experimental or stable) components, or retired ones kept for history, are in the component register.",
+              "shaclFile": "_sources/profiles/api-common-component/shapes.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:InConstraintComponent):\n  Source shape: bbapi:ApiComponentBBlockShape/sh:property (path bblocks:status)\n  Focus node: <bblocks://ogc.api.common.landingPage>\n  Result path: bblocks:status\n  Value: <http://www.opengis.net/def/status/under-development>\n  Message: Only released (experimental or stable) components, or retired ones kept for history, are in the component register."
+            },
+            {
+              "shaclFile": "_sources/profiles/api-common-component/shapes.shacl",
+              "focusNodes": {
+                "bbapi:ApiComponentBBlockShape/sh:property/sh:qualifiedValueShape": {
+                  "nodes": []
+                },
+                "bbapi:ApiComponentBBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.api.common.landingPage>"
+                  ]
+                },
+                "bbapi:ApiComponentItemClassShape": {
+                  "nodes": [
+                    "<https://www.opengis.net/def/bblocks/profile/api-common-component/apiComponentItemClass>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/profiles/api-common-component/shapes.shacl:\n - Shape bbapi:ApiComponentBBlockShape/sh:property/sh:qualifiedValueShape: *none*\n - Shape bbapi:ApiComponentBBlockShape: <bblocks://ogc.api.common.landingPage>\n - Shape bbapi:ApiComponentItemClassShape: <https://www.opengis.net/def/bblocks/profile/api-common-component/apiComponentItemClass>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.api.common.landingPage>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: <bblocks://ogc.api.common.landingPage>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": [
+                    "<bblocks://ogc.api.common.landingPage>"
+                  ]
+                },
+                "rim:RegisterShape": {
+                  "nodes": []
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: <bblocks://ogc.api.common.landingPage>\n - Shape rim:RegisterShape: *none*\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from uplift/enter-register.sparql"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/bblocks/spec/profiles/api-common-component/bbox-parameter.json",
+        "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/profiles/api-common-component/bbox-parameter.json",
+        "exampleIndex": 1,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using examples/bbox-parameter.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "bbox-parameter.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD bbox-parameter.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "bbox-parameter.ttl",
+              "size": 19,
+              "isError": false,
+              "message": "Output Turtle bbox-parameter.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/api-common-component/ontology.ttl\n - /github/workspace/_sources/profiles/api-common-component/closure.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/profiles/api-common-component/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/profiles/api-common-component/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/profiles/api-common-component/shapes.shacl",
+              "focusNodes": {
+                "bbapi:ApiComponentBBlockShape/sh:property/sh:qualifiedValueShape": {
+                  "nodes": []
+                },
+                "bbapi:ApiComponentBBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.geo.common.parameters.bbox>"
+                  ]
+                },
+                "bbapi:ApiComponentItemClassShape": {
+                  "nodes": [
+                    "bbapi:apiComponentItemClass"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/profiles/api-common-component/shapes.shacl:\n - Shape bbapi:ApiComponentBBlockShape/sh:property/sh:qualifiedValueShape: *none*\n - Shape bbapi:ApiComponentBBlockShape: <bblocks://ogc.geo.common.parameters.bbox>\n - Shape bbapi:ApiComponentItemClassShape: bbapi:apiComponentItemClass\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.geo.common.parameters.bbox>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: <bblocks://ogc.geo.common.parameters.bbox>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": [
+                    "<bblocks://ogc.geo.common.parameters.bbox>"
+                  ]
+                },
+                "rim:RegisterShape": {
+                  "nodes": []
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: <bblocks://ogc.geo.common.parameters.bbox>\n - Shape rim:RegisterShape: *none*\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from uplift/enter-register.sparql"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  }
+}

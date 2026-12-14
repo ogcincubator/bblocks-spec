@@ -1,0 +1,11 @@
+ex:hydrology-bblocks a rim:Register ;
+    dct:title "Hydrology building blocks (example)" ;
+    rim:registerOwner ex:hydrology-community ;
+    rim:controlBody ex:hydrology-dwg .
+
+hydrobb:hydrologyItemClass rim:definedIn ex:hydrology-bblocks .
+
+ex:hydrology-community a prov:Organization ;
+    dct:title "An example hydrology community" .
+ex:hydrology-dwg a prov:Agent ;
+    dct:title "Hydrology Domain Working Group (example)" .

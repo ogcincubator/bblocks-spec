@@ -1,0 +1,45 @@
+prefixes:
+  bblocks: https://www.opengis.net/def/bblocks/
+  bbsem: https://www.opengis.net/def/bblocks/profile/semantic-json-schema/
+  hydrobb: https://example.org/def/hydrology-bblocks/
+  rim: https://w3id.org/ogc/rim/
+  dct: http://purl.org/dc/terms/
+  prov: http://www.w3.org/ns/prov#
+  ex: https://example.org/registers/
+
+examples:
+  - title: A streamflow observation schema entering the hydrology register
+    base-output-filename: streamflow-observation
+    content: |
+      A hypothetical hydrology building block. It has a schema and a JSON-LD context. Through
+      its dependency on a gauged-observation block, it reaches both the SOSA observation
+      block (the domain requirement) and an ontology (the semantic profile's requirement).
+      The closure supplies what the registers say about those dependencies. The negative
+      test declares its own ontology and is tagged `hydrology`, so it meets the semantic
+      profile, but it does not build on SOSA, so the domain profile rejects it.
+    snippets:
+      - language: json
+        ref: examples/streamflow-observation.json
+        shacl-closure:
+          - examples/streamflow-dependencies.ttl
+
+  - title: The domain register and its governance
+    base-output-filename: hydrology-register
+    content: |
+      The domain register is governed by the domain community, not by OGC. Its register item
+      class comes from this profile. Its entries can still be read, alongside every other
+      Building Blocks register, as ISO 19135 register items.
+    snippets:
+      - language: turtle
+        code: |
+          ex:hydrology-bblocks a rim:Register ;
+              dct:title "Hydrology building blocks (example)" ;
+              rim:registerOwner ex:hydrology-community ;
+              rim:controlBody ex:hydrology-dwg .
+
+          hydrobb:hydrologyItemClass rim:definedIn ex:hydrology-bblocks .
+
+          ex:hydrology-community a prov:Organization ;
+              dct:title "An example hydrology community" .
+          ex:hydrology-dwg a prov:Agent ;
+              dct:title "Hydrology Domain Working Group (example)" .

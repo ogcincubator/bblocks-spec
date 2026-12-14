@@ -1,0 +1,536 @@
+{
+  "title": "Validation report for ogc.bblocks.spec.profiles.specification - OGC Specification Building Block Profile",
+  "bblockName": "OGC Specification Building Block Profile",
+  "bblockId": "ogc.bblocks.spec.profiles.specification",
+  "result": true,
+  "items": [
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/profiles/specification/tests/no-conformance-classes-fail.json",
+        "url": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/specification/tests/no-conformance-classes-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using no-conformance-classes-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "no-conformance-classes-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD no-conformance-classes-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "no-conformance-classes-fail.ttl",
+              "size": 16,
+              "isError": false,
+              "message": "Output Turtle no-conformance-classes-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'conformanceClasses' is a required property",
+              "isError": true,
+              "message": "ValidationError: 'conformanceClasses' is a required property\n\nFailed validating 'required' in schema['allOf'][1]:\n    {'type': 'object',\n     'required': ['version',\n                  'requirementClasses',\n                  'conformanceClasses',\n                  'sources',\n                  'dependsOn'],\n     'properties': {'status': {'enum': ['under-development',\n                                        'experimental',\n                                        'stable',\n                                        'superseded',\n                                        'retired']},\n                    'requirementClasses': {'type': 'array',\n                                           'minItems': 1,\n                                           'items': {'type': 'string',\n                                                     'pattern': '^http://www\\\\.opengis\\\\.net/spec/'}},\n                    'conformanceClasses': {'type': 'array',\n                                           'minItems': 1,\n                                           'items': {'type': 'string',\n                                                     'pattern': '^http://www\\\\.opengis\\\\.net/spec/'}},\n                    'sources': {'type': 'array', 'minItems': 1},\n                    'dependsOn': {'type': 'array', 'minItems': 1}}}\n\nOn instance:\n    {'itemIdentifier': 'ogc.example.spec-without-conformance',\n     'name': 'A specification without conformance classes',\n     'status': 'stable',\n     'itemClass': 'api',\n     'version': '1.0',\n     'requirementClasses': ['http://www.opengis.net/spec/example/1.0/req/core'],\n     'dependsOn': ['bblocks://ogc.geo.features.feature'],\n     'sources': [{'title': 'Example specification',\n                  'link': 'https://example.org/spec'}]}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/specification/closure.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/profiles/specification/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/profiles/specification/shapes.shacl",
+              "graph": "@prefix bblocks: <https://www.opengis.net/def/bblocks/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <bblocks://ogc.example.spec-without-conformance> ;\n            sh:resultMessage \"A specification declares at least one ModSpec conformance class under http://www.opengis.net/spec/.\" ;\n            sh:resultPath bblocks:conformanceClass ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"A specification declares at least one ModSpec conformance class under http://www.opengis.net/spec/.\" ;\n                    sh:minCount 1 ;\n                    sh:nodeKind sh:IRI ;\n                    sh:path bblocks:conformanceClass ;\n                    sh:pattern \"^http://www\\\\.opengis\\\\.net/spec/\" ] ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/profiles/specification/shapes.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "bblocks://ogc.example.spec-without-conformance",
+              "resultPath": "bblocks:conformanceClass",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "bbspec:SpecificationBBlockShape/sh:property (path bblocks:conformanceClass)",
+              "value": null,
+              "resultMessage": "A specification declares at least one ModSpec conformance class under http://www.opengis.net/spec/.",
+              "shaclFile": "_sources/profiles/specification/shapes.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: bbspec:SpecificationBBlockShape/sh:property (path bblocks:conformanceClass)\n  Focus node: <bblocks://ogc.example.spec-without-conformance>\n  Result path: bblocks:conformanceClass\n  Message: A specification declares at least one ModSpec conformance class under http://www.opengis.net/spec/."
+            },
+            {
+              "shaclFile": "_sources/profiles/specification/shapes.shacl",
+              "focusNodes": {
+                "bbspec:SpecificationBBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.example.spec-without-conformance>"
+                  ]
+                },
+                "bbspec:SpecificationItemClassShape": {
+                  "nodes": [
+                    "<https://www.opengis.net/def/bblocks/profile/specification/specificationItemClass>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/profiles/specification/shapes.shacl:\n - Shape bbspec:SpecificationBBlockShape: <bblocks://ogc.example.spec-without-conformance>\n - Shape bbspec:SpecificationItemClassShape: <https://www.opengis.net/def/bblocks/profile/specification/specificationItemClass>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.example.spec-without-conformance>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: <bblocks://ogc.example.spec-without-conformance>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": [
+                    "<bblocks://ogc.example.spec-without-conformance>"
+                  ]
+                },
+                "rim:RegisterShape": {
+                  "nodes": []
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: <bblocks://ogc.example.spec-without-conformance>\n - Shape rim:RegisterShape: *none*\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from uplift/enter-register.sparql"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/bblocks/spec/profiles/specification/features-core.json",
+        "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/profiles/specification/features-core.json",
+        "exampleIndex": 1,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using examples/features-core.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "features-core.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD features-core.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "features-core.ttl",
+              "size": 27,
+              "isError": false,
+              "message": "Output Turtle features-core.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/specification/closure.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/profiles/specification/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/profiles/specification/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/profiles/specification/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/profiles/specification/shapes.shacl",
+              "focusNodes": {
+                "bbspec:SpecificationBBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.api.features.part1-core>"
+                  ]
+                },
+                "bbspec:SpecificationItemClassShape": {
+                  "nodes": [
+                    "bbspec:specificationItemClass"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/profiles/specification/shapes.shacl:\n - Shape bbspec:SpecificationBBlockShape: <bblocks://ogc.api.features.part1-core>\n - Shape bbspec:SpecificationItemClassShape: bbspec:specificationItemClass\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": [
+                    "<bblocks://ogc.api.features.part1-core>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: <bblocks://ogc.api.features.part1-core>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": [
+                    "<bblocks://ogc.api.features.part1-core>"
+                  ]
+                },
+                "rim:RegisterShape": {
+                  "nodes": []
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: <bblocks://ogc.api.features.part1-core>\n - Shape rim:RegisterShape: *none*\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from uplift/enter-register.sparql"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/bblocks/spec/profiles/specification/specification-register.ttl",
+        "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/profiles/specification/specification-register.ttl",
+        "exampleIndex": 2,
+        "snippetIndex": 1,
+        "language": "text/turtle"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using example_2_1.ttl from examples"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "specification-register.ttl",
+              "size": 14,
+              "isError": false,
+              "message": "Output Turtle specification-register.ttl kept as provided"
+            }
+          ]
+        },
+        {
+          "name": "TURTLE",
+          "title": "Turtle",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Prefixes are defined for bblocks, bbspec, rim, dct, prov, ex"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/specification/closure.ttl\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/profiles/specification/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/profiles/specification/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/profiles/specification/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/profiles/specification/shapes.shacl",
+              "focusNodes": {
+                "bbspec:SpecificationBBlockShape": {
+                  "nodes": []
+                },
+                "bbspec:SpecificationItemClassShape": {
+                  "nodes": [
+                    "bbspec:specificationItemClass"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/profiles/specification/shapes.shacl:\n - Shape bbspec:SpecificationBBlockShape: *none*\n - Shape bbspec:SpecificationItemClassShape: bbspec:specificationItemClass\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": []
+                },
+                "rim:RegisterShape": {
+                  "nodes": [
+                    "ex:ogc-specifications"
+                  ]
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": [
+                    "bbspec:registerSpecification"
+                  ]
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: *none*\n - Shape rim:RegisterShape: ex:ogc-specifications\n - Shape rim:RegisterSpecificationShape: bbspec:registerSpecification\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  }
+}

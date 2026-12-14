@@ -1,0 +1,25 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<bblocks://example.hydrology.catchment-summary> a <https://example.org/def/hydrology-bblocks/HydrologyBBlock>,
+        rim:RegisterItem,
+        bblocks:BBlock,
+        <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/SemanticSchemaBBlock> ;
+    dct:hasVersion "1.0" ;
+    dct:title "Catchment summary" ;
+    dcat:keyword "hydrology" ;
+    rim:functionalIdentifier "example.hydrology.catchment-summary"^^xsd:anyURI ;
+    rim:itemClass <https://example.org/def/hydrology-bblocks/hydrologyItemClass> ;
+    rim:objectIdentifier "bblocks://example.hydrology.catchment-summary"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:valid ;
+    bblocks:dependsOn <bblocks://ogc.geo.features.feature> ;
+    bblocks:hasJsonLdContext <https://example.org/hydrology-bblocks/catchment-summary/context.jsonld> ;
+    bblocks:hasOntology <https://example.org/def/catchment/> ;
+    bblocks:hasSchema <https://example.org/hydrology-bblocks/catchment-summary/schema.json> ;
+    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/schema> ;
+    bblocks:status <http://www.opengis.net/def/status/stable> .
+

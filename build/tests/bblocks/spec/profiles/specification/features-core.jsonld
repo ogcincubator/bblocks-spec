@@ -1,0 +1,46 @@
+{
+  "@context": [
+    {
+      "bblocks": "https://www.opengis.net/def/bblocks/",
+      "bbspec": "https://www.opengis.net/def/bblocks/profile/specification/",
+      "rim": "https://w3id.org/ogc/rim/",
+      "dct": "http://purl.org/dc/terms/",
+      "prov": "http://www.w3.org/ns/prov#",
+      "ex": "https://example.org/registers/"
+    },
+    "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/context.jsonld"
+  ],
+  "itemIdentifier": "ogc.api.features.part1-core",
+  "name": "OGC API - Features - Part 1: Core",
+  "abstract": "Building blocks to create, modify and query features on the Web.",
+  "status": "stable",
+  "dateTimeAddition": "2023-05-19T00:00:00Z",
+  "dateOfLastChange": "2023-05-19",
+  "itemClass": "api",
+  "version": "1.0.1",
+  "requirementClasses": [
+    "http://www.opengis.net/spec/ogcapi-features-1/1.0/req/core",
+    "http://www.opengis.net/spec/ogcapi-features-1/1.0/req/geojson"
+  ],
+  "conformanceClasses": [
+    "http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core",
+    "http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/geojson"
+  ],
+  "dependsOn": [
+    "bblocks://ogc.api.common.landingPage",
+    "bblocks://ogc.api.common.confClasses",
+    "bblocks://ogc.geo.common.parameters.bbox",
+    "bblocks://ogc.geo.features.featureCollection"
+  ],
+  "sources": [
+    {
+      "title": "OGC 17-069r4, OGC API - Features - Part 1: Core corrigendum",
+      "link": "https://docs.ogc.org/is/17-069r4/17-069r4.html"
+    }
+  ],
+  "tags": [
+    "OGC API",
+    "features"
+  ],
+  "id": "bblocks://ogc.api.features.part1-core"
+}

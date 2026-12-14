@@ -1,0 +1,44 @@
+# Building block -> RIM register item.
+PREFIX bblocks: <https://www.opengis.net/def/bblocks/>
+PREFIX rim:     <https://w3id.org/ogc/rim/>
+PREFIX status:  <http://www.opengis.net/def/status/>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+# 1. Every entry with an itemIdentifier is a building block and a register item;
+#    its object identifier is its IRI.
+INSERT {
+  ?b a bblocks:BBlock , rim:RegisterItem ;
+     rim:objectIdentifier ?oid .
+}
+WHERE {
+  ?b rim:functionalIdentifier ?fid .
+  FILTER(isIRI(?b))
+  FILTER NOT EXISTS { ?b rim:objectIdentifier ?any }
+  BIND(STRDT(STR(?b), xsd:anyURI) AS ?oid)
+} ;
+
+# 2. Default register item class. A profile that assigns a narrower class
+#    replaces this one (and this step does nothing if it already has).
+INSERT { ?b rim:itemClass bblocks:buildingBlockItemClass }
+WHERE {
+  ?b a bblocks:BBlock .
+  FILTER NOT EXISTS { ?b rim:itemClass ?any }
+} ;
+
+# 3. Building block status -> ISO 19135 validity and publication status.
+#    PROVISIONAL mapping, see docs/design.md ("Status mapping").
+INSERT { ?b rim:validityStatus ?v ; rim:publicationStatus ?p }
+WHERE {
+  ?b bblocks:status ?s .
+  VALUES (?s ?v ?p) {
+    (status:stable            rim:valid   rim:published)
+    (status:experimental      rim:valid   rim:published)
+    (status:under-development rim:valid   rim:unpublished)
+    (status:submitted         rim:valid   rim:unpublished)
+    (status:reserved          rim:valid   rim:unpublished)
+    (status:superseded        rim:invalid rim:published)
+    (status:retired           rim:invalid rim:published)
+    (status:invalid           rim:invalid rim:unpublished)
+  }
+  FILTER NOT EXISTS { ?b rim:validityStatus ?any }
+}

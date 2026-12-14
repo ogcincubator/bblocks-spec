@@ -1,0 +1,15 @@
+ex:ogc-specifications a rim:Register ;
+    dct:title "Register of OGC specification building blocks" ;
+    rim:hasSpecification bbspec:registerSpecification ;
+    rim:registerOwner ex:ogc ;
+    rim:controlBody ex:ogc-tc ;
+    rim:proposer ex:features-swg .
+
+bbspec:registerSpecification a rim:RegisterSpecification ;
+    dct:title "Register of OGC specification building blocks — register specification (STUB)" .
+
+bbspec:specificationItemClass rim:definedIn ex:ogc-specifications .
+
+ex:ogc a prov:Organization .
+ex:ogc-tc a prov:Agent ; dct:title "OGC Technical Committee" .
+ex:features-swg a prov:Agent ; dct:title "OGC API - Features Standards Working Group" .

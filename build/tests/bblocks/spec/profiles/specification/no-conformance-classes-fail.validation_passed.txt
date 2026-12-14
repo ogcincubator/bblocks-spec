@@ -1,0 +1,98 @@
+Validation report for ogc.bblocks.spec.profiles.specification - OGC Specification Building Block Profile
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using no-conformance-classes-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD no-conformance-classes-fail.jsonld created
+Output Turtle no-conformance-classes-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: 'conformanceClasses' is a required property
+
+Failed validating 'required' in schema['allOf'][1]:
+    {'type': 'object',
+     'required': ['version',
+                  'requirementClasses',
+                  'conformanceClasses',
+                  'sources',
+                  'dependsOn'],
+     'properties': {'status': {'enum': ['under-development',
+                                        'experimental',
+                                        'stable',
+                                        'superseded',
+                                        'retired']},
+                    'requirementClasses': {'type': 'array',
+                                           'minItems': 1,
+                                           'items': {'type': 'string',
+                                                     'pattern': '^http://www\\.opengis\\.net/spec/'}},
+                    'conformanceClasses': {'type': 'array',
+                                           'minItems': 1,
+                                           'items': {'type': 'string',
+                                                     'pattern': '^http://www\\.opengis\\.net/spec/'}},
+                    'sources': {'type': 'array', 'minItems': 1},
+                    'dependsOn': {'type': 'array', 'minItems': 1}}}
+
+On instance:
+    {'itemIdentifier': 'ogc.example.spec-without-conformance',
+     'name': 'A specification without conformance classes',
+     'status': 'stable',
+     'itemClass': 'api',
+     'version': '1.0',
+     'requirementClasses': ['http://www.opengis.net/spec/example/1.0/req/core'],
+     'dependsOn': ['bblocks://ogc.geo.features.feature'],
+     'sources': [{'title': 'Example specification',
+                  'link': 'https://example.org/spec'}]}
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/specification/closure.ttl
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - /github/workspace/_sources/profiles/specification/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+Validation result for _sources/profiles/specification/shapes.shacl: 1 violation
+
+** Validation error **
+Violation (sh:MinCountConstraintComponent):
+  Source shape: bbspec:SpecificationBBlockShape/sh:property (path bblocks:conformanceClass)
+  Focus node: <bblocks://ogc.example.spec-without-conformance>
+  Result path: bblocks:conformanceClass
+  Message: A specification declares at least one ModSpec conformance class under http://www.opengis.net/spec/.
+Focus nodes for _sources/profiles/specification/shapes.shacl:
+ - Shape bbspec:SpecificationBBlockShape: <bblocks://ogc.example.spec-without-conformance>
+ - Shape bbspec:SpecificationItemClassShape: <https://www.opengis.net/def/bblocks/profile/specification/specificationItemClass>
+
+Validation result for _sources/bblock-model/shapes.shacl: no results
+Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: <bblocks://ogc.example.spec-without-conformance>
+
+Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results
+Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: <bblocks://ogc.example.spec-without-conformance>
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+
+=== End SHACL ===
+
+=== Semantic Uplift ===
+Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq
+Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql
+Running post-uplift sparql-update transform step from uplift/enter-register.sparql
+=== End Semantic Uplift ===
+

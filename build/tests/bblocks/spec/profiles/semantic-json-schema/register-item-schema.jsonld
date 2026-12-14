@@ -1,0 +1,29 @@
+{
+  "@context": [
+    {
+      "bblocks": "https://www.opengis.net/def/bblocks/",
+      "bbsem": "https://www.opengis.net/def/bblocks/profile/semantic-json-schema/",
+      "rim": "https://w3id.org/ogc/rim/"
+    },
+    "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/context.jsonld"
+  ],
+  "itemIdentifier": "ogc.rim.schemas.register-item",
+  "name": "Register Item",
+  "abstract": "A REGISTER ITEM model with JSON/LD/RDF implementation as defined by ISO/FDIS 19135:2026.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-09-25T00:00:00Z",
+  "dateOfLastChange": "2026-11-25",
+  "itemClass": "schema",
+  "version": "0.2",
+  "dependsOn": [
+    "bblocks://ogc.rim.schemas.concept-version",
+    "bblocks://ogc.rim.schemas.register",
+    "bblocks://ogc.rim.schemas.register-item-class"
+  ],
+  "ldContext": "https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/context.jsonld",
+  "schema": {
+    "application/yaml": "https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/schema.yaml",
+    "application/json": "https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/schema.json"
+  },
+  "id": "bblocks://ogc.rim.schemas.register-item"
+}

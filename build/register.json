@@ -1,0 +1,532 @@
+{
+  "metaRegistry": "https://w3id.org/ogc/bblocks/meta-register.json",
+  "name": "OGC Building Blocks Specification",
+  "abstract": "The information model of OGC Building Blocks, expressed as a profile of the\nRegistered Item Model (ISO 19135:2026), with sub-profiles that set the entry\nrequirements for specific registers of building blocks.\n",
+  "description": "A Building Blocks register *is* a register: every building block is a governed\nregister item with an identifier, a status and a change history. This repository\nmodels the building block information model as a **profile of the\n[Registered Item Model](https://ogcincubator.github.io/registered-item-model/)**,\nso that the metadata in any `register.json` can be read as ISO 19135 register\nmetadata through a JSON-LD context.\n\nSub-profiles add the requirements a building block must meet to enter a particular\nregister: a register of **OGC specifications**, a register of reusable\n**OGC API Common components**, and **semantically annotated JSON Schema** blocks.\nApplication domains may profile these further; a hydrology example is included.\n\nSee [the design document](https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md).\n**Status: design stubs, for discussion.**\n",
+  "modified": "2026-12-14T05:22:10.352601",
+  "tooling": {
+    "bblocks-postprocess": {
+      "commitId": "4065de2c4e01c848710649f7c39631b6684feb91",
+      "shortCommitId": "4065de2",
+      "date": "2026-12-09T11:16:07+00:00"
+    }
+  },
+  "gitRepository": "https://github.com/ogcincubator/bblocks-spec",
+  "gitHubRepository": "https://github.com/ogcincubator/bblocks-spec/blob/master/",
+  "baseURL": "https://ogcincubator.github.io/bblocks-spec/",
+  "viewerURL": "https://ogcincubator.github.io/bblocks-spec/",
+  "validationReport": "https://ogcincubator.github.io/bblocks-spec/build/tests/report.html",
+  "validationReportJson": "https://ogcincubator.github.io/bblocks-spec/build/tests/report.json",
+  "imports": [
+    "https://opengeospatial.github.io/bblocks/register.json",
+    "https://ogcincubator.github.io/registered-item-model/build/register.json"
+  ],
+  "bblocks": [
+    {
+      "itemIdentifier": "ogc.bblocks.spec.bblock-model",
+      "name": "Building Block Information Model",
+      "highlighted": true,
+      "group": "Building Blocks Model",
+      "abstract": "The information model of an OGC Building Block, expressed as a profile of the Registered Item Model (ISO 19135:2026): every building block is a governed register item, and register.json metadata maps onto register item metadata through a JSON-LD context.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-14T00:00:00Z",
+      "dateOfLastChange": "2026-12-14",
+      "itemClass": "schema",
+      "version": "0.1",
+      "isProfileOf": [
+        "bblocks://ogc.rim.core-ontology"
+      ],
+      "concept": [
+        "https://www.opengis.net/def/bblocks/BBlock"
+      ],
+      "rdfType": [
+        "https://www.opengis.net/def/bblocks/BBlock",
+        "https://w3id.org/ogc/rim/RegisterItem"
+      ],
+      "shaclShapes": {
+        "ogc.bblocks.spec.bblock-model": [
+          "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "shaclClosures": [
+        "closure.ttl"
+      ],
+      "sources": [
+        {
+          "title": "Building Blocks information model as a profile of the Registered Item Model (design document)",
+          "link": "https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md"
+        },
+        {
+          "title": "bblock.json metadata schema",
+          "link": "https://github.com/opengeospatial/bblocks-postprocess/blob/master/ogc/bblocks/schemas/bblock.schema.yaml"
+        },
+        {
+          "title": "ISO 19135:2026, Geographic information \u2014 Registration and register governance",
+          "link": "https://www.iso.org/standard/86261.html"
+        }
+      ],
+      "tags": [
+        "building blocks",
+        "register",
+        "ISO 19135",
+        "metadata"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.rim.core-ontology"
+      ],
+      "ldContext": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/context.jsonld",
+      "ontology": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/ontology.ttl",
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-spec/blob/master/build/tests/bblocks/spec/bblock-model/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "ref": "uplift/item-iri.jq",
+            "stage": "pre",
+            "code": "# The item IRI is bblocks://{itemIdentifier}, as in the postprocessor's bblocks.ttl.\nif type == \"object\" and has(\"itemIdentifier\") and (has(\"id\") | not)\nthen .id = (\"bblocks://\" + .itemIdentifier)\nelse . end\n"
+          },
+          {
+            "type": "sparql-update",
+            "ref": "uplift/register-item.sparql",
+            "stage": "post",
+            "code": "# Building block -> RIM register item.\nPREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\nPREFIX status:  <http://www.opengis.net/def/status/>\nPREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>\n\n# 1. Every entry with an itemIdentifier is a building block and a register item;\n#    its object identifier is its IRI.\nINSERT {\n  ?b a bblocks:BBlock , rim:RegisterItem ;\n     rim:objectIdentifier ?oid .\n}\nWHERE {\n  ?b rim:functionalIdentifier ?fid .\n  FILTER(isIRI(?b))\n  FILTER NOT EXISTS { ?b rim:objectIdentifier ?any }\n  BIND(STRDT(STR(?b), xsd:anyURI) AS ?oid)\n} ;\n\n# 2. Default register item class. A profile that assigns a narrower class\n#    replaces this one (and this step does nothing if it already has).\nINSERT { ?b rim:itemClass bblocks:buildingBlockItemClass }\nWHERE {\n  ?b a bblocks:BBlock .\n  FILTER NOT EXISTS { ?b rim:itemClass ?any }\n} ;\n\n# 3. Building block status -> ISO 19135 validity and publication status.\n#    PROVISIONAL mapping, see docs/design.md (\"Status mapping\").\nINSERT { ?b rim:validityStatus ?v ; rim:publicationStatus ?p }\nWHERE {\n  ?b bblocks:status ?s .\n  VALUES (?s ?v ?p) {\n    (status:stable            rim:valid   rim:published)\n    (status:experimental      rim:valid   rim:published)\n    (status:under-development rim:valid   rim:unpublished)\n    (status:submitted         rim:valid   rim:unpublished)\n    (status:reserved          rim:valid   rim:unpublished)\n    (status:superseded        rim:invalid rim:published)\n    (status:retired           rim:invalid rim:published)\n    (status:invalid           rim:invalid rim:unpublished)\n  }\n  FILTER NOT EXISTS { ?b rim:validityStatus ?any }\n}\n"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/generateddocs/markdown/bblocks/spec/bblock-model/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/generateddocs/json-full/bblocks/spec/bblock-model/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-spec/bblock/ogc.bblocks.spec.bblock-model"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.bblocks.spec.profiles.api-common-component",
+      "name": "OGC API Common Component Profile",
+      "highlighted": true,
+      "group": "Building Blocks Model",
+      "abstract": "Entry requirements for a register of reusable OGC API components (paths, parameters, headers, responses, schemas) that OGC API Common could maintain for other OGC API Standards to reuse.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-14T00:00:00Z",
+      "dateOfLastChange": "2026-12-14",
+      "itemClass": "schema",
+      "version": "0.1",
+      "isProfileOf": [
+        "bblocks://ogc.bblocks.spec.bblock-model"
+      ],
+      "rdfType": [
+        "https://www.opengis.net/def/bblocks/profile/api-common-component/ApiComponentBBlock"
+      ],
+      "shaclShapes": {
+        "ogc.bblocks.spec.profiles.api-common-component": [
+          "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/api-common-component/shapes.shacl"
+        ],
+        "ogc.bblocks.spec.bblock-model": [
+          "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "shaclClosures": [
+        "closure.ttl"
+      ],
+      "sources": [
+        {
+          "title": "OGC API - Common",
+          "link": "https://ogcapi.ogc.org/common/"
+        }
+      ],
+      "tags": [
+        "building blocks",
+        "register",
+        "OGC API",
+        "OpenAPI"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.bblocks.spec.bblock-model"
+      ],
+      "ontology": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/ontology.ttl",
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/api-common-component/schema.yaml",
+      "ldContext": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/api-common-component/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/api-common-component/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-spec/blob/master/build/tests/bblocks/spec/profiles/api-common-component/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "ref": "../../bblock-model/uplift/item-iri.jq",
+            "stage": "pre",
+            "code": "# The item IRI is bblocks://{itemIdentifier}, as in the postprocessor's bblocks.ttl.\nif type == \"object\" and has(\"itemIdentifier\") and (has(\"id\") | not)\nthen .id = (\"bblocks://\" + .itemIdentifier)\nelse . end\n"
+          },
+          {
+            "type": "sparql-update",
+            "ref": "../../bblock-model/uplift/register-item.sparql",
+            "stage": "post",
+            "code": "# Building block -> RIM register item.\nPREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\nPREFIX status:  <http://www.opengis.net/def/status/>\nPREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>\n\n# 1. Every entry with an itemIdentifier is a building block and a register item;\n#    its object identifier is its IRI.\nINSERT {\n  ?b a bblocks:BBlock , rim:RegisterItem ;\n     rim:objectIdentifier ?oid .\n}\nWHERE {\n  ?b rim:functionalIdentifier ?fid .\n  FILTER(isIRI(?b))\n  FILTER NOT EXISTS { ?b rim:objectIdentifier ?any }\n  BIND(STRDT(STR(?b), xsd:anyURI) AS ?oid)\n} ;\n\n# 2. Default register item class. A profile that assigns a narrower class\n#    replaces this one (and this step does nothing if it already has).\nINSERT { ?b rim:itemClass bblocks:buildingBlockItemClass }\nWHERE {\n  ?b a bblocks:BBlock .\n  FILTER NOT EXISTS { ?b rim:itemClass ?any }\n} ;\n\n# 3. Building block status -> ISO 19135 validity and publication status.\n#    PROVISIONAL mapping, see docs/design.md (\"Status mapping\").\nINSERT { ?b rim:validityStatus ?v ; rim:publicationStatus ?p }\nWHERE {\n  ?b bblocks:status ?s .\n  VALUES (?s ?v ?p) {\n    (status:stable            rim:valid   rim:published)\n    (status:experimental      rim:valid   rim:published)\n    (status:under-development rim:valid   rim:unpublished)\n    (status:submitted         rim:valid   rim:unpublished)\n    (status:reserved          rim:valid   rim:unpublished)\n    (status:superseded        rim:invalid rim:published)\n    (status:retired           rim:invalid rim:published)\n    (status:invalid           rim:invalid rim:unpublished)\n  }\n  FILTER NOT EXISTS { ?b rim:validityStatus ?any }\n}\n"
+          },
+          {
+            "type": "sparql-update",
+            "ref": "uplift/enter-register.sparql",
+            "stage": "post",
+            "code": "PREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX bbapi:   <https://www.opengis.net/def/bblocks/profile/api-common-component/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\n\nDELETE { ?b rim:itemClass bblocks:buildingBlockItemClass }\nINSERT { ?b a bbapi:ApiComponentBBlock ; rim:itemClass bbapi:apiComponentItemClass }\nWHERE  { ?b rim:itemClass bblocks:buildingBlockItemClass }\n"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/generateddocs/markdown/bblocks/spec/profiles/api-common-component/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/generateddocs/json-full/bblocks/spec/profiles/api-common-component/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-spec/bblock/ogc.bblocks.spec.profiles.api-common-component"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.bblocks.spec.profiles.semantic-json-schema",
+      "name": "Semantically Annotated JSON Schema Profile",
+      "highlighted": true,
+      "group": "Building Blocks Model",
+      "abstract": "Entry requirements for JSON Schema building blocks whose data has defined meaning: a JSON-LD context, and either an ontology declared by the block or a dependency (direct or transitive) on a block that declares one.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-14T00:00:00Z",
+      "dateOfLastChange": "2026-12-14",
+      "itemClass": "schema",
+      "version": "0.1",
+      "isProfileOf": [
+        "bblocks://ogc.bblocks.spec.bblock-model"
+      ],
+      "rdfType": [
+        "https://www.opengis.net/def/bblocks/profile/semantic-json-schema/SemanticSchemaBBlock"
+      ],
+      "shaclShapes": {
+        "ogc.bblocks.spec.profiles.semantic-json-schema": [
+          "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/shapes.shacl"
+        ],
+        "ogc.bblocks.spec.bblock-model": [
+          "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "shaclClosures": [
+        "closure.ttl"
+      ],
+      "sources": [
+        {
+          "title": "JSON-LD 1.1",
+          "link": "https://www.w3.org/TR/json-ld11/"
+        }
+      ],
+      "tags": [
+        "building blocks",
+        "register",
+        "JSON Schema",
+        "JSON-LD",
+        "semantics"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.bblocks.spec.bblock-model"
+      ],
+      "ontology": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/ontology.ttl",
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/schema.yaml",
+      "ldContext": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-spec/blob/master/build/tests/bblocks/spec/profiles/semantic-json-schema/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "ref": "../../bblock-model/uplift/item-iri.jq",
+            "stage": "pre",
+            "code": "# The item IRI is bblocks://{itemIdentifier}, as in the postprocessor's bblocks.ttl.\nif type == \"object\" and has(\"itemIdentifier\") and (has(\"id\") | not)\nthen .id = (\"bblocks://\" + .itemIdentifier)\nelse . end\n"
+          },
+          {
+            "type": "sparql-update",
+            "ref": "../../bblock-model/uplift/register-item.sparql",
+            "stage": "post",
+            "code": "# Building block -> RIM register item.\nPREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\nPREFIX status:  <http://www.opengis.net/def/status/>\nPREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>\n\n# 1. Every entry with an itemIdentifier is a building block and a register item;\n#    its object identifier is its IRI.\nINSERT {\n  ?b a bblocks:BBlock , rim:RegisterItem ;\n     rim:objectIdentifier ?oid .\n}\nWHERE {\n  ?b rim:functionalIdentifier ?fid .\n  FILTER(isIRI(?b))\n  FILTER NOT EXISTS { ?b rim:objectIdentifier ?any }\n  BIND(STRDT(STR(?b), xsd:anyURI) AS ?oid)\n} ;\n\n# 2. Default register item class. A profile that assigns a narrower class\n#    replaces this one (and this step does nothing if it already has).\nINSERT { ?b rim:itemClass bblocks:buildingBlockItemClass }\nWHERE {\n  ?b a bblocks:BBlock .\n  FILTER NOT EXISTS { ?b rim:itemClass ?any }\n} ;\n\n# 3. Building block status -> ISO 19135 validity and publication status.\n#    PROVISIONAL mapping, see docs/design.md (\"Status mapping\").\nINSERT { ?b rim:validityStatus ?v ; rim:publicationStatus ?p }\nWHERE {\n  ?b bblocks:status ?s .\n  VALUES (?s ?v ?p) {\n    (status:stable            rim:valid   rim:published)\n    (status:experimental      rim:valid   rim:published)\n    (status:under-development rim:valid   rim:unpublished)\n    (status:submitted         rim:valid   rim:unpublished)\n    (status:reserved          rim:valid   rim:unpublished)\n    (status:superseded        rim:invalid rim:published)\n    (status:retired           rim:invalid rim:published)\n    (status:invalid           rim:invalid rim:unpublished)\n  }\n  FILTER NOT EXISTS { ?b rim:validityStatus ?any }\n}\n"
+          },
+          {
+            "type": "sparql-update",
+            "ref": "uplift/enter-register.sparql",
+            "stage": "post",
+            "code": "PREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX bbsem:   <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\n\nDELETE { ?b rim:itemClass bblocks:buildingBlockItemClass }\nINSERT { ?b a bbsem:SemanticSchemaBBlock ; rim:itemClass bbsem:semanticSchemaItemClass }\nWHERE  { ?b rim:itemClass bblocks:buildingBlockItemClass }\n"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/generateddocs/markdown/bblocks/spec/profiles/semantic-json-schema/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/generateddocs/json-full/bblocks/spec/profiles/semantic-json-schema/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-spec/bblock/ogc.bblocks.spec.profiles.semantic-json-schema"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.bblocks.spec.profiles.specification",
+      "name": "OGC Specification Building Block Profile",
+      "highlighted": true,
+      "group": "Building Blocks Model",
+      "abstract": "Entry requirements for a register of building blocks that define OGC specifications (Standards and their parts): ModSpec requirements and conformance classes, a published source document, a version, and the building blocks the specification is assembled from.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-14T00:00:00Z",
+      "dateOfLastChange": "2026-12-14",
+      "itemClass": "schema",
+      "version": "0.1",
+      "isProfileOf": [
+        "bblocks://ogc.bblocks.spec.bblock-model"
+      ],
+      "rdfType": [
+        "https://www.opengis.net/def/bblocks/profile/specification/SpecificationBBlock"
+      ],
+      "shaclShapes": {
+        "ogc.bblocks.spec.profiles.specification": [
+          "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/specification/shapes.shacl"
+        ],
+        "ogc.bblocks.spec.bblock-model": [
+          "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "shaclClosures": [
+        "closure.ttl"
+      ],
+      "sources": [
+        {
+          "title": "OGC Modular Specification (ModSpec)",
+          "link": "https://docs.ogc.org/is/08-131r3/08-131r3.html"
+        }
+      ],
+      "tags": [
+        "building blocks",
+        "register",
+        "specification",
+        "ModSpec"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.bblocks.spec.bblock-model"
+      ],
+      "ontology": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/ontology.ttl",
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/specification/schema.yaml",
+      "ldContext": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/specification/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/specification/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-spec/blob/master/build/tests/bblocks/spec/profiles/specification/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "ref": "../../bblock-model/uplift/item-iri.jq",
+            "stage": "pre",
+            "code": "# The item IRI is bblocks://{itemIdentifier}, as in the postprocessor's bblocks.ttl.\nif type == \"object\" and has(\"itemIdentifier\") and (has(\"id\") | not)\nthen .id = (\"bblocks://\" + .itemIdentifier)\nelse . end\n"
+          },
+          {
+            "type": "sparql-update",
+            "ref": "../../bblock-model/uplift/register-item.sparql",
+            "stage": "post",
+            "code": "# Building block -> RIM register item.\nPREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\nPREFIX status:  <http://www.opengis.net/def/status/>\nPREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>\n\n# 1. Every entry with an itemIdentifier is a building block and a register item;\n#    its object identifier is its IRI.\nINSERT {\n  ?b a bblocks:BBlock , rim:RegisterItem ;\n     rim:objectIdentifier ?oid .\n}\nWHERE {\n  ?b rim:functionalIdentifier ?fid .\n  FILTER(isIRI(?b))\n  FILTER NOT EXISTS { ?b rim:objectIdentifier ?any }\n  BIND(STRDT(STR(?b), xsd:anyURI) AS ?oid)\n} ;\n\n# 2. Default register item class. A profile that assigns a narrower class\n#    replaces this one (and this step does nothing if it already has).\nINSERT { ?b rim:itemClass bblocks:buildingBlockItemClass }\nWHERE {\n  ?b a bblocks:BBlock .\n  FILTER NOT EXISTS { ?b rim:itemClass ?any }\n} ;\n\n# 3. Building block status -> ISO 19135 validity and publication status.\n#    PROVISIONAL mapping, see docs/design.md (\"Status mapping\").\nINSERT { ?b rim:validityStatus ?v ; rim:publicationStatus ?p }\nWHERE {\n  ?b bblocks:status ?s .\n  VALUES (?s ?v ?p) {\n    (status:stable            rim:valid   rim:published)\n    (status:experimental      rim:valid   rim:published)\n    (status:under-development rim:valid   rim:unpublished)\n    (status:submitted         rim:valid   rim:unpublished)\n    (status:reserved          rim:valid   rim:unpublished)\n    (status:superseded        rim:invalid rim:published)\n    (status:retired           rim:invalid rim:published)\n    (status:invalid           rim:invalid rim:unpublished)\n  }\n  FILTER NOT EXISTS { ?b rim:validityStatus ?any }\n}\n"
+          },
+          {
+            "type": "sparql-update",
+            "ref": "uplift/enter-register.sparql",
+            "stage": "post",
+            "code": "PREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX bbspec:  <https://www.opengis.net/def/bblocks/profile/specification/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\n\nDELETE { ?b rim:itemClass bblocks:buildingBlockItemClass }\nINSERT { ?b a bbspec:SpecificationBBlock ; rim:itemClass bbspec:specificationItemClass }\nWHERE  { ?b rim:itemClass bblocks:buildingBlockItemClass }\n"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/generateddocs/markdown/bblocks/spec/profiles/specification/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/generateddocs/json-full/bblocks/spec/profiles/specification/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-spec/bblock/ogc.bblocks.spec.profiles.specification"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.bblocks.spec.domain-examples.hydrology",
+      "name": "Example: Hydrology Domain Profile",
+      "highlighted": true,
+      "group": "Building Blocks Model: Domain Profile Examples",
+      "abstract": "An illustrative application domain profile: the entry requirements a hydrology community might set for its own register of building blocks, on top of the semantically annotated JSON Schema profile.",
+      "status": "experimental",
+      "dateTimeAddition": "2026-12-14T00:00:00Z",
+      "dateOfLastChange": "2026-12-14",
+      "itemClass": "schema",
+      "version": "0.1",
+      "isProfileOf": [
+        "bblocks://ogc.bblocks.spec.profiles.semantic-json-schema"
+      ],
+      "rdfType": [
+        "https://example.org/def/hydrology-bblocks/HydrologyBBlock"
+      ],
+      "shaclShapes": {
+        "ogc.bblocks.spec.domain-examples.hydrology": [
+          "https://ogcincubator.github.io/bblocks-spec/_sources/domain-examples/hydrology/shapes.shacl"
+        ],
+        "ogc.bblocks.spec.profiles.semantic-json-schema": [
+          "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/shapes.shacl"
+        ],
+        "ogc.bblocks.spec.bblock-model": [
+          "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "shaclClosures": [
+        "closure.ttl"
+      ],
+      "sources": [
+        {
+          "title": "W3C/OGC Semantic Sensor Network Ontology (SOSA/SSN)",
+          "link": "https://www.w3.org/TR/vocab-ssn/"
+        }
+      ],
+      "tags": [
+        "building blocks",
+        "register",
+        "domain profile",
+        "hydrology",
+        "example"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.bblocks.spec.profiles.semantic-json-schema"
+      ],
+      "ontology": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/ontology.ttl",
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-spec/_sources/domain-examples/hydrology/schema.yaml",
+      "ldContext": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/domain-examples/hydrology/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-spec/_sources/domain-examples/hydrology/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-spec/blob/master/build/tests/bblocks/spec/domain-examples/hydrology/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "ref": "../../bblock-model/uplift/item-iri.jq",
+            "stage": "pre",
+            "code": "# The item IRI is bblocks://{itemIdentifier}, as in the postprocessor's bblocks.ttl.\nif type == \"object\" and has(\"itemIdentifier\") and (has(\"id\") | not)\nthen .id = (\"bblocks://\" + .itemIdentifier)\nelse . end\n"
+          },
+          {
+            "type": "sparql-update",
+            "ref": "../../bblock-model/uplift/register-item.sparql",
+            "stage": "post",
+            "code": "# Building block -> RIM register item.\nPREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\nPREFIX status:  <http://www.opengis.net/def/status/>\nPREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>\n\n# 1. Every entry with an itemIdentifier is a building block and a register item;\n#    its object identifier is its IRI.\nINSERT {\n  ?b a bblocks:BBlock , rim:RegisterItem ;\n     rim:objectIdentifier ?oid .\n}\nWHERE {\n  ?b rim:functionalIdentifier ?fid .\n  FILTER(isIRI(?b))\n  FILTER NOT EXISTS { ?b rim:objectIdentifier ?any }\n  BIND(STRDT(STR(?b), xsd:anyURI) AS ?oid)\n} ;\n\n# 2. Default register item class. A profile that assigns a narrower class\n#    replaces this one (and this step does nothing if it already has).\nINSERT { ?b rim:itemClass bblocks:buildingBlockItemClass }\nWHERE {\n  ?b a bblocks:BBlock .\n  FILTER NOT EXISTS { ?b rim:itemClass ?any }\n} ;\n\n# 3. Building block status -> ISO 19135 validity and publication status.\n#    PROVISIONAL mapping, see docs/design.md (\"Status mapping\").\nINSERT { ?b rim:validityStatus ?v ; rim:publicationStatus ?p }\nWHERE {\n  ?b bblocks:status ?s .\n  VALUES (?s ?v ?p) {\n    (status:stable            rim:valid   rim:published)\n    (status:experimental      rim:valid   rim:published)\n    (status:under-development rim:valid   rim:unpublished)\n    (status:submitted         rim:valid   rim:unpublished)\n    (status:reserved          rim:valid   rim:unpublished)\n    (status:superseded        rim:invalid rim:published)\n    (status:retired           rim:invalid rim:published)\n    (status:invalid           rim:invalid rim:unpublished)\n  }\n  FILTER NOT EXISTS { ?b rim:validityStatus ?any }\n}\n"
+          },
+          {
+            "type": "sparql-update",
+            "ref": "../../profiles/semantic-json-schema/uplift/enter-register.sparql",
+            "stage": "post",
+            "code": "PREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX bbsem:   <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\n\nDELETE { ?b rim:itemClass bblocks:buildingBlockItemClass }\nINSERT { ?b a bbsem:SemanticSchemaBBlock ; rim:itemClass bbsem:semanticSchemaItemClass }\nWHERE  { ?b rim:itemClass bblocks:buildingBlockItemClass }\n"
+          },
+          {
+            "type": "sparql-update",
+            "ref": "uplift/enter-register.sparql",
+            "stage": "post",
+            "code": "PREFIX bbsem:   <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/>\nPREFIX hydrobb: <https://example.org/def/hydrology-bblocks/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\n\nDELETE { ?b rim:itemClass bbsem:semanticSchemaItemClass }\nINSERT { ?b a hydrobb:HydrologyBBlock ; rim:itemClass hydrobb:hydrologyItemClass }\nWHERE  { ?b rim:itemClass bbsem:semanticSchemaItemClass }\n"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/generateddocs/markdown/bblocks/spec/domain-examples/hydrology/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/generateddocs/json-full/bblocks/spec/domain-examples/hydrology/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-spec/bblock/ogc.bblocks.spec.domain-examples.hydrology"
+        }
+      }
+    }
+  ],
+  "remoteCacheDir": "https://ogcincubator.github.io/bblocks-spec/build/annotated/_cache",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://ogcincubator.github.io/bblocks-spec/build/register.json",
+      "type": "application/json",
+      "title": "This Building Blocks Register in JSON format"
+    },
+    {
+      "rel": "self",
+      "href": "https://ogcincubator.github.io/bblocks-spec/build/bblocks.ttl",
+      "type": "text/turtle",
+      "title": "This Building Blocks Register in RDF Turtle format"
+    },
+    {
+      "rel": "self",
+      "href": "https://ogcincubator.github.io/bblocks-spec/build/bblocks.jsonld",
+      "type": "application/ld+json",
+      "title": "This Building Blocks Register in JSON-LD format"
+    }
+  ]
+}

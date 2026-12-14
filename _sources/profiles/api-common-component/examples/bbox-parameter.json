@@ -1,0 +1,20 @@
+{
+  "itemIdentifier": "ogc.geo.common.parameters.bbox",
+  "name": "bbox",
+  "abstract": "The bbox query parameter: only items whose geometry intersects the bounding box are returned.",
+  "status": "stable",
+  "dateTimeAddition": "2023-05-19T00:00:00Z",
+  "dateOfLastChange": "2023-05-19",
+  "itemClass": "parameter",
+  "version": "1.0",
+  "conformanceClasses": [
+    "http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core"
+  ],
+  "schema": {
+    "application/yaml": "https://opengeospatial.github.io/bblocks/annotated-schemas/geo/common/parameters/bbox/schema.yaml",
+    "application/json": "https://opengeospatial.github.io/bblocks/annotated-schemas/geo/common/parameters/bbox/schema.json"
+  },
+  "dependsOn": [
+    "bblocks://ogc.geo.common.data_types.bounding_box"
+  ]
+}

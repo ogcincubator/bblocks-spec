@@ -1,0 +1,19 @@
+@prefix bbsem: <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix hydrobb: <https://example.org/def/hydrology-bblocks/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+
+hydrobb: a owl:Ontology ;
+    dct:title "Example hydrology domain profile of building blocks" ;
+    owl:imports bbsem: .
+
+hydrobb:HydrologyBBlock a owl:Class ;
+    rdfs:label "Hydrology building block" ;
+    rdfs:subClassOf bbsem:SemanticSchemaBBlock .
+
+hydrobb:hydrologyItemClass a rim:RegisterItemClass ;
+    dct:title "Hydrology building block" ;
+    rim:validatedBy hydrobb:HydrologyBBlockShape .
+

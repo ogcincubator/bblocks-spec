@@ -1,0 +1,15 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/context.jsonld",
+  "itemIdentifier": "ogc.example.unexplained-schema",
+  "name": "A schema whose terms are not defined anywhere",
+  "status": "stable",
+  "itemClass": "schema",
+  "dependsOn": [
+    "bblocks://ogc.geo.features.feature"
+  ],
+  "ldContext": "https://example.org/unexplained/context.jsonld",
+  "schema": {
+    "application/json": "https://example.org/unexplained/schema.json"
+  },
+  "id": "bblocks://ogc.example.unexplained-schema"
+}

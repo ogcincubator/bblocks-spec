@@ -1,0 +1,70 @@
+Validation report for ogc.bblocks.spec.domain-examples.hydrology - Example: Hydrology Domain Profile
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using no-sosa-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD no-sosa-fail.jsonld created
+Output Turtle no-sosa-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+Validation passed
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/closure.ttl
+Validation result for _sources/domain-examples/hydrology/shapes.shacl: 1 violation
+
+** Validation error **
+Violation (sh:HasValueConstraintComponent):
+  Source shape: hydrobb:HydrologyBBlockShape/sh:property (path bblocks:dependsOn+)
+  Focus node: <bblocks://example.hydrology.catchment-summary>
+  Result path: bblocks:dependsOn+
+  Message: A hydrology building block builds on the SOSA observation model, directly or transitively.
+Focus nodes for _sources/domain-examples/hydrology/shapes.shacl:
+ - Shape hydrobb:HydrologyBBlockShape: <bblocks://example.hydrology.catchment-summary>
+ - Shape hydrobb:HydrologyItemClassShape: <https://example.org/def/hydrology-bblocks/hydrologyItemClass>
+
+Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results
+Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:
+ - Shape bbsem:SemanticSchemaBBlockShape: <bblocks://example.hydrology.catchment-summary>
+ - Shape bbsem:SemanticSchemaItemClassShape: <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/semanticSchemaItemClass>
+
+Validation result for _sources/bblock-model/shapes.shacl: no results
+Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: <bblocks://example.hydrology.catchment-summary>
+
+Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results
+Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: <bblocks://example.hydrology.catchment-summary>
+ - Shape rim:RegisterShape: *none*
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+
+=== End SHACL ===
+
+=== Semantic Uplift ===
+Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq
+Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql
+Running post-uplift sparql-update transform step from ../../profiles/semantic-json-schema/uplift/enter-register.sparql
+Running post-uplift sparql-update transform step from uplift/enter-register.sparql
+=== End Semantic Uplift ===
+

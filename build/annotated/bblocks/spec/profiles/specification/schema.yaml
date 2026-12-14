@@ -1,0 +1,43 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Specification building block register entry
+description: STUB. Entry requirements for a register of OGC specifications.
+allOf:
+- $ref: https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/schema.yaml
+- type: object
+  required:
+  - version
+  - requirementClasses
+  - conformanceClasses
+  - sources
+  - dependsOn
+  properties:
+    status:
+      enum:
+      - under-development
+      - experimental
+      - stable
+      - superseded
+      - retired
+    requirementClasses:
+      type: array
+      minItems: 1
+      items:
+        type: string
+        pattern: ^http://www\.opengis\.net/spec/
+    conformanceClasses:
+      type: array
+      minItems: 1
+      items:
+        type: string
+        pattern: ^http://www\.opengis\.net/spec/
+    sources:
+      type: array
+      minItems: 1
+    dependsOn:
+      type: array
+      minItems: 1
+x-bblocks-metadata:
+  itemIdentifier: ogc.bblocks.spec.profiles.specification
+  register: https://ogcincubator.github.io/bblocks-spec/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2026-12-14'

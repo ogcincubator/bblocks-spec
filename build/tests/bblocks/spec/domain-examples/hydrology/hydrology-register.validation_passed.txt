@@ -1,0 +1,50 @@
+Validation report for ogc.bblocks.spec.domain-examples.hydrology - Example: Hydrology Domain Profile
+=== Files ===
+Using example_2_1.ttl from examples
+Output Turtle hydrology-register.ttl kept as provided
+=== End Files ===
+
+=== Turtle ===
+Prefixes are defined for bblocks, bbsem, hydrobb, rim, dct, prov, ex
+=== End Turtle ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/bblock-model/closure.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl
+ - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl
+ - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl
+ - /github/workspace/_sources/bblock-model/ontology.ttl
+ - /github/workspace/_sources/domain-examples/hydrology/closure.ttl
+Validation result for _sources/domain-examples/hydrology/shapes.shacl: no results
+Focus nodes for _sources/domain-examples/hydrology/shapes.shacl:
+ - Shape hydrobb:HydrologyBBlockShape: *none*
+ - Shape hydrobb:HydrologyItemClassShape: hydrobb:hydrologyItemClass
+
+Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results
+Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:
+ - Shape bbsem:SemanticSchemaBBlockShape: *none*
+ - Shape bbsem:SemanticSchemaItemClassShape: bbsem:semanticSchemaItemClass
+
+Validation result for _sources/bblock-model/shapes.shacl: no results
+Focus nodes for _sources/bblock-model/shapes.shacl:
+ - Shape bblocks:BBlockShape: *none*
+
+Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results
+Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:
+ - Shape rim:CommitmentShape: *none*
+ - Shape rim:ConceptShape: *none*
+ - Shape rim:ConceptVersionShape: *none*
+ - Shape rim:RegisterActionShape: *none*
+ - Shape rim:RegisterItemClassShape: *none*
+ - Shape rim:RegisterItemShape: *none*
+ - Shape rim:RegisterShape: ex:hydrology-bblocks
+ - Shape rim:RegisterSpecificationShape: *none*
+ - Shape rim:TextShape/sh:or/rdf:first: *none*
+ - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape rim:TextShape: *none*
+
+=== End SHACL ===
+

@@ -1,0 +1,128 @@
+
+
+{
+  "itemIdentifier": "ogc.bblocks.spec.profiles.semantic-json-schema",
+  "name": "Semantically Annotated JSON Schema Profile",
+  "highlighted": true,
+  "group": "Building Blocks Model",
+  "abstract": "Entry requirements for JSON Schema building blocks whose data has defined meaning: a JSON-LD context, and either an ontology declared by the block or a dependency (direct or transitive) on a block that declares one.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-14T00:00:00Z",
+  "dateOfLastChange": "2026-12-14",
+  "itemClass": "schema",
+  "version": "0.1",
+  "isProfileOf": [
+    "ogc.bblocks.spec.bblock-model"
+  ],
+  "rdfType": [
+    "https://www.opengis.net/def/bblocks/profile/semantic-json-schema/SemanticSchemaBBlock"
+  ],
+  "shaclShapes": {
+    "ogc.bblocks.spec.profiles.semantic-json-schema": [
+      "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/shapes.shacl"
+    ],
+    "ogc.bblocks.spec.bblock-model": [
+      "https://ogcincubator.github.io/bblocks-spec/_sources/bblock-model/shapes.shacl"
+    ],
+    "ogc.rim.core-ontology": [
+      "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+    ]
+  },
+  "shaclClosures": [
+    "closure.ttl"
+  ],
+  "sources": [
+    {
+      "title": "JSON-LD 1.1",
+      "link": "https://www.w3.org/TR/json-ld11/"
+    }
+  ],
+  "tags": [
+    "building blocks",
+    "register",
+    "JSON Schema",
+    "JSON-LD",
+    "semantics"
+  ],
+  "dependsOn": [
+    "ogc.bblocks.spec.bblock-model"
+  ],
+  "ontology": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/ontology.ttl",
+  "schema": {
+    "application/yaml": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/schema.yaml",
+    "application/json": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/schema.json"
+  },
+  "sourceSchema": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/schema.yaml",
+  "ldContext": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/context.jsonld",
+  "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/resolvedProperties.json",
+  "sourceFiles": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/ogcincubator/bblocks-spec/blob/master/build/tests/bblocks/spec/profiles/semantic-json-schema/",
+  "semanticUplift": {
+    "additionalSteps": [
+      {
+        "type": "jq",
+        "ref": "../../bblock-model/uplift/item-iri.jq",
+        "stage": "pre",
+        "code": "# The item IRI is bblocks://{itemIdentifier}, as in the postprocessor's bblocks.ttl.\nif type == \"object\" and has(\"itemIdentifier\") and (has(\"id\") | not)\nthen .id = (\"bblocks://\" + .itemIdentifier)\nelse . end\n"
+      },
+      {
+        "type": "sparql-update",
+        "ref": "../../bblock-model/uplift/register-item.sparql",
+        "stage": "post",
+        "code": "# Building block -> RIM register item.\nPREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\nPREFIX status:  <http://www.opengis.net/def/status/>\nPREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>\n\n# 1. Every entry with an itemIdentifier is a building block and a register item;\n#    its object identifier is its IRI.\nINSERT {\n  ?b a bblocks:BBlock , rim:RegisterItem ;\n     rim:objectIdentifier ?oid .\n}\nWHERE {\n  ?b rim:functionalIdentifier ?fid .\n  FILTER(isIRI(?b))\n  FILTER NOT EXISTS { ?b rim:objectIdentifier ?any }\n  BIND(STRDT(STR(?b), xsd:anyURI) AS ?oid)\n} ;\n\n# 2. Default register item class. A profile that assigns a narrower class\n#    replaces this one (and this step does nothing if it already has).\nINSERT { ?b rim:itemClass bblocks:buildingBlockItemClass }\nWHERE {\n  ?b a bblocks:BBlock .\n  FILTER NOT EXISTS { ?b rim:itemClass ?any }\n} ;\n\n# 3. Building block status -> ISO 19135 validity and publication status.\n#    PROVISIONAL mapping, see docs/design.md (\"Status mapping\").\nINSERT { ?b rim:validityStatus ?v ; rim:publicationStatus ?p }\nWHERE {\n  ?b bblocks:status ?s .\n  VALUES (?s ?v ?p) {\n    (status:stable            rim:valid   rim:published)\n    (status:experimental      rim:valid   rim:published)\n    (status:under-development rim:valid   rim:unpublished)\n    (status:submitted         rim:valid   rim:unpublished)\n    (status:reserved          rim:valid   rim:unpublished)\n    (status:superseded        rim:invalid rim:published)\n    (status:retired           rim:invalid rim:published)\n    (status:invalid           rim:invalid rim:unpublished)\n  }\n  FILTER NOT EXISTS { ?b rim:validityStatus ?any }\n}\n"
+      },
+      {
+        "type": "sparql-update",
+        "ref": "uplift/enter-register.sparql",
+        "stage": "post",
+        "code": "PREFIX bblocks: <https://www.opengis.net/def/bblocks/>\nPREFIX bbsem:   <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/>\nPREFIX rim:     <https://w3id.org/ogc/rim/>\n\nDELETE { ?b rim:itemClass bblocks:buildingBlockItemClass }\nINSERT { ?b a bbsem:SemanticSchemaBBlock ; rim:itemClass bbsem:semanticSchemaItemClass }\nWHERE  { ?b rim:itemClass bblocks:buildingBlockItemClass }\n"
+      }
+    ]
+  },
+  "description": "## Semantically Annotated JSON Schema Profile\n\n**Status: design stub.** See the [design document](https://github.com/ogcincubator/bblocks-spec/blob/master/docs/design.md).\n\nA JSON Schema says what valid data looks like. It does not say what the data *means*. This profile\nof the Building Block Information Model (`ogc.bblocks.spec.bblock-model`) admits only\nschema building blocks whose meaning is defined:\n\n| Requirement | JSON (`register.json`) | RDF (SHACL) |\n|---|---|---|\n| be a JSON Schema block (`schema` or `datatype`) | `itemClass` | `bblocks:itemClass` |\n| publish a schema | `schema` | `bblocks:hasSchema` |\n| publish a JSON-LD context | `ldContext` | `bblocks:hasJsonLdContext` |\n| declare an ontology, **or** depend (directly or transitively) on a block that declares one | `ontology` or `dependsOn` | `bblocks:hasOntology` or `bblocks:dependsOn+/bblocks:hasOntology` |\n\nThe JSON Schema can only check that `ontology` or `dependsOn` is present. Whether some dependency\nactually declares an ontology is a graph question. SHACL answers it, given the descriptions of\nthe dependencies. In a register these come from `register.json` and its imports; in these examples\nthey come from a SHACL closure.\n\nApplication domains are expected to profile this block further: see the\nhydrology example (`ogc.bblocks.spec.domain-examples.hydrology`).\n",
+  "examples": [
+    {
+      "title": "A schema whose meaning comes from an ontology it depends on",
+      "base-output-filename": "register-item-schema",
+      "content": "The Register Item schema from the Registered Item Model register. It publishes a\nschema and a JSON-LD context but declares no ontology of its own. It depends on the\nRegister schema, which depends on the RIM core ontology block, which declares the\nontology. The SHACL closure supplies those two facts about the dependencies, as a\nregister would. The negative test is a schema that has a context but no ontology\nanywhere in its dependencies. It passes JSON Schema validation and fails SHACL.\n",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-spec/_sources/profiles/semantic-json-schema/examples/register-item-schema.json",
+          "shacl-closure": [
+            "examples/register-item-dependencies.ttl"
+          ],
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/profiles/semantic-json-schema/register-item-schema.json",
+          "sizeBytes": 928,
+          "code": "{\n  \"itemIdentifier\": \"ogc.rim.schemas.register-item\",\n  \"name\": \"Register Item\",\n  \"abstract\": \"A REGISTER ITEM model with JSON/LD/RDF implementation as defined by ISO/FDIS 19135:2026.\",\n  \"status\": \"under-development\",\n  \"dateTimeAddition\": \"2026-09-25T00:00:00Z\",\n  \"dateOfLastChange\": \"2026-11-25\",\n  \"itemClass\": \"schema\",\n  \"version\": \"0.2\",\n  \"dependsOn\": [\n    \"bblocks://ogc.rim.schemas.concept-version\",\n    \"bblocks://ogc.rim.schemas.register\",\n    \"bblocks://ogc.rim.schemas.register-item-class\"\n  ],\n  \"ldContext\": \"https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/context.jsonld\",\n  \"schema\": {\n    \"application/yaml\": \"https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/schema.yaml\",\n    \"application/json\": \"https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/schema.json\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/profiles/semantic-json-schema/register-item-schema.jsonld",
+          "sizeBytes": 1318,
+          "code": "{\n  \"@context\": [\n    {\n      \"bblocks\": \"https://www.opengis.net/def/bblocks/\",\n      \"bbsem\": \"https://www.opengis.net/def/bblocks/profile/semantic-json-schema/\",\n      \"rim\": \"https://w3id.org/ogc/rim/\"\n    },\n    \"https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/profiles/semantic-json-schema/context.jsonld\"\n  ],\n  \"itemIdentifier\": \"ogc.rim.schemas.register-item\",\n  \"name\": \"Register Item\",\n  \"abstract\": \"A REGISTER ITEM model with JSON/LD/RDF implementation as defined by ISO/FDIS 19135:2026.\",\n  \"status\": \"under-development\",\n  \"dateTimeAddition\": \"2026-09-25T00:00:00Z\",\n  \"dateOfLastChange\": \"2026-11-25\",\n  \"itemClass\": \"schema\",\n  \"version\": \"0.2\",\n  \"dependsOn\": [\n    \"bblocks://ogc.rim.schemas.concept-version\",\n    \"bblocks://ogc.rim.schemas.register\",\n    \"bblocks://ogc.rim.schemas.register-item-class\"\n  ],\n  \"ldContext\": \"https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/context.jsonld\",\n  \"schema\": {\n    \"application/yaml\": \"https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/schema.yaml\",\n    \"application/json\": \"https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/schema.json\"\n  },\n  \"id\": \"bblocks://ogc.rim.schemas.register-item\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/profiles/semantic-json-schema/register-item-schema.ttl",
+          "sizeBytes": 1681,
+          "code": "@prefix bblocks: <https://www.opengis.net/def/bblocks/> .\n@prefix bbsem: <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix rim: <https://w3id.org/ogc/rim/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<bblocks://ogc.rim.schemas.register-item> a rim:RegisterItem,\n        bblocks:BBlock,\n        bbsem:SemanticSchemaBBlock ;\n    dct:abstract \"A REGISTER ITEM model with JSON/LD/RDF implementation as defined by ISO/FDIS 19135:2026.\" ;\n    dct:created \"2026-09-25T00:00:00+00:00\"^^xsd:dateTime ;\n    dct:hasVersion \"0.2\" ;\n    dct:modified \"2026-11-25\"^^xsd:date ;\n    dct:title \"Register Item\" ;\n    rim:functionalIdentifier \"ogc.rim.schemas.register-item\"^^xsd:anyURI ;\n    rim:itemClass bbsem:semanticSchemaItemClass ;\n    rim:objectIdentifier \"bblocks://ogc.rim.schemas.register-item\"^^xsd:anyURI ;\n    rim:publicationStatus rim:unpublished ;\n    rim:validityStatus rim:valid ;\n    bblocks:dependsOn <bblocks://ogc.rim.schemas.concept-version>,\n        <bblocks://ogc.rim.schemas.register>,\n        <bblocks://ogc.rim.schemas.register-item-class> ;\n    bblocks:hasJsonLdContext <https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/context.jsonld> ;\n    bblocks:hasSchema <https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/schema.json>,\n        <https://ogcincubator.github.io/registered-item-model/build/annotated/rim/schemas/register-item/schema.yaml> ;\n    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/schema> ;\n    bblocks:status <http://www.opengis.net/def/status/under-development> .\n\n"
+        }
+      ],
+      "prefixes": {
+        "bblocks": "https://www.opengis.net/def/bblocks/",
+        "bbsem": "https://www.opengis.net/def/bblocks/profile/semantic-json-schema/",
+        "rim": "https://w3id.org/ogc/rim/"
+      }
+    }
+  ],
+  "examplePrefixes": {
+    "bblocks": "https://www.opengis.net/def/bblocks/",
+    "bbsem": "https://www.opengis.net/def/bblocks/profile/semantic-json-schema/",
+    "rim": "https://w3id.org/ogc/rim/"
+  },
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Semantically annotated JSON Schema building block register entry\ndescription: STUB. Entry requirements for semantically annotated JSON Schema building\n  blocks.\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/schema.yaml\n- type: object\n  required:\n  - schema\n  - ldContext\n  properties:\n    itemClass:\n      enum:\n      - schema\n      - datatype\n  anyOf:\n  - required:\n    - ontology\n  - required:\n    - dependsOn\nx-bblocks-metadata:\n  itemIdentifier: ogc.bblocks.spec.profiles.semantic-json-schema\n  register: https://ogcincubator.github.io/bblocks-spec/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-14'\n",
+  "gitRepository": "https://github.com/ogcincubator/bblocks-spec",
+  "gitPath": "_sources/profiles/semantic-json-schema"
+}

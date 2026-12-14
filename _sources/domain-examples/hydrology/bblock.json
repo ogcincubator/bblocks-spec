@@ -1,0 +1,36 @@
+{
+  "name": "Example: Hydrology Domain Profile",
+  "highlighted": true,
+  "group": "Building Blocks Model: Domain Profile Examples",
+  "abstract": "An illustrative application domain profile: the entry requirements a hydrology community might set for its own register of building blocks, on top of the semantically annotated JSON Schema profile.",
+  "status": "experimental",
+  "dateTimeAddition": "2026-12-14T00:00:00Z",
+  "dateOfLastChange": "2026-12-14",
+  "itemClass": "schema",
+  "version": "0.1",
+  "isProfileOf": [
+    "bblocks://ogc.bblocks.spec.profiles.semantic-json-schema"
+  ],
+  "rdfType": [
+    "https://example.org/def/hydrology-bblocks/HydrologyBBlock"
+  ],
+  "shaclShapes": [
+    "shapes.shacl"
+  ],
+  "shaclClosures": [
+    "closure.ttl"
+  ],
+  "sources": [
+    {
+      "title": "W3C/OGC Semantic Sensor Network Ontology (SOSA/SSN)",
+      "link": "https://www.w3.org/TR/vocab-ssn/"
+    }
+  ],
+  "tags": [
+    "building blocks",
+    "register",
+    "domain profile",
+    "hydrology",
+    "example"
+  ]
+}

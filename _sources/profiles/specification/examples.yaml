@@ -1,0 +1,45 @@
+prefixes:
+  bblocks: https://www.opengis.net/def/bblocks/
+  bbspec: https://www.opengis.net/def/bblocks/profile/specification/
+  rim: https://w3id.org/ogc/rim/
+  dct: http://purl.org/dc/terms/
+  prov: http://www.w3.org/ns/prov#
+  ex: https://example.org/registers/
+
+examples:
+  - title: A specification entering the register of OGC specifications
+    base-output-filename: features-core
+    content: |
+      An illustrative entry for OGC API - Features - Part 1 as a specification building
+      block. It declares its ModSpec requirements and conformance classes, cites the
+      published document, and lists the building blocks it is assembled from. Entering
+      the register makes it a `bbspec:SpecificationBBlock` with register item class
+      `bbspec:specificationItemClass`.
+    snippets:
+      - language: json
+        ref: examples/features-core.json
+
+  - title: The register of OGC specifications
+    base-output-filename: specification-register
+    content: |
+      The register-level governance that the profile assumes: the register points to the
+      profile's register specification, and the OGC Technical Committee is its control body.
+      Proposers are Standards Working Groups.
+    snippets:
+      - language: turtle
+        code: |
+          ex:ogc-specifications a rim:Register ;
+              dct:title "Register of OGC specification building blocks" ;
+              rim:hasSpecification bbspec:registerSpecification ;
+              rim:registerOwner ex:ogc ;
+              rim:controlBody ex:ogc-tc ;
+              rim:proposer ex:features-swg .
+
+          bbspec:registerSpecification a rim:RegisterSpecification ;
+              dct:title "Register of OGC specification building blocks — register specification (STUB)" .
+
+          bbspec:specificationItemClass rim:definedIn ex:ogc-specifications .
+
+          ex:ogc a prov:Organization .
+          ex:ogc-tc a prov:Agent ; dct:title "OGC Technical Committee" .
+          ex:features-swg a prov:Agent ; dct:title "OGC API - Features Standards Working Group" .

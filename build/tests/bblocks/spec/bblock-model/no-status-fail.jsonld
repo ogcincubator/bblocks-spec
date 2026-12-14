@@ -1,0 +1,7 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-spec/build/annotated/bblocks/spec/bblock-model/context.jsonld",
+  "itemIdentifier": "ogc.example.no-status",
+  "name": "A building block without a status",
+  "itemClass": "schema",
+  "id": "bblocks://ogc.example.no-status"
+}

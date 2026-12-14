@@ -1,0 +1,13 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<bblocks://ogc.example.no-status> a rim:RegisterItem,
+        bblocks:BBlock ;
+    dct:title "A building block without a status" ;
+    rim:functionalIdentifier "ogc.example.no-status"^^xsd:anyURI ;
+    rim:itemClass bblocks:buildingBlockItemClass ;
+    rim:objectIdentifier "bblocks://ogc.example.no-status"^^xsd:anyURI ;
+    bblocks:itemClass <https://www.opengis.net/def/bblocks/item-class/schema> .
+

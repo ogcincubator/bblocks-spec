@@ -1,0 +1,36 @@
+{
+  "name": "Semantically Annotated JSON Schema Profile",
+  "highlighted": true,
+  "group": "Building Blocks Model",
+  "abstract": "Entry requirements for JSON Schema building blocks whose data has defined meaning: a JSON-LD context, and either an ontology declared by the block or a dependency (direct or transitive) on a block that declares one.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-14T00:00:00Z",
+  "dateOfLastChange": "2026-12-14",
+  "itemClass": "schema",
+  "version": "0.1",
+  "isProfileOf": [
+    "bblocks://ogc.bblocks.spec.bblock-model"
+  ],
+  "rdfType": [
+    "https://www.opengis.net/def/bblocks/profile/semantic-json-schema/SemanticSchemaBBlock"
+  ],
+  "shaclShapes": [
+    "shapes.shacl"
+  ],
+  "shaclClosures": [
+    "closure.ttl"
+  ],
+  "sources": [
+    {
+      "title": "JSON-LD 1.1",
+      "link": "https://www.w3.org/TR/json-ld11/"
+    }
+  ],
+  "tags": [
+    "building blocks",
+    "register",
+    "JSON Schema",
+    "JSON-LD",
+    "semantics"
+  ]
+}

@@ -1,0 +1,614 @@
+{
+  "title": "Validation report for ogc.bblocks.spec.domain-examples.hydrology - Example: Hydrology Domain Profile",
+  "bblockName": "Example: Hydrology Domain Profile",
+  "bblockId": "ogc.bblocks.spec.domain-examples.hydrology",
+  "result": true,
+  "items": [
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/domain-examples/hydrology/tests/no-sosa-fail.json",
+        "url": "https://ogcincubator.github.io/bblocks-spec/_sources/domain-examples/hydrology/tests/no-sosa-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using no-sosa-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "no-sosa-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD no-sosa-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "no-sosa-fail.ttl",
+              "size": 18,
+              "isError": false,
+              "message": "Output Turtle no-sosa-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - /github/workspace/_sources/domain-examples/hydrology/closure.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/domain-examples/hydrology/shapes.shacl",
+              "graph": "@prefix bblocks: <https://www.opengis.net/def/bblocks/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <bblocks://example.hydrology.catchment-summary> ;\n            sh:resultMessage \"A hydrology building block builds on the SOSA observation model, directly or transitively.\" ;\n            sh:resultPath [ sh:oneOrMorePath bblocks:dependsOn ] ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:HasValueConstraintComponent ;\n            sh:sourceShape [ sh:hasValue <bblocks://ogc.sosa.properties.observation> ;\n                    sh:message \"A hydrology building block builds on the SOSA observation model, directly or transitively.\" ;\n                    sh:path [ sh:oneOrMorePath bblocks:dependsOn ] ] ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/domain-examples/hydrology/shapes.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "bblocks://example.hydrology.catchment-summary",
+              "resultPath": "bblocks:dependsOn+",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "hydrobb:HydrologyBBlockShape/sh:property (path bblocks:dependsOn+)",
+              "value": null,
+              "resultMessage": "A hydrology building block builds on the SOSA observation model, directly or transitively.",
+              "shaclFile": "_sources/domain-examples/hydrology/shapes.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:HasValueConstraintComponent):\n  Source shape: hydrobb:HydrologyBBlockShape/sh:property (path bblocks:dependsOn+)\n  Focus node: <bblocks://example.hydrology.catchment-summary>\n  Result path: bblocks:dependsOn+\n  Message: A hydrology building block builds on the SOSA observation model, directly or transitively."
+            },
+            {
+              "shaclFile": "_sources/domain-examples/hydrology/shapes.shacl",
+              "focusNodes": {
+                "hydrobb:HydrologyBBlockShape": {
+                  "nodes": [
+                    "<bblocks://example.hydrology.catchment-summary>"
+                  ]
+                },
+                "hydrobb:HydrologyItemClassShape": {
+                  "nodes": [
+                    "<https://example.org/def/hydrology-bblocks/hydrologyItemClass>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/domain-examples/hydrology/shapes.shacl:\n - Shape hydrobb:HydrologyBBlockShape: <bblocks://example.hydrology.catchment-summary>\n - Shape hydrobb:HydrologyItemClassShape: <https://example.org/def/hydrology-bblocks/hydrologyItemClass>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "focusNodes": {
+                "bbsem:SemanticSchemaBBlockShape": {
+                  "nodes": [
+                    "<bblocks://example.hydrology.catchment-summary>"
+                  ]
+                },
+                "bbsem:SemanticSchemaItemClassShape": {
+                  "nodes": [
+                    "<https://www.opengis.net/def/bblocks/profile/semantic-json-schema/semanticSchemaItemClass>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:\n - Shape bbsem:SemanticSchemaBBlockShape: <bblocks://example.hydrology.catchment-summary>\n - Shape bbsem:SemanticSchemaItemClassShape: <https://www.opengis.net/def/bblocks/profile/semantic-json-schema/semanticSchemaItemClass>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": [
+                    "<bblocks://example.hydrology.catchment-summary>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: <bblocks://example.hydrology.catchment-summary>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": [
+                    "<bblocks://example.hydrology.catchment-summary>"
+                  ]
+                },
+                "rim:RegisterShape": {
+                  "nodes": []
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: <bblocks://example.hydrology.catchment-summary>\n - Shape rim:RegisterShape: *none*\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from ../../profiles/semantic-json-schema/uplift/enter-register.sparql"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from uplift/enter-register.sparql"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/bblocks/spec/domain-examples/hydrology/streamflow-observation.json",
+        "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/domain-examples/hydrology/streamflow-observation.json",
+        "exampleIndex": 1,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using examples/streamflow-observation.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "streamflow-observation.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD streamflow-observation.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "streamflow-observation.ttl",
+              "size": 22,
+              "isError": false,
+              "message": "Output Turtle streamflow-observation.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - /github/workspace/_sources/domain-examples/hydrology/closure.ttl"
+            },
+            {
+              "isError": false,
+              "message": "Using snippet SHACL closures:\n - examples/streamflow-dependencies.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/domain-examples/hydrology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/domain-examples/hydrology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/domain-examples/hydrology/shapes.shacl",
+              "focusNodes": {
+                "hydrobb:HydrologyBBlockShape": {
+                  "nodes": [
+                    "<bblocks://example.hydrology.streamflow-observation>"
+                  ]
+                },
+                "hydrobb:HydrologyItemClassShape": {
+                  "nodes": [
+                    "hydrobb:hydrologyItemClass"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/domain-examples/hydrology/shapes.shacl:\n - Shape hydrobb:HydrologyBBlockShape: <bblocks://example.hydrology.streamflow-observation>\n - Shape hydrobb:HydrologyItemClassShape: hydrobb:hydrologyItemClass\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "focusNodes": {
+                "bbsem:SemanticSchemaBBlockShape": {
+                  "nodes": [
+                    "<bblocks://example.hydrology.streamflow-observation>"
+                  ]
+                },
+                "bbsem:SemanticSchemaItemClassShape": {
+                  "nodes": [
+                    "bbsem:semanticSchemaItemClass"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:\n - Shape bbsem:SemanticSchemaBBlockShape: <bblocks://example.hydrology.streamflow-observation>\n - Shape bbsem:SemanticSchemaItemClassShape: bbsem:semanticSchemaItemClass\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": [
+                    "<bblocks://example.hydrology.streamflow-observation>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: <bblocks://example.hydrology.streamflow-observation>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": [
+                    "<bblocks://example.hydrology.streamflow-observation>"
+                  ]
+                },
+                "rim:RegisterShape": {
+                  "nodes": []
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: <bblocks://example.hydrology.streamflow-observation>\n - Shape rim:RegisterShape: *none*\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from ../../bblock-model/uplift/item-iri.jq"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from ../../bblock-model/uplift/register-item.sparql"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from ../../profiles/semantic-json-schema/uplift/enter-register.sparql"
+            },
+            {
+              "isError": false,
+              "message": "Running post-uplift sparql-update transform step from uplift/enter-register.sparql"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/bblocks/spec/domain-examples/hydrology/hydrology-register.ttl",
+        "url": "https://ogcincubator.github.io/bblocks-spec/build/tests/bblocks/spec/domain-examples/hydrology/hydrology-register.ttl",
+        "exampleIndex": 2,
+        "snippetIndex": 1,
+        "language": "text/turtle"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using example_2_1.ttl from examples"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "hydrology-register.ttl",
+              "size": 9,
+              "isError": false,
+              "message": "Output Turtle hydrology-register.ttl kept as provided"
+            }
+          ]
+        },
+        {
+          "name": "TURTLE",
+          "title": "Turtle",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Prefixes are defined for bblocks, bbsem, hydrobb, rim, dct, prov, ex"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/bblock-model/closure.ttl\n - /github/workspace/_sources/domain-examples/hydrology/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/catalog.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/closure.ttl\n - /github/workspace/_sources/profiles/semantic-json-schema/ontology.ttl\n - https://ogcincubator.github.io/registered-item-model/build/annotated/rim/core-ontology/ontology.ttl\n - /github/workspace/_sources/bblock-model/ontology.ttl\n - /github/workspace/_sources/domain-examples/hydrology/closure.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/domain-examples/hydrology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/domain-examples/hydrology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/domain-examples/hydrology/shapes.shacl",
+              "focusNodes": {
+                "hydrobb:HydrologyBBlockShape": {
+                  "nodes": []
+                },
+                "hydrobb:HydrologyItemClassShape": {
+                  "nodes": [
+                    "hydrobb:hydrologyItemClass"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/domain-examples/hydrology/shapes.shacl:\n - Shape hydrobb:HydrologyBBlockShape: *none*\n - Shape hydrobb:HydrologyItemClassShape: hydrobb:hydrologyItemClass\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/profiles/semantic-json-schema/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/profiles/semantic-json-schema/shapes.shacl",
+              "focusNodes": {
+                "bbsem:SemanticSchemaBBlockShape": {
+                  "nodes": []
+                },
+                "bbsem:SemanticSchemaItemClassShape": {
+                  "nodes": [
+                    "bbsem:semanticSchemaItemClass"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/profiles/semantic-json-schema/shapes.shacl:\n - Shape bbsem:SemanticSchemaBBlockShape: *none*\n - Shape bbsem:SemanticSchemaItemClassShape: bbsem:semanticSchemaItemClass\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/bblock-model/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/bblock-model/shapes.shacl",
+              "focusNodes": {
+                "bblocks:BBlockShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/bblock-model/shapes.shacl:\n - Shape bblocks:BBlockShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl",
+              "focusNodes": {
+                "rim:CommitmentShape": {
+                  "nodes": []
+                },
+                "rim:ConceptShape": {
+                  "nodes": []
+                },
+                "rim:ConceptVersionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterActionShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemClassShape": {
+                  "nodes": []
+                },
+                "rim:RegisterItemShape": {
+                  "nodes": []
+                },
+                "rim:RegisterShape": {
+                  "nodes": [
+                    "ex:hydrology-bblocks"
+                  ]
+                },
+                "rim:RegisterSpecificationShape": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "rim:TextShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl:\n - Shape rim:CommitmentShape: *none*\n - Shape rim:ConceptShape: *none*\n - Shape rim:ConceptVersionShape: *none*\n - Shape rim:RegisterActionShape: *none*\n - Shape rim:RegisterItemClassShape: *none*\n - Shape rim:RegisterItemShape: *none*\n - Shape rim:RegisterShape: ex:hydrology-bblocks\n - Shape rim:RegisterSpecificationShape: *none*\n - Shape rim:TextShape/sh:or/rdf:first: *none*\n - Shape rim:TextShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape rim:TextShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  }
+}
